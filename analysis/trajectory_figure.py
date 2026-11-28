@@ -34,7 +34,9 @@ E_OBS = 5e14
 M_LIGHTEST = 1e-6
 N_CORES = 4
 #: The grid: 10 TeV to 30 PeV, as the method figures (method_figures.GRID), finer in energy than the redshift grid.
-GRID = {"E_min_eV": 1e13, "E_max_eV": 3e16, "n_E_bins": 120, "n_z_bins": 80}
+#: The top (30.6 PeV) puts a grid point at exactly E_OBS = 500 TeV, the 59th of 120 (his choice 2026-11-28: 500 TeV,
+#: not the 495 TeV nearest it on a grid that ended at 30 PeV).
+GRID = {"E_min_eV": 1e13, "E_max_eV": 1e13 * 50.0 ** (119.0 / 58.0), "n_E_bins": 120, "n_z_bins": 80}
 
 ROWS = [("si", r"Secret interactions: scalar on $\nu_\tau$, $M = 10$ MeV, $g = 0.18$"),
         ("dp", r"Dark portal: coupled to $\nu_\tau$, $M = 10^{-3}$ eV, $g_D |U_{\tau 4}|^2 = 5.6 \times 10^{-7}$"),
@@ -42,8 +44,8 @@ ROWS = [("si", r"Secret interactions: scalar on $\nu_\tau$, $M = 10$ MeV, $g = 0
         # the same mass with a weaker coupling, where the Sun's potential sets the flavor (his request, 2026-11-28)
         ("le_24", r"Lepton-number $L_e - L_\mu$: $M = 10^{-20}$ eV (range 132 AU), $g' = 10^{-24}$")]
 #: The zoom-in insets of the last column (his request, 2026-11-28): row key -> (y range, inset place in axes fraction).
-INSETS = {"si": ((0.0034, 0.0040), (0.30, 0.38, 0.62, 0.40)),
-          "le_24": ((0.2120, 0.2170), (0.30, 0.22, 0.62, 0.40))}
+INSETS = {"si": ((0.0032, 0.0037), (0.30, 0.38, 0.62, 0.40)),
+          "le_24": ((0.2120, 0.2176), (0.30, 0.22, 0.62, 0.40))}
 FLAVOR_COLORS = ["#d95f02", "#7570b3", "#1b9e77"]
 FLAVORS = [r"$\nu_e$", r"$\nu_\mu$", r"$\nu_\tau$"]
 ANTI_DASH = (0, (3.2, 1.6))

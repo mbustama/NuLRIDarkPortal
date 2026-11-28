@@ -179,8 +179,11 @@ def galaxy(E, params, uni, line=None, work=16):
         n_gal.append(float(info['n_gal_eV3']))
     rec_d.append(0.0)
     rec_F.append([_flavor(E, Q[kk], frames[kk]['tab'], frames[kk]['coef2'], n_gal[kk]) for kk in range(2)])
+    # the line's potential per segment (coef2 x mean density, per kind; sigma = E cseg) and the segments' edges (kpc),
+    # for analysis/potential_figure.py (2026-11-28)
     return dict(d_kpc=np.array(rec_d), F_nu=np.stack([r[0] for r in rec_F]), F_nb=np.stack([r[1] for r in rec_F]),
-                Q=Q, line=line, processes=gr is not None)
+                Q=Q, line=line, processes=gr is not None, cseg=np.array(cseg[:, line, :]),
+                edges_kpc=np.asarray(edges, dtype=np.float64))
 
 
 def _sun_reach_au(E, frames, infos, tol=1e-6):

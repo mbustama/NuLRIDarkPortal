@@ -464,14 +464,18 @@ The standard absorption in the Earth enters through the detector responses (Sec.
 This misses only how a change of flavor inside the Earth alters the Glashow resonance and the regeneration of $\nu_\tau$, which concern at most $3 \times 10^{-4}$ and 10\% of the astrophysical starting events.
 We neglect collisions and decays from the Sun on; decays would matter there only where the potential already dominates the change of flavor (Appendix~\ref{app:decay}).
 
-Figure~\ref{fig:species} shows the flux of each of the six species, the three flavors of neutrinos and of antineutrinos, along the whole trip, for the same examples at an observed energy of 495~TeV, from sources in a shell at $z = 1.8$--$2.2$.
+Figure~\ref{fig:potential} shows the potential of $L_e - L_\mu$ along the trip, divided by the oscillation term, $\Delta m^2_{21}/[2E(1+z)]$, at an observed energy of 500~TeV, for $M = 10^{-20}$~eV.
+Its columns are the stages of Fig.~\ref{fig:schematic}, along the paths of Fig.~\ref{fig:species}.
+Where the ratio exceeds 1, the potential starts to set the flavor.
+Since the potential grows as $g'^2$, where this happens depends on the coupling.
+For $g' = 10^{-21}$, as in the example of Fig.~\ref{fig:secondaries}, it happens about 10~kpc from the Sun; for $g' = 10^{-24}$, a coupling that today's data allow, only within about 2000~AU of the Sun.
+The earlier estimate~\cite{Agarwalla:2023sng} applied the potential at the detector along the whole trip, although it exceeds the one in the Universe and in the Milky Way by 11 to 19 orders of magnitude.
+
+Figure~\ref{fig:species} shows the flux of each of the six species, the three flavors of neutrinos and of antineutrinos, along the whole trip, for the same examples at an observed energy of 500~TeV, from sources in a shell at $z = 1.8$--$2.2$.
 Its columns match the panels of Fig.~\ref{fig:schematic}: the Universe, a line of sight across the Milky Way, a path past the Sun, and a chord through the Earth.
 In these examples, secret interactions and the dark portal act only in the Universe, the first through absorption and the second through decays and scatterings.
 For $L_e - L_\mu$, decays in the Universe leave the flux mostly in $\nu_1$ and $\bar\nu_1$; the potential of the Milky Way then turns these into $\nu_\mu$ and $\bar\nu_e$ and opens decays of neutrinos into antineutrinos.
-
-The last row of Fig.~\ref{fig:species} shows $L_e - L_\mu$ with a coupling 1000 times smaller, $g' = 10^{-24}$, which today's data allow.
-Since the potential grows as $g'^2$, it is then too weak to change the flavor in the Milky Way.
-The potential of the Sun changes it instead, about a thousand AU from the Sun: at this energy, the share of $\nu_\tau$ doubles.
+Its last row shows the case with $g' = 10^{-24}$: the flavor changes only near the Sun, where, at this energy, the share of $\nu_\tau$ doubles.
 
 Figure~\ref{fig:stops} shows the energy spectrum of each flavor at the end of each stage, for the same four cases, now with sources at all redshifts.
 For secret interactions and the dark portal, the spectra change only in the Universe, at every energy.
@@ -483,8 +487,18 @@ After the stage where each case acts, the spectra change by at most about 0.1\% 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
  \centering
+ \includegraphics[width=\textwidth]{figures/potential_along_trip.pdf}
+ % notebooks/paper_figures.ipynb, Sec. 8a (analysis/potential_figure.py; output/analysis/potential_figure.npz)
+ \caption{\textbf{\textit{Potential of $L_e - L_\mu$ along the trip, against the oscillation term.}} The potential over $\Delta m^2_{21}/[2E(1+z)]$, at an observed energy of 500~TeV, along the paths of Fig.~\ref{fig:species}. Where this ratio exceeds 1 (dashed), the potential starts to set the flavor. The earlier estimate~\cite{Agarwalla:2023sng} applied the potential at the detector (dotted) along the whole trip. The step between the first two panels is where our model of the Milky Way begins, 30~kpc from the Sun, with 160 to 240 times the cosmic mean density; on both sides, the potential lies below the oscillation term, so the step does not change the flavor. See Sec.~\ref{sec:trip} for details.}
+ \label{fig:potential}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t!]
+ \centering
  \includegraphics[width=\textwidth]{figures/species_along_trip.pdf}
- \caption{\textbf{\textit{Where along the trip each family of mediators acts.}} The flux of each species, neutrinos and antineutrinos of each flavor, along the trip from sources in a shell at $z = 1.8$--$2.2$ (gray) to the detector, at an observed energy of 495~TeV, divided by the total once the sources stop emitting. The columns follow the panels of Fig.~\ref{fig:schematic}: the Universe; one line of sight across the Milky Way; one path past the Sun, perpendicular to the direction to it; and one chord through the Earth, at $\cos\theta_z = -0.64$. Secret interactions and the dark portal deplete the flux in the Universe. For $L_e - L_\mu$, the potential that sets the flavor is that of the Milky Way with $g' = 10^{-21}$ and that of the Sun with $g' = 10^{-24}$. Inside the Earth, nothing changes at this energy.}
+ \caption{\textbf{\textit{Where along the trip each family of mediators acts.}} The flux of each species, neutrinos and antineutrinos of each flavor, along the trip from sources in a shell at $z = 1.8$--$2.2$ (gray) to the detector, at an observed energy of 500~TeV, divided by the total once the sources stop emitting. The columns follow the panels of Fig.~\ref{fig:schematic}: the Universe; one line of sight across the Milky Way; one path past the Sun, perpendicular to the direction to it; and one chord through the Earth, at $\cos\theta_z = -0.64$. Secret interactions and the dark portal deplete the flux in the Universe. For $L_e - L_\mu$, the potential that sets the flavor is that of the Milky Way with $g' = 10^{-21}$ and that of the Sun with $g' = 10^{-24}$. Inside the Earth, nothing changes at this energy.}
  \label{fig:species}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
