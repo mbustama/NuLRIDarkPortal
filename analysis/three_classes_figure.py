@@ -145,6 +145,7 @@ def figure(path=CACHE):
     import matplotlib.pyplot as plt
     import ternary
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    from analysis.figure_style import unity_label
     sys.path[:0] = [REPO]
     from analysis import mese, surfaces
 
@@ -240,6 +241,7 @@ def figure(path=CACHE):
         bx.set_xlim(1e4, 3e7)
         bx.set_yscale("log")
         bx.set_ylim(1e-3, 3)
+        unity_label(bx.yaxis)                  # "1" for 10^0 (his request)
         bx.set_xlabel(r"Neutrino energy, $E$ [GeV]", fontsize=fs, labelpad=1)
         if c == 0:
             bx.set_ylabel("Flux relative to\nno new interaction", fontsize=fs, labelpad=2)

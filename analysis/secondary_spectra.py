@@ -82,7 +82,7 @@ def figure():
     headers as that figure's."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyBboxPatch
-    from matplotlib.ticker import FixedLocator, NullFormatter
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
     from analysis.figure_style import PANEL
 
     fig, axes = plt.subplots(1, 3, sharey=True, figsize=(3 * 1.05 * PANEL[0], 1.2 * PANEL[1]))
@@ -112,6 +112,9 @@ def figure():
         ax.yaxis.set_major_locator(FixedLocator([1e-2, 1e-1, 1e0, 1e1]))
         ax.yaxis.set_minor_locator(FixedLocator([k * 10.0 ** e for e in (-2, -1, 0, 1) for k in range(2, 10)]))
         ax.yaxis.set_minor_formatter(NullFormatter())
+        # "1" for 10^0 (his request, 2026-11-28)
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: "1" if abs(v - 1.0) < 1e-9
+                                                   else r"$10^{%d}$" % int(round(np.log10(v)))))
     axes[0].set_ylabel(r"Neutrinos returned, $dN/dx$", fontsize=22)
     mf.common_xlabel(fig, axes, r"Energy fraction, $x = E_{\rm out}/E_{\rm in}$")
     titles = ["$L_e - L_\\mu$; decay of $\\nu_3$\n" r"$M = 10^{-20}$ eV, $g' = 10^{-21}$",

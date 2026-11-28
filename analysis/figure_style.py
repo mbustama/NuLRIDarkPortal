@@ -64,6 +64,21 @@ def tint(color, amount=0.55):
     return tuple(1.0 - (1.0 - c) * (1.0 - amount) for c in to_rgb(color))
 
 
+def unity_label(axis):
+    """On a log axis, label the decades 10^n and 10^0 as "1" (his rule, 2026-11-28); other major ticks unlabeled."""
+    import numpy as np
+    from matplotlib.ticker import FuncFormatter
+
+    def fmt(v, _):
+        if v <= 0:
+            return ""
+        n = np.log10(v)
+        if abs(n - round(n)) > 1e-9:
+            return ""
+        return "1" if round(n) == 0 else r"$10^{%d}$" % int(round(n))
+    axis.set_major_formatter(FuncFormatter(fmt))
+
+
 def log10_axis(ax, which="x", step=5, minor="decades"):
     """An axis drawn in log10 coordinates made to read as a log axis (his rule, 2026-11-28: masses in eV on log
     scales, not log10(M/eV)): major ticks every `step` decades labeled 10^n ("1" for n = 0); minor ticks at every

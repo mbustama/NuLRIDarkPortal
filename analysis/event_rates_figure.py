@@ -24,6 +24,7 @@ import os
 import numpy as np
 
 from analysis import mean_free_paths as mf
+from analysis.figure_style import unity_label
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DIR = os.path.join(REPO, "output", "analysis", "event_rates")
@@ -117,6 +118,7 @@ def _inset(ax, s, spec, log):
     if log:
         ins.set_xscale("log")
         ins.set_yscale("log")
+        unity_label(ins.yaxis)
     ins.set_xlim(x0, x1)
     ins.set_ylim(y0, y1)
     ins.tick_params(labelsize=12)
@@ -179,6 +181,7 @@ def figure(directory=DIR):
                         capsize=0, zorder=5)
             ax.set_xscale("log")
             ax.set_yscale("log")
+            unity_label(ax.yaxis)
             ax.tick_params(labelsize=18)
             ax.text(0.96, 0.94, name, transform=ax.transAxes, ha="right", va="top", fontsize=15)
             if sample == "tracks":
