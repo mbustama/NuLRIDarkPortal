@@ -49,7 +49,7 @@ def peak(curves, ds, plane):
 def figure(path=DATA):
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    from analysis.figure_style import DATASETS, PANEL, ticks
+    from analysis.figure_style import DATASETS, PANEL, log10_axis, ticks
     curves = load(path)
     fig, ax = plt.subplots(figsize=(1.45 * PANEL[0], 1.45 * PANEL[0]))
     fig.subplots_adjust(left=0.15, right=0.97, top=0.86, bottom=0.12)
@@ -65,7 +65,8 @@ def figure(path=DATA):
     ax.set_xlim(*XLIM)
     ax.set_ylim(*YLIM)
     ticks(ax, (0.5, 0.125), (1, 0.25))
-    ax.set_xlabel(r"Mediator mass, $\log_{10}(M/{\rm eV})$")
+    log10_axis(ax, "x", step=1, minor="subs")
+    ax.set_xlabel(r"Mediator mass, $M$ [eV]")
     ax.set_ylabel(r"Preference for a new interaction, $\Delta\chi^2$")
     # above the panel: with the axis stopping at 5, no corner inside is free of curves
     box = dict(loc="lower left", bbox_to_anchor=(0.0, 1.02, 1.0, 0.0), mode="expand", fontsize=13, frameon=True,

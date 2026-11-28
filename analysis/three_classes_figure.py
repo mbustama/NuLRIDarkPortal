@@ -166,7 +166,7 @@ def figure(path=CACHE):
         comp = lambda k: mese.event_weighted_fractions(E[band], FX[f"{key}_{k}"][band])
         x0 = c / 3.0
         fig.patches.append(FancyBboxPatch((x0 + 0.012, 0.012), 0.31, 0.976, boxstyle="round,pad=0,rounding_size=0.015",
-                                          transform=fig.transFigure, fill=False, lw=0.7, ec="0.4", zorder=0))
+                                          transform=fig.transFigure, fill=False, lw=0.7, ec="black", zorder=0))
         fig.text(x0 + 0.167, 0.972, name, ha="center", va="top", fontsize=8.5)
         fig.text(x0 + 0.167, 0.922, par, ha="center", va="top", fontsize=7.5)
 
@@ -229,17 +229,18 @@ def figure(path=CACHE):
         bx = fig.add_axes([x0 + (0.085 if c == 0 else 0.167 - 0.1075), 0.1, 0.215, 0.22])
         ref = FX[f"{key}_none"].sum(axis=1)
         bx.axhline(1.0, color="k", lw=0.6, ls=":", zorder=1)
+        EG = E / 1e9                       # GeV, as every energy axis of the paper (his rule, 2026-11-28)
         for k, color in steps:
-            bx.plot(E, FX[f"{key}_{k}"].sum(axis=1) / ref, color=color, lw=1.2,
+            bx.plot(EG, FX[f"{key}_{k}"].sum(axis=1) / ref, color=color, lw=1.2,
                     ls="-" if color == RED else (0, (3, 1.6)))
         if key == "si" and "si_rest" in FX:   # the full calculation with every relic at rest (his request 2026-11-22)
-            bx.plot(E, FX["si_rest"].sum(axis=1) / ref, color=GRAY, lw=1.0, ls=(0, (1, 1.2)), zorder=6)
-            bx.text(1.4e13, 1.6e-3, "Dotted: relics at rest", fontsize=5.5, color=GRAY, ha="left", va="bottom")
+            bx.plot(EG, FX["si_rest"].sum(axis=1) / ref, color=GRAY, lw=1.0, ls=(0, (1, 1.2)), zorder=6)
+            bx.text(1.4e4, 1.6e-3, "Dotted: relics at rest", fontsize=5.5, color=GRAY, ha="left", va="bottom")
         bx.set_xscale("log")
-        bx.set_xlim(1e13, 3e16)
+        bx.set_xlim(1e4, 3e7)
         bx.set_yscale("log")
         bx.set_ylim(1e-3, 3)
-        bx.set_xlabel(r"Neutrino energy, $E$ [eV]", fontsize=fs, labelpad=1)
+        bx.set_xlabel(r"Neutrino energy, $E$ [GeV]", fontsize=fs, labelpad=1)
         if c == 0:
             bx.set_ylabel("Flux relative to\nno new interaction", fontsize=fs, labelpad=2)
         bx.tick_params(labelsize=6.5, which="major", length=2.5, width=0.5)

@@ -25,6 +25,12 @@ import numpy as np
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CONFIGS = {"scalar": "analysis/configs/campaign_si/now_ic26/si_scalar_dirac_e.json",
            "vector": "analysis/configs/campaign_si/now_ic26/si_vector_dirac_e.json"}
+#: Majorana neutrinos, same mediators and points (2026-11-28, for the paper's figure: one curve per panel, the relics in
+#: motion; Majorana relics are unpolarized, so their helicity changes nothing). Keys "majorana_<med>_...".
+CONFIGS_MAJORANA = {"majorana_scalar": "analysis/configs/campaign_si/now_ic26/si_scalar_majorana_e.json",
+                    "majorana_vector": "analysis/configs/campaign_si/now_ic26/si_vector_majorana_e.json"}
+MAJORANA_MLS = (1e-6,)
+MAJORANA_MODES = ("free", "rest", "polarized")
 MG = [(3.16e4, 2e-3), (4.22e6, 1.35e-3)]
 MLS = (1e-6, 0.03)
 MODES = ("free", "rest", "unpolarized", "polarized")
@@ -43,7 +49,7 @@ def flux(args):
     if mode == "unpolarized":
         spec = dp_si.model_spec
         dp_si.model_spec = lambda *a, **k: spec(*a, **dict(k, polarized=False))
-    path = os.path.join(REPO, CONFIGS[med])
+    path = os.path.join(REPO, {**CONFIGS, **CONFIGS_MAJORANA}[med])
     raw = copy.deepcopy(json.load(open(path)))
     raw["solver"].setdefault("cosmology", {})["m_lightest_eV"] = m_l
     raw["solver"]["secret_interactions"]["thermal_products"] = mode in ("unpolarized", "polarized")
@@ -103,9 +109,20 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--plot", action="store_true")
+    ap.add_argument("--majorana", action="store_true", help="the Majorana runs only, merged into the output")
     a = ap.parse_args(argv)
     if a.plot:
         plot()
+        return 0
+    if a.majorana:
+        tasks = [(med, ip, m_l, mode) for med in CONFIGS_MAJORANA for ip in range(len(MG)) for m_l in MAJORANA_MLS
+                 for mode in MAJORANA_MODES]
+        with get_context("spawn").Pool(a.workers, maxtasksperchild=1) as pool:
+            res = pool.map(flux, tasks, chunksize=1)
+        out = dict(np.load(OUT)) if os.path.exists(OUT) else {}
+        out.update({f"{med}_{ip}_{m_l:g}_{mode}": np.vstack([E, F]) for med, ip, m_l, mode, E, F in res})
+        np.savez(OUT, **out)
+        print(OUT)
         return 0
     tasks = [(med, ip, m_l, mode) for med in CONFIGS for ip in range(len(MG)) for m_l in MLS for mode in MODES]
     with get_context("spawn").Pool(a.workers, maxtasksperchild=1) as pool:

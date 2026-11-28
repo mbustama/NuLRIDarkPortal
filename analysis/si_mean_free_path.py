@@ -294,7 +294,7 @@ def figure(path=CACHE):
     drawn = [(("s_channel",), r"$s$ channel alone", "#005f73"),
              (("t_and_u", "t_channel_nu_nubar", "t_and_u_nu_nu"), r"$t$ and $u$ channels alone", "#ee9b00"),
              (("phi_phi_pairs", "VV_pairs"), "Pair production alone", "#ca6702")]
-    box = dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="0.3", lw=0.8)
+    box = dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="black", lw=0.8)
     EG = E / 1e9
     side = 4 * 1.05 * PANEL[0]
     fig, axes = plt.subplots(4, 4, sharex=True, sharey=True, figsize=(side, 0.981 * side))   # square once trimmed
