@@ -157,7 +157,7 @@ With eight future telescopes, the excluded couplings would typically fall by fac
 Section~\ref{sec:models} introduces the mediators and the processes through which they act.
 Section~\ref{sec:trip} describes the trip, Sec.~\ref{sec:data} the data and the statistical method, and Sec.~\ref{sec:results} our results.
 Section~\ref{sec:conclusions} summarizes.
-The appendices give the vertices of each model, the transport in full, the flux at the stops of the trip, the thermal rates, the decays in a medium, the collision terms, the existing bounds, and how our limits differ from an earlier estimate of them.
+The appendices give the vertices of each model, the transport in full, the thermal rates, the decays in a medium, the collision terms, the existing bounds, and how our limits differ from an earlier estimate of them.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -468,14 +468,34 @@ Figure~\ref{fig:species} shows the flux of each of the six species, the three fl
 Its columns match the panels of Fig.~\ref{fig:schematic}: the Universe, a line of sight across the Milky Way, a path past the Sun, and a chord through the Earth.
 In these examples, secret interactions and the dark portal act only in the Universe, the first through absorption and the second through decays and scatterings.
 For $L_e - L_\mu$, decays in the Universe leave the flux mostly in $\nu_1$ and $\bar\nu_1$; the potential of the Milky Way then turns these into $\nu_\mu$ and $\bar\nu_e$ and opens decays of neutrinos into antineutrinos.
-Appendix~\ref{app:stops} shows two cases of $L_e - L_\mu$, across energy, in which the Sun or the Milky Way sets the flavor.
+
+The last row of Fig.~\ref{fig:species} shows $L_e - L_\mu$ with a coupling 1000 times smaller, $g' = 10^{-24}$, which today's data allow.
+Since the potential grows as $g'^2$, it is then too weak to change the flavor in the Milky Way.
+The potential of the Sun changes it instead, about a thousand AU from the Sun: at this energy, the share of $\nu_\tau$ doubles.
+
+Figure~\ref{fig:stops} shows the energy spectrum of each flavor at the end of each stage, for the same four cases, now with sources at all redshifts.
+For secret interactions and the dark portal, the spectra change only in the Universe, at every energy.
+For $L_e - L_\mu$ with $g' = 10^{-21}$, the decays that the potential of the Milky Way opens are slower at high energies, where time dilation lengthens them.
+They remove nearly all of the $\nu_\mu$ at 10~TeV, more than half below about 200~TeV, and less than a fifth above 1~PeV.
+With $g' = 10^{-24}$, the potential of the Sun raises the share of $\nu_\tau$ above about 70~TeV and lowers it below.
+After the stage where each case acts, the spectra change by at most about 0.1\% of the flux without a new interaction.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/species_along_trip.pdf}
- \caption{\textbf{\textit{Where along the trip each family of mediators acts.}} The flux of each species, neutrinos and antineutrinos of each flavor, along the trip from sources in a shell at $z = 1.8$--$2.2$ (gray) to the detector, at an observed energy of 495~TeV, divided by the total once the sources stop emitting. The columns follow the panels of Fig.~\ref{fig:schematic}: the Universe; one line of sight across the Milky Way; one path past the Sun, perpendicular to the direction to it; and one chord through the Earth, at $\cos\theta_z = -0.64$. Secret interactions and the dark portal deplete the flux in the Universe; for $L_e - L_\mu$, the Milky Way sets the flavor at the detector. Inside the Earth, nothing changes at this energy.}
+ \caption{\textbf{\textit{Where along the trip each family of mediators acts.}} The flux of each species, neutrinos and antineutrinos of each flavor, along the trip from sources in a shell at $z = 1.8$--$2.2$ (gray) to the detector, at an observed energy of 495~TeV, divided by the total once the sources stop emitting. The columns follow the panels of Fig.~\ref{fig:schematic}: the Universe; one line of sight across the Milky Way; one path past the Sun, perpendicular to the direction to it; and one chord through the Earth, at $\cos\theta_z = -0.64$. Secret interactions and the dark portal deplete the flux in the Universe. For $L_e - L_\mu$, the potential that sets the flavor is that of the Milky Way with $g' = 10^{-21}$ and that of the Sun with $g' = 10^{-24}$. Inside the Earth, nothing changes at this energy.}
  \label{fig:species}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t!]
+ \centering
+ \includegraphics[width=\textwidth]{figures/spectra_at_stops.pdf}
+ % notebooks/paper_figures.ipynb, Sec. 8b (analysis/stops_spectra_figure.py; output/analysis/stops_spectra_figure.npz)
+ \caption{\textbf{\textit{Energy spectrum of each flavor at the end of each stage of the trip, for the cases of Fig.~\ref{fig:species}.}} Neutrinos plus antineutrinos, from the sources of Fig.~\ref{fig:ingredients}. The stages are those of Fig.~\ref{fig:species}. Secret interactions and the dark portal change the spectra only in the Universe. For $L_e - L_\mu$ with $g' = 10^{-21}$, the potential of the Milky Way sets the flavor and opens decays that remove $\nu_\mu$ at low energies. With $g' = 10^{-24}$, the potential of the Sun sets the flavor. See Sec.~\ref{sec:trip} for details.}
+ \label{fig:stops}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -991,22 +1011,6 @@ The numerical errors stay below 1\% in the flux, mostly as a shift common to all
 Since the transport is linear in its sources, we solve it once for each population of sources and at a few values of each spectral index, and interpolate between them in the fits.
 Neutrinos and their secondaries stay in the population of sources that emitted them, even when a new interaction moves them across the break of Eq.~(\ref{equ:bpl}).
 We compute the flux in 768 directions, the pixels of HEALPix with $N_{\rm side} = 8$~\cite{Gorski:2004by}.
-
-\section{The flux at each stage of propagation}
-\label{app:stops}
-
-Figure~\ref{fig:trip} shows the flux and its flavor composition at four stops of the trip, from 10~TeV to 30~PeV: on arrival at the Milky Way, after crossing it, near the Earth, and at the detector.
-Its top row shows the flux of all flavors relative to that on arrival at the Milky Way; the rows below show the fraction of each flavor.
-Its two columns are two cases of $L_e - L_\mu$, with the parameters given above each.
-At $10^{-20}$~eV, the flavor composition changes on the way to the Earth, where the Sun's potential acts; at $10^{-26}$~eV, it changes across the Milky Way, where the flux also drops.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{figure*}[t!]
- \centering
- \includegraphics[width=\textwidth]{figures/flux_stops.pdf}
- \caption{\textbf{\textit{Flux and flavor composition of high-energy neutrinos at the stops of their trip.}} \textit{Top:} the flux of all flavors, neutrinos plus antineutrinos, relative to its value on arrival at the Milky Way. \textit{Below:} the fraction of each flavor. The sources have the flavor composition of pion decay and a spectrum $E^{-2.5}$; the neutrino masses follow the normal ordering, with a lightest mass of $10^{-6}$~eV. Which stop shapes the flux depends on the range of the mediator: the Sun, for $M = 10^{-20}$~eV, and the Milky Way, for $M = 10^{-26}$~eV. See Sec.~\ref{sec:trip} and Appendix~\ref{app:stops} for details.}
- \label{fig:trip}
-\end{figure*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Thermal absorption rates and the relics' helicity}

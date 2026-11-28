@@ -1917,10 +1917,11 @@ def _flux_runs(E_run, params, setup, runs, band_costh=None):
     return [tuple(o) for o in out]
 
 
-def flux_stops(E_bins: np.ndarray, params: Dict) -> Dict:
+def flux_stops(E_bins: np.ndarray, params: Dict, by_kind: bool = False) -> Dict:
     """The flux of each flavor (neutrinos plus antineutrinos, (N_E, 3)) at the stops of the trip (2026-11-02, for
     notebooks/fluxes_at_earth.ipynb): what a detector there would see, the beam decohered in the eigenstates of the
-    potential at that place.
+    potential at that place. With by_kind, neutrinos and antineutrinos apart, (2, N_E, 3) per stop (2026-11-28, for
+    analysis/stops_spectra_figure.py); their sum is the default's.
 
       'universe' -- arriving at the Milky Way: the populations at z = 0 in the eigenstates of today's cosmic potential;
       'galaxy'   -- in the solar neighbourhood, outside the Sun's potential: the populations after the Galaxy's decays
@@ -1960,7 +1961,7 @@ def flux_stops(E_bins: np.ndarray, params: Dict) -> Dict:
             wb = np.diff(costh) / np.diff(costh).sum()
             Qm = np.einsum('b,bis->is', wb, Qb[::-1][:, 0].reshape(len(wb), N, 6)).reshape(N, 2, 3)
             Q = [np.ascontiguousarray(Qm[:, 0, :]), np.ascontiguousarray(Qm[:, 1, :])]
-    stops = {k: np.zeros((N, 3)) for k in ('universe', 'galaxy', 'earth')}
+    stops = {k: np.zeros((2, N, 3)) for k in ('universe', 'galaxy', 'earth')}
     for s in range(2):
         if not (np.any(P[s]) or np.any(Q[s])):
             continue
@@ -1989,8 +1990,13 @@ def flux_stops(E_bins: np.ndarray, params: Dict) -> Dict:
             rho = np.empty((N, 3, 3), dtype=np.complex128)
             dp_transit.galactic_map(E_bins, np.ascontiguousarray(F), coef2, float(n), tab["Q"], tab["Mp"], tab["s"],
                                     tab["floor"], rho)
-            stops[key] += np.real(np.einsum('iaa->ia', rho))
-        stops['earth'] += np.real(np.einsum('iaa->ia', rho_e))
+            stops[key][s] += np.real(np.einsum('iaa->ia', rho))
+        stops['earth'][s] += np.real(np.einsum('iaa->ia', rho_e))
+    if by_kind:
+        F_nu, F_nb = _flux_runs(E_bins, params, _flux_setup(E_bins, params), [(injection_weights(params), None)])[0]
+        stops['detector'] = np.stack([F_nu, F_nb])
+        return stops
+    stops = {k: v.sum(axis=0) for k, v in stops.items()}
     stops['detector'] = propagation_worker((E_bins, params))[1]
     return stops
 
