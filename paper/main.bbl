@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{74}%
+\begin{thebibliography}{79}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -814,6 +814,63 @@
   {volume} {101}},\ \bibinfo {pages} {115001} (\bibinfo {year} {2020})},\
   \Eprint {https://arxiv.org/abs/2003.05339} {arXiv:2003.05339 [hep-ph]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Li}\ \emph {et~al.}(2019)\citenamefont {Li},
+  \citenamefont {Bustamante},\ and\ \citenamefont {Beacom}}]{Li:2016kra}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont
+  {Li}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bustamante}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont {Beacom}},\
+  }\bibfield  {title} {\bibinfo {title} {{Echo technique to distinguish flavors
+  of astrophysical neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.122.151101} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {122}},\
+  \bibinfo {pages} {151101} (\bibinfo {year} {2019})},\ \Eprint
+  {https://arxiv.org/abs/1606.06290} {arXiv:1606.06290 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Steuer}\ and\ \citenamefont
+  {K{\"o}pke}(2018)}]{Steuer:2017tca}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Steuer}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {K{\"o}pke}} (\bibinfo {collaboration} {IceCube}),\ }\bibfield  {title}
+  {\bibinfo {title} {{Delayed light emission to distinguish astrophysical
+  neutrino flavors in IceCube}},\ }\href {https://doi.org/10.22323/1.301.1008}
+  {\bibfield  {journal} {\bibinfo  {journal} {PoS}\ }\textbf {\bibinfo {volume}
+  {ICRC2017}},\ \bibinfo {pages} {1008} (\bibinfo {year} {2018})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Farrag}\ \emph {et~al.}(2023)\citenamefont {Farrag}
+  \emph {et~al.}}]{Farrag:2023jut}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Farrag}} \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title}
+  {{Distinguishing $\nu_\tau$ neutrinos using the neutron echo technique with
+  next generation ice Cherenkov telescopes}},\ }\href
+  {https://doi.org/10.22323/1.444.1211} {\bibfield  {journal} {\bibinfo
+  {journal} {PoS}\ }\textbf {\bibinfo {volume} {ICRC2023}},\ \bibinfo {pages}
+  {1211} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dutta}\ \emph {et~al.}(2025)\citenamefont {Dutta}
+  \emph {et~al.}}]{IceCube:2025paj}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Dutta}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
+  {title} {\bibinfo {title} {{Very late afterpulses and search for the neutron
+  echo in IceCube}},\ }\href {https://doi.org/10.22323/1.501.1030} {\bibfield
+  {journal} {\bibinfo  {journal} {PoS}\ }\textbf {\bibinfo {volume}
+  {ICRC2025}},\ \bibinfo {pages} {1030} (\bibinfo {year} {2025})},\ \Eprint
+  {https://arxiv.org/abs/2507.07042} {arXiv:2507.07042 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wen}\ \emph {et~al.}(2026)\citenamefont {Wen},
+  \citenamefont {Arg{\"u}elles},\ and\ \citenamefont
+  {Palomares-Ruiz}}]{Wen:2026ngx}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~Y.}\ \bibnamefont
+  {Wen}}, \bibinfo {author} {\bibfnamefont {C.~A.}\ \bibnamefont
+  {Arg{\"u}elles}},\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Palomares-Ruiz}},\ }\bibfield  {title} {\bibinfo {title} {{Visible
+  inelasticity as a probe of tau flavor content of astrophysical neutrinos}},\
+  }\href@noop {} {\  (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2605.29105} {arXiv:2605.29105 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Denner}\ \emph {et~al.}(1992)\citenamefont {Denner},
   \citenamefont {Eck}, \citenamefont {Hahn},\ and\ \citenamefont
   {K{\"u}blbeck}}]{Denner:1992me}%

@@ -1666,3 +1666,83 @@ on his word. A job is alive only if its last SAVED record is recent, not if its 
 - 2026-11-28 (12:55). Fig. 1, "Near the Sun" panel, his edits: label now "Potentials of Sun, Moon, Earth; flavor evolves
   coherently" ("switch on" removed; four lines); callout "Earth and Moon" -> "Earth, Moon". Redrawn (notebook cells
   1, 21); both inside the panel. Paper rebuilt: 28 pages, no warnings, Fig. 1 at the top of page 2. Not committed.
+- 2026-11-28 (13:30). WRITING PASS, section by section (his request: adhere to /paper-writing, condensed but never at
+  the cost of clarity or correctness; I reread each proposal before bringing it). Abstract + Introduction APPLIED
+  (his "Yes, apply them"): L_e - L_alpha defined in the Introduction; decays introduced (P3, Fig. 1 paragraph);
+  "So does a test that is independent of the early Universe" dropped (not defensible: lab tests are too, and our
+  collisions use the relic density); "analyses of IceCube data" -> "Earlier works" (Kolb, Wang are not IceCube);
+  "full transport" defined in P5; earlier estimate "applies the potential at the detector along the whole trip";
+  11.5 orders (was "eleven"/10^11; rechecked 11.53 on limits_20261127); semicolon sentences split; "Near the Sun"
+  sentence matches his Fig. 1 label. Three 1-2-word last lines removed. 28 pages, no warnings, no 8-word overlaps.
+  TO ALIGN LATER: Sec. V (line ~734) and App. I say "let it act from the sources on" -> "applied it along the whole
+  trip".
+- 2026-11-28 (14:00). Writing pass, Sec. II APPLIED (his "Yes, apply them"): opening uses L_e - L_alpha; "do not
+  couple to ordinary matter; they act through decays and through collisions with relic neutrinos"; "G has rank one"
+  cut (unused); dark-portal referents named ("this mixing", "the mixing"); "In secret interactions"; Dirac sentence
+  condensed with a pointer to Fig. 2; mass regimes and CMB semicolons split; "When the mediator is lighter than the
+  difference between two neutrino masses"; unitarity opening "The neutrino masses make the currents to which our
+  vectors couple non-conserved"; "We mark this region". 28 pages, no warnings. Next: Sec. III (his instructions:
+  condensed, never at the cost of clarity; reread before proposing; language aligned with earlier sections).
+- 2026-11-28 (14:40). Writing pass, Sec. III APPLIED (his "Yes, apply them"): transport terms named with their symbols
+  (Gamma^abs, R_ab, b_a, Gamma^dec); G defined at Eq. (11) (G = g' S_alpha for L_e - L_alpha); "per unit coupling
+  squared" (as App. B); Table I gets its own "Table I lists" paragraph; "needs no term for the energy lost to the
+  expansion"; "link the equations of neutrinos and antineutrinos"; examples "the same in Figs. 4-8, with the
+  parameters given above each panel" (were listed in the text and said to be in "every illustrative figure", false
+  for Figs. C.1, D.1); Fig. 5 takeaway sentence cut (in its caption); "switch on" -> "change" (Sun subsection, as his
+  Fig. 1 label); semicolons split; old "1/E'" last line fixed. 28 pages, no warnings. Next: Sec. IV.
+- 2026-11-28 (15:15). Writing pass, Sec. IV APPLIED (his "Yes, apply them"): flavor fractions at Earth written
+  (f_{e,+}, f_{mu,+}) in the text and Table II (as Sec. V's f_{alpha,+}); "planes" (undefined) -> "for MeV mediators",
+  "the fits for ultralight mediators"; segments independent of one another AND spectrum independent of composition
+  (two assumptions, were conflated); North Pole check rewritten; Table II caption "data sets" (was "groups");
+  "a new interaction"; "these models follow"; telescope parameters sentence split; repeated "we minimize ... each
+  with its prior" cut; flux paragraph split (flux / masses and mixing). Coverage paragraph untouched. 28 pages, no
+  warnings. Next: Sec. V.
+- 2026-11-28 (15:50). Writing pass, Sec. V APPLIED (his "Yes, apply them"): STALE CLAIM REMOVED ("and, at MeV masses,
+  its events": set 2 was removed 11-26; Sec. IV says no limits from the event samples); "future telescopes" throughout
+  (were "projected"/"planned"); earlier estimate "applied it along the whole trip" (Sec. V.7 and Fig. 9 caption, as
+  the Introduction); BBN and HESE spelled/defined; dark-portal mixing sentence as in Sec. II (the potential lies below
+  detection); Figs. 10-11 paragraphs open like Fig. 9's; dark portal and SI in separate paragraphs of V.1;
+  "respectively"; "the scalar coupled to nu_e and the one coupled to all flavors"; gain "as a median over the masses
+  of each model"; "though not than the CMB bound ... which holds if the relic neutrinos are present at
+  recombination"; colon/semicolon chains split; LaTeX comments point to limits_20261127. 28 pages, no warnings.
+  Next: Sec. VI.
+- 2026-11-28 (16:15). Writing pass, Sec. VI APPLIED (his "Yes, apply them"): bold "up to 10^{11.5}" (was 10^11);
+  "factors of about 2 to 60, depending on the model" (was "a few to tens"); "potential of ordinary matter ... acting
+  together" and "fit the resulting fluxes to IceCube's flavor composition and spectrum" (as abstract); "so is" ellipsis
+  and "hit the lowest coupling of our grid" rewritten; limitations and outlook in separate paragraphs. Closing
+  sentence untouched (still his). 28 pages, no warnings. Sec. VI is the last main-text section (no Sec. VII); his
+  request: add an outlook paragraph on future flavor-identification improvements, as in NuFlavorGalacticPlane.
+- 2026-11-28 (16:45). Sec. VI outlook paragraph on flavor identification ADDED (his "Yes, add"): our forecasts use only
+  tracks, showers, double cascades; delayed light of muon decays and neutron captures (Li:2016kra, Steuer:2017tca,
+  Farrag:2023jut, IceCube:2025paj; nu_tau vs nu_e) and the energy where a track starts (Wen:2026ngx; nu_tau vs nu_mu)
+  could tighten the limits set by the flavor composition. Five INSPIRE entries added (sentence-case titles as in
+  NuFlavorGalacticPlane's refs.bib). Closing sentence now its own paragraph, "from source to detector," dropped (my
+  morning addition). 28 pages, no warnings. Next (his request): reread Secs. I-VI for cohesion, convoluted sentences,
+  clarity, and unnecessary numerical or implementation detail.
+- 2026-11-28 (17:30). Cohesion reread of Secs. I-VI APPLIED (his "Apply"): Table III row for xi added (1/2-1,
+  forecasts; today's data fixed at 1; checked on Tycho: Plan A configs bounds [0.5, 1], SI forecast fits report it);
+  Decays-and-scatterings paragraph no longer repeats the transport-term list; Milky Way "each neutrino stays in its
+  eigenstate as it crosses the Galaxy"; Fig. 5 paragraph trimmed to what the figure does not show; source-population
+  bookkeeping moved to App. B; event-sample binning details cut; "at 17 points" and "solving the transport at the
+  mass we report" cut; "eight future telescopes" in Sec. IV. Dropped my own "all with the priors of Ref." (unverified
+  scope). 28 pages, no warnings, Fig. 1 top of page 2. Not committed; Overleaf needs main.tex and references.bib.
+- 2026-11-28 (18:00). ABSTRACT REWRITTEN from scratch and APPROVED (his "Approved"; his brief: no BBN, sell the idea
+  and results, shorter): opportunity (three processes along the trip) -> gap (earlier works one at a time) -> full
+  transport, three families -> earlier L_e - L_alpha estimate misplaces limits by up to 11.5 orders, both directions
+  -> today's limits (L_e - L_mu < 1e-24 eV, L_e - L_tau < 1e-19 eV, only the CMB lifetime bound stronger; scalar on
+  nu_tau beats lab bounds 1 keV-4 MeV) -> eight telescopes, factors ~2-60. 237 -> 204 words. 28 pages, no warnings.
+  Not committed.
+- 2026-11-28 (18:30). APPENDICES (his question "which are needed"; his "Cut and fold"): Appendix "The flux at each
+  stage of propagation" (Fig. trip, flux_stops.pdf) CUT -- its point (the mediator's range decides which body acts)
+  is in Sec. II and Fig. 6; its pointer in Sec. III removed. "The Earth's chords" FOLDED into the transport appendix
+  as \subsubsection{The Earth} (Sec. III now points to app:transport; App. B intro "...inside the Milky Way and
+  through the Earth"). Roadmap updated. Now seven appendices, A-G; 27 pages (was 28), no warnings, Fig. 1 top of
+  page 2. figures/flux_stops.pdf and notebook cell 19 left in place, unused by the paper. Possible later trims (not
+  done): App. E's mean-free-path discussion, App. F's digitizing details. Not committed.
+- 2026-11-28 (18:45). STOPS APPENDIX RESTORED (his "Restore it. Never again be this careless"). My "not needed" verdict
+  was wrong: Fig. C.1 is the paper's only case where the Sun's potential changes the flavor (L_e - L_mu, 1e-20 eV,
+  g' = 1e-24: fractions change by up to 0.37 near the Earth; Fig. 6's Sun panel is flat), the only potential-only case,
+  and the only view across energy; at 1e-26 eV the Milky Way acts and the flux drops by up to 42%. Restored word for
+  word from the backup (section, figure, Sec. III pointer, roadmap); the Earth's-chords fold into App. B stays (his
+  approval). Eight appendices, A-H; 28 pages, no warnings, Fig. 1 top of page 2. Lesson saved in memory
+  (no_careless_cuts.md). Not committed.
