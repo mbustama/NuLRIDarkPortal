@@ -883,24 +883,6 @@
   }\href {https://doi.org/10.1016/0370-2693(92)91045-B} {\bibfield  {journal}
   {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume} {291}},\
   \bibinfo {pages} {278} (\bibinfo {year} {1992})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {G{\'o}rski}\ \emph {et~al.}(2005)\citenamefont
-  {G{\'o}rski}, \citenamefont {Hivon}, \citenamefont {Banday}, \citenamefont
-  {Wandelt}, \citenamefont {Hansen}, \citenamefont {Reinecke},\ and\
-  \citenamefont {Bartelmann}}]{Gorski:2004by}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~M.}\ \bibnamefont
-  {G{\'o}rski}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Hivon}},
-  \bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont {Banday}}, \bibinfo
-  {author} {\bibfnamefont {B.~D.}\ \bibnamefont {Wandelt}}, \bibinfo {author}
-  {\bibfnamefont {F.~K.}\ \bibnamefont {Hansen}}, \bibinfo {author}
-  {\bibfnamefont {M.}~\bibnamefont {Reinecke}},\ and\ \bibinfo {author}
-  {\bibfnamefont {M.}~\bibnamefont {Bartelmann}},\ }\bibfield  {title}
-  {\bibinfo {title} {{HEALPix: a framework for high-resolution discretization
-  and fast analysis of data distributed on the sphere}},\ }\href
-  {https://doi.org/10.1086/427976} {\bibfield  {journal} {\bibinfo  {journal}
-  {Astrophys. J.}\ }\textbf {\bibinfo {volume} {622}},\ \bibinfo {pages} {759}
-  (\bibinfo {year} {2005})},\ \Eprint {https://arxiv.org/abs/astro-ph/0409513}
-  {arXiv:astro-ph/0409513} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Ringwald}\ and\ \citenamefont
   {Wong}(2004)}]{Ringwald:2004np}%
   \BibitemOpen
@@ -944,6 +926,24 @@
   {number} {\bibinfo  {number} { (2020)},\ \bibinfo {pages} {015}},\ }\Eprint
   {https://arxiv.org/abs/1910.13388} {arXiv:1910.13388 [astro-ph.CO]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {G{\'o}rski}\ \emph {et~al.}(2005)\citenamefont
+  {G{\'o}rski}, \citenamefont {Hivon}, \citenamefont {Banday}, \citenamefont
+  {Wandelt}, \citenamefont {Hansen}, \citenamefont {Reinecke},\ and\
+  \citenamefont {Bartelmann}}]{Gorski:2004by}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~M.}\ \bibnamefont
+  {G{\'o}rski}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Hivon}},
+  \bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont {Banday}}, \bibinfo
+  {author} {\bibfnamefont {B.~D.}\ \bibnamefont {Wandelt}}, \bibinfo {author}
+  {\bibfnamefont {F.~K.}\ \bibnamefont {Hansen}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Reinecke}},\ and\ \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Bartelmann}},\ }\bibfield  {title}
+  {\bibinfo {title} {{HEALPix: a framework for high-resolution discretization
+  and fast analysis of data distributed on the sphere}},\ }\href
+  {https://doi.org/10.1086/427976} {\bibfield  {journal} {\bibinfo  {journal}
+  {Astrophys. J.}\ }\textbf {\bibinfo {volume} {622}},\ \bibinfo {pages} {759}
+  (\bibinfo {year} {2005})},\ \Eprint {https://arxiv.org/abs/astro-ph/0409513}
+  {arXiv:astro-ph/0409513} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Ilten}\ \emph {et~al.}(2018)\citenamefont {Ilten},
   \citenamefont {Soreq}, \citenamefont {Williams},\ and\ \citenamefont
   {Xue}}]{Ilten:2018crw}%

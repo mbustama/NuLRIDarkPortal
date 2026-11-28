@@ -468,7 +468,7 @@ Figure~\ref{fig:species} shows the flux of each of the six species, the three fl
 Its columns match the panels of Fig.~\ref{fig:schematic}: the Universe, a line of sight across the Milky Way, a path past the Sun, and a chord through the Earth.
 In these examples, secret interactions and the dark portal act only in the Universe, the first through absorption and the second through decays and scatterings.
 For $L_e - L_\mu$, decays in the Universe leave the flux mostly in $\nu_1$ and $\bar\nu_1$; the potential of the Milky Way then turns these into $\nu_\mu$ and $\bar\nu_e$ and opens decays of neutrinos into antineutrinos.
-Appendix~\ref{app:stops} shows how this depends on energy.
+Appendix~\ref{app:stops} shows two cases of $L_e - L_\mu$, across energy, in which the Sun or the Milky Way sets the flavor.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
@@ -574,7 +574,7 @@ For the future telescopes, the effect would be smaller still: by the time they t
  Ratio of antineutrinos to neutrinos, $\xi$ & 1/2--1 (today's data: fixed at 1) & Forecasts \\
  Normalization of the Galactic component & $0.91 \pm 0.18$ times the template, within 0--3 & All \\
  Fraction of $\nu_e$ at the extragalactic sources, $f_{e,S}$ & 1/3, or free within 0--1 & All \\
- Fraction of $\nu_e$ at the Galactic sources & 1/3, or free within 0--1 & All \\
+ Fraction of $\nu_e$ at the Galactic sources, $f_{e,{\rm G}}$ & 1/3, or free within 0--1 & All \\
  \multicolumn{3}{l}{\textit{Neutrino masses and mixing}} \\
  Lightest neutrino mass & $10^{-6}$--0.1~eV; sum of the masses below 0.12~eV (forecasts: 0.09~eV) at 95\%~C.L. & All \\
  Mixing angles, CP phase, and mass splittings & Fixed at the best fit of NuFIT~6.1 & All \\
@@ -854,39 +854,36 @@ The calculation is not tied to these three families: any new physics that change
 
 \section{The vertices of each model}
 \label{app:vertices}
-The transport works in the basis of neutrino mass states, $\nu_i$, related to the flavor states by $\nu_\alpha = \sum_i U_{\alpha i} \nu_i$.
+We write the couplings in the basis of neutrino mass states, $\nu_i$, related to the flavor states by $\nu_\alpha = \sum_i U_{\alpha i} \nu_i$.
 For the vector mediators of Eqs.~(\ref{equ:lag_le}), (\ref{equ:lag_dp}), and (\ref{equ:lag_si}), the mass states couple through the Hermitian matrix $G' = U^\dagger G U$, with $G = g' \mathbf{S}_\alpha$ for $L_e - L_\alpha$.
 For a scalar and Majorana neutrinos, they couple through the complex symmetric matrix $\lambda = U^T G U$.
 This matrix is real only without CP violation.
-For $\delta_{\rm CP} = 212^\circ$, even a flavor-universal coupling has off-diagonal entries of 1.1--13\% of $g$.
+For the value that we use, $\delta_{\rm CP} = 212^\circ$, even a flavor-universal coupling has off-diagonal entries of 1.1--13\% of $g$.
 No rate depends on the Majorana phases.
-When the scalar couples to a single flavor $\alpha$, so does $\delta_{\rm CP}$, since then $|\lambda_{ij}| = g\, |U_{\alpha i}| |U_{\alpha j}|$.
-For a scalar and Dirac neutrinos, the coupling is $-\phi \sum_{ij} h_{ij}\, \bar\nu_i \nu_j$, with $h = U^\dagger G U$.
-Since no observable fixes the mixing of the right-handed neutrinos, we give them that of the left-handed ones.
+When the scalar couples to a single flavor $\alpha$, the moduli $|\lambda_{ij}| = g\, |U_{\alpha i}| |U_{\alpha j}|$ are those of $U^\dagger G U$; the phases of $\lambda$ then drop out of the rates.
+For a scalar and Dirac neutrinos, no observable fixes the mixing of the right-handed neutrinos, so we give them that of the left-handed ones.
+The coupling is then $-\phi \sum_{ij} h_{ij}\, \bar\nu_i \nu_j$, with $h = U^\dagger G U$.
 
 We evaluate the diagrams with Majorana neutrinos by the fermion-flow rules of Ref.~\cite{Denner:1992me}.
-For Dirac neutrinos, the scalar changes chirality at each vertex, connecting a state that feels the weak interaction, $\nu_L$ or $\bar\nu_R$, with a sterile one, $\nu_R$ or $\bar\nu_L$.
-A relic at rest presents both helicities to the high-energy neutrino.
-Part of the secondaries of each collision are then sterile; the transport tracks them separately, per mass state and energy.
-
-In the scalar's processes of Fig.~\ref{fig:processes}, each vertex joins two Majorana neutrinos, so a high-energy neutrino is absorbed on a relic neutrino, not on a relic antineutrino.
+In these diagrams, each vertex of the scalar joins two neutrinos, so the scalar absorbs a high-energy neutrino on a relic neutrino, not on a relic antineutrino [Fig.~\ref{fig:processes}(b)].
+For Dirac neutrinos, the scalar changes chirality at each vertex: it connects a state that feels the weak interaction, $\nu_L$ or $\bar\nu_R$, which we call visible, with a sterile one, $\nu_R$ or $\bar\nu_L$.
+Thus, part of the secondaries of each collision are sterile; the transport tracks them separately, per mass state and energy.
+A relic at rest presents both helicities to the high-energy neutrino in equal shares; Appendix~\ref{app:thermal} treats moving relics.
 
 The longitudinal mode of a vector mediator couples through the divergence of its current.
 For Majorana neutrinos, written as left-handed Weyl fields $\chi_i$, the current $\sum_{ij} G'_{ij}\, \chi_i^\dagger \bar\sigma^\mu \chi_j$ has divergence $i \sum_{ij} G'_{ij} (m_i \chi_i \chi_j - m_j \chi_i^\dagger \chi_j^\dagger)$.
-At energies far above $M$, the longitudinal mode then acts as a scalar with the couplings $Y_{ij}$ of Eq.~(\ref{equ:goldstone}), through the term $-\frac{1}{2} \sum_{ij} Y_{ij}\, \phi\, \chi_i \chi_j + {\rm h.c.}$ in the Lagrangian~\cite{Allwicher:2021rtd}.
-We require the largest eigenvalue of the tree-level partial-wave matrices of these couplings, for two-fermion states with total angular momentum $J = 0$ and for fermion-scalar states with $J = 1/2$, to stay below $1/2$ in magnitude~\cite{Allwicher:2021rtd}.
+At energies far above $M$, the longitudinal mode acts as a scalar with the couplings $Y_{ij}$ of Eq.~(\ref{equ:goldstone}), through the Lagrangian term $-\frac{1}{2} \sum_{ij} Y_{ij}\, \phi\, \chi_i \chi_j + {\rm h.c.}$, where $\phi$ is the longitudinal mode~\cite{Allwicher:2021rtd}.
+We require the largest eigenvalue of the tree-level partial-wave matrices of these couplings, for two-fermion states with total angular momentum $J = 0$ and fermion-scalar states with $J = 1/2$, to stay below $1/2$ in magnitude~\cite{Allwicher:2021rtd}.
 
 
 \section{The transport equation in full}
 \label{app:transport}
-This appendix gives every term of Eq.~(\ref{equ:transport}) after the sources, Eq.~(\ref{equ:source}), and the transport inside the Milky Way and through the Earth.
-We write the terms for neutrinos; those for antineutrinos follow with each quantity replaced by its counterpart.
-Secondaries that a new interaction moves across the break of Eq.~(\ref{equ:bpl}) stay with the population of sources that emitted their parents.
+This appendix gives the terms of Eq.~(\ref{equ:transport}) other than the sources, and the transport inside the Milky Way and through the Earth.
+We write them for neutrinos; those for antineutrinos follow as in Sec.~\ref{sec:trip}.
 
 \subsubsection{Absorption and its secondaries}
 The rate of absorption is that of Eq.~(\ref{equ:absorption}).
-For a vector, an absorption gives back one neutrino and one antineutrino.
-The neutrinos that absorption returns into state $a$ at energy $E$ are
+For a vector, the neutrinos that absorption returns into state $a$ at energy $E$ are
 \begin{equation}
  \label{equ:secondaries}
  \begin{split}
@@ -894,27 +891,29 @@ The neutrinos that absorption returns into state $a$ at energy $E$ are
  & + \frac{3(E'-E)^2}{E'^3} \sum_c \bar\Gamma^{\rm abs}_c \bar F_c \bigg]_{E'} \;,
  \end{split}
 \end{equation}
-where the first term comes from absorbed neutrinos and the second from absorbed antineutrinos.
+where the first term comes from absorbed neutrinos and the second from absorbed antineutrinos, since each absorption gives back one neutrino and one antineutrino.
 For a scalar, which decays isotropically, both secondaries follow the flat spectrum $1/E'$ instead.
-The share of the secondaries that enter state $a$, $\beta_a = {\rm Re}(W^\dagger G G^\dagger W)_{aa} / [{\rm Tr}(G G^\dagger) + 24\pi\Gamma_{\rm vis}/M]$, follows from the coupling of the mediator to that state, with $\Gamma_{\rm vis}$ its width into charged leptons.
+The factor $\beta_a = {\rm Re}(W^\dagger G G^\dagger W)_{aa} / [{\rm Tr}(G G^\dagger) + 24\pi\Gamma_{\rm vis}/M]$, with $\Gamma_{\rm vis}$ the width of the mediator into charged leptons, is the share of the decays of the mediator that feed state $a$.
 Summed over states, it is the branching ratio of the mediator into neutrinos.
 
 \subsubsection{Scatterings on the relics}
-They move neutrinos from state $a$ to state $b$ at the rate
+Scatterings with small momentum transfer move neutrinos from state $a$ to state $b$ at the rate
 \begin{equation}
  \label{equ:soft}
  R_{ba} = \Gamma_{\rm u}(z)\, |G_{ba}|^2\, \frac{\omega_{ab}^2}{\omega_{ab}^2 + D_{ab}^2} \;,
 \end{equation}
-where $G_{ba} = \langle b|G|a\rangle$, and $\omega_{ab}$ is the difference between the energies of the two states.
+where $G_{ba} = \langle b|G|a\rangle$ and $\omega_{ab}$ is the difference between the energies of the two states.
 The damping $D_{ab}$ combines the rates at which scatterings and decays remove neutrinos from the two states.
-When it exceeds the splitting $\omega_{ab}$, the conversions are suppressed.
-The rate per unit coupling squared, $\Gamma_{\rm u}(z) \propto n_{\rm hel} (1+z)^3 / [M^2 + m_D^2(z)]$, grows with today's number density of relics in each mass state and helicity, $n_{\rm hel}$ (defined after Eq.~(\ref{equ:absorption})), and falls with the mass of the mediator, increased by its screening mass $m_D$ in the gas of relics.
+When it exceeds $\omega_{ab}$, the last factor of Eq.~(\ref{equ:soft}) suppresses the rate.
+The rate per unit coupling squared, $\Gamma_{\rm u}(z) \propto n_{\rm hel} (1+z)^3 / [M^2 + m_D^2(z)]$, is proportional to the density of relics, with $n_{\rm hel}$ defined after Eq.~(\ref{equ:absorption}).
+It falls with the mass of the mediator, to which the gas of relics adds a screening mass, $m_D$.
 
 \subsubsection{Energy loss to relics that change mass}
-A soft scattering $\nu_a \nu_r \to \nu_c \nu_s$ that leaves the relic in another mass state, $s \neq r$, has the same forward peak as the elastic one, since the relic keeps its light-cone momentum $p_r^- = E_r - p_{r\parallel}$, where $E_r$ is its energy and $p_{r\parallel}$ its momentum along the beam.
-The beam neutrino pays for the change of mass, $\omega_{rs} = (m_s^2 - m_r^2)/(2 p_r^-)$ per scattering: it loses energy when the relic moves to a heavier state and gains it when the relic moves to a lighter one.
-Once weighted with the flux factor $p_r^-/E_r$, this cost per unit time depends neither on the direction of the relic nor on the energy of the beam neutrino.
-A neutrino in state $a$ thus loses observed energy at the rate
+A scattering with small momentum transfer, $\nu_a \nu_r \to \nu_c \nu_s$, can leave the relic in another mass state, $s \neq r$.
+It is then as forward as one that leaves the relic in its state, since the relic keeps its light-cone momentum $p_r^- = E_r - p_{r\parallel}$, with $E_r$ its energy and $p_{r\parallel}$ its momentum along the beam.
+Each such scattering takes the energy $\omega_{rs} = (m_s^2 - m_r^2)/(2 p_r^-)$ from the beam neutrino: it loses energy when the relic moves to a heavier state and gains it when the relic moves to a lighter one.
+The rate of these scatterings carries the flux factor $p_r^-/E_r$, so the energy lost per unit time depends neither on the direction of the relic nor on the energy of the beam neutrino.
+Thus, a neutrino in state $a$ loses observed energy at the rate
 \begin{equation}
  \label{equ:loss}
  b_a(E, z) = \frac{C(z)\, (G G^\dagger)_{aa}}{1+z} \;,
@@ -927,11 +926,8 @@ with the coefficient, summed over changes of relic mass,
  & \times \sum_{r \neq s} \eta_r\, |G'_{sr}|^2 \left( m_s^2 - m_r^2 \right) \left\langle \frac{1}{E_r} \right\rangle \;,
  \end{split}
 \end{equation}
-where $\eta_r$ is the occupation of relic state $r$ relative to that at production, which also sets its temperature, $T_{\nu,0} (1+z)\, \eta_r^{1/3}$, and the brackets average over its thermal energies.
-Dirac relics couple to the vector only through their left-chiral share, so $\langle 1/E_r \rangle$ becomes $\langle (1+v_r)/(2E_r) \rangle$, with $v_r$ the speed of the relic.
-
-Where the relics have decayed into $\nu_1$, we take them as $\nu_1$ alone, three times as many as in one state, in a hotter Fermi-Dirac gas that stands for the products of the decays.
-Varying their number between one and three times that of one state, and $\langle 1/E_r \rangle$ by a factor of two either way, changes our limits only at $M = 10^{-2}$~eV, for the IceCube spectrum, where ours is the weaker limit.
+where $\eta_r$ is the number of relics in state $r$ relative to that at decoupling, and the brackets average over their thermal energies, at the temperature $T_{\nu,0} (1+z)\, \eta_r^{1/3}$.
+Dirac relics couple to the vector only through their left-chiral part, so $\langle 1/E_r \rangle$ becomes $\langle (1+v_r)/(2E_r) \rangle$, with $v_r$ the speed of the relic.
 
 \subsubsection{Decays}
 State $a$ decays at the total rate
@@ -939,104 +935,109 @@ State $a$ decays at the total rate
  \label{equ:decay_loss}
  \Gamma^{\rm dec}_a(E, z) = \sum_b \int_{x_-}^{x_+} dx\, \frac{d\Gamma_{a \to b}}{dx} \;,
 \end{equation}
-where $b$ runs over the open daughter states of neutrinos and antineutrinos alike, and the rates and kinematic limits are those of Appendix~\ref{app:decay}.
+where $b$ runs over the open daughter states, of neutrinos and antineutrinos alike, and the rates and kinematic limits are those of Appendix~\ref{app:decay}.
 In vacuum, it is the sum of the rates $\Gamma_{i \to j}$ of the mass state, which fall as $m_i / [E(1+z)]$.
 The daughters return to the flux as
 \begin{equation}
  \label{equ:decay_gain}
  \mathcal{D}_a(E, z) = \sum_b \int_E^\infty \frac{dE'}{E'} \left. \frac{d\Gamma_{b \to a}}{dx} \right|_{x = E/E'} F_b(E') \;,
 \end{equation}
-where the rates vanish outside each window $x_- \leq x \leq x_+$, and the daughters that flip their helicity, for Majorana neutrinos, come from parents of the other kind.
-The mediators that these decays emit enter Eq.~(\ref{equ:mediators}) through $\mathcal{P}_h$, the rate of decays that emit a mediator of helicity $h$ with the energy $(1 - x) E'$ of the parent that the daughter does not take.
+where the rates vanish outside each window $x_- \leq x \leq x_+$.
+For Majorana neutrinos, the daughters that flip their helicity come from antineutrinos, with $\bar F_b$ in place of $F_b$.
+The mediators that these decays emit enter Eq.~(\ref{equ:mediators}) through $\mathcal{P}_h$, the rate at which the decays emit a mediator of helicity $h$; each mediator takes the energy $(1 - x) E'$ that its daughter leaves.
 Each mediator that decays adds its two daughters, with the energies of Appendix~\ref{app:decay}, to $\mathcal{M}_a$ and to its counterpart for antineutrinos.
-Each decay of a neutrino keeps one neutrino, and each decay of a mediator adds two, so only the decays of the mediators change the number of neutrinos and antineutrinos.
+Since each decay of a neutrino leaves one neutrino or antineutrino, only the decays of the mediators, which add two, change the number of neutrinos and antineutrinos.
 
-The relics decay as well; we describe their population after the decays with the energy loss, above.
+The relics decay as well.
+Where they have decayed into $\nu_1$, we take them as $\nu_1$ alone, three times as many as in one state ($\eta_1 = 3$), in a Fermi--Dirac gas hotter by $3^{1/3}$ that stands for the products of the decays; both the scatterings and the energy loss use it.
+Varying their number between one and three times that of one state, and $\langle 1/E_r \rangle$ by a factor of two either way, changes our limits only at $M = 10^{-2}$~eV, with today's data, where our choice of three times gives the weaker limit.
 
 \subsubsection{The Milky Way}
-Inside the Galaxy, the number $G_a(E, \ell, \hat n)$ of neutrinos that travel toward the Sun along direction $\hat n$, at distance $\ell$ from it, evolves as
+Inside the Galaxy, the number $F_a(E, \ell, \hat n)$ of neutrinos that travel toward the Sun along direction $\hat n$, at distance $\ell$ from it, evolves as
 \begin{equation}
  \label{equ:galactic}
  \begin{split}
- -\frac{\partial G_a}{\partial \ell} = \; & j_a + \sum_{b \neq a} \left( R_{ab} G_b - R_{ba} G_a \right) \\
- & + \frac{\partial}{\partial E} \left( b_a G_a \right) - \Gamma^{\rm dec}_a G_a + \mathcal{D}_a \;,
+ -\frac{\partial F_a}{\partial \ell} = \; & j_a + \sum_{b \neq a} \left( R_{ab} F_b - R_{ba} F_a \right) \\
+ & + \frac{\partial}{\partial E} \left( b_a F_a \right) - \Gamma^{\rm dec}_a F_a + \mathcal{D}_a \;,
  \end{split}
 \end{equation}
-with every rate evaluated today, in the eigenstates of the local potential, and absorption (Sec.~\ref{sec:trip}) and the decays of the mediators (Appendix~\ref{app:decay}) left out.
+with every rate evaluated today, in the eigenstates of the local potential.
+Absorption and the decays of the mediators are negligible there (Sec.~\ref{sec:trip} and Appendix~\ref{app:decay}), so we leave them out.
+We take the density of the relics as the cosmological mean, neglecting their clustering in the Milky Way~\cite{Ringwald:2004np, deSalas:2017wtt, Mertsch:2019qjv}.
 The Galaxy emits, per unit length,
 \begin{equation}
  \label{equ:emission}
  \begin{split}
  j_a = \; & \tfrac{3}{2}\, N_{\rm G}\, I(E, \hat n) \left[ w_{\rm gas}\, q_{\rm gas}(\ell, \hat n) + (1 - w_{\rm gas})\, q_{\rm src}(\ell, \hat n) \right] \\
- & \times \sum_\alpha f_\alpha\, |\langle\nu_\alpha|a\rangle|^2 \;,
+ & \times \sum_\alpha f_{\alpha,{\rm G}}\, |\langle\nu_\alpha|a\rangle|^2 \;,
  \end{split}
 \end{equation}
-where $I$ is the intensity per flavor, neutrinos plus antineutrinos, of the template of Ref.~\cite{Schwefer:2022zly}, so that the factor $3/2$ gives all three flavors of one kind.
-The normalization $N_{\rm G}$ is free in the fits; $w_{\rm gas}$ is the share of the emission from the gas.
-The distributions $q_{\rm gas}$ and $q_{\rm src}$ of the emission from the gas and from unresolved sources along the line of sight are normalized to one; $(f_e, f_\mu, f_\tau) = (x, 1-x, 0)$ is the flavor composition at emission.
-Where the Galactic potential allows decays that the cosmological potential forbids, the extragalactic flux crosses the Galaxy by the same equation without emission, along every line of sight, and is then averaged within each band of declination.
+where $I$ is the intensity per flavor, neutrinos plus antineutrinos, of the template of Ref.~\cite{Schwefer:2022zly}; the factor $3/2$ turns it into that of neutrinos alone, of all three flavors.
+The fits vary the normalization $N_{\rm G}$ (Table~\ref{tab:params}); $w_{\rm gas}$ is the share of the emission from the gas.
+The distributions $q_{\rm gas}$ and $q_{\rm src}$ of the emission from the gas and from unresolved sources along the line of sight are normalized to one.
+The Galactic sources emit no $\nu_\tau$, so $f_{\mu,{\rm G}} = 1 - f_{e,{\rm G}}$ and $f_{\tau,{\rm G}} = 0$, with $f_{e,{\rm G}}$ their fraction of $\nu_e$ (Table~\ref{tab:params}).
+Where the Galactic potential opens decays that the cosmological one forbids, the extragalactic flux crosses the Galaxy by Eq.~(\ref{equ:galactic}), without emission, along every line of sight; we then average it within each band of declination.
 
 \subsubsection{The Earth}
 A neutrino that reaches the detector from zenith angle $\theta_z$ crosses a chord of the Earth or, from above, only the ice over the detector.
-Along each chord, we evolve the density matrix by Eq.~(\ref{equ:coherent}), with the potential of Eq.~(\ref{equ:potential}) computed from the electron density of the Preliminary Reference Earth Model~\cite{Dziewonski:1981xy}.
-When the range of the mediator approaches the thickness of a layer, the potential relaxes across each boundary between layers over a length $1/M$.
-We average the chords over the sky within each band of declination; where the potential is large, we integrate exactly over $\cos\theta_z$ the terms of the density matrix that oscillate rapidly from one chord to the next.
+Along each chord, we evolve the density matrix by Eq.~(\ref{equ:coherent}), with the potentials of Sec.~\ref{sec:trip}.
+When the range of the mediator approaches the thickness of a layer of the Earth, the potential relaxes across each boundary between layers over a length $1/M$.
+We average the flux at the detector over the chords within each band of declination; where the potential is large, we integrate exactly over $\cos\theta_z$ the terms of the density matrix that oscillate rapidly from one chord to the next.
 
 \subsubsection{Numerical solution}
-We solve Eq.~(\ref{equ:transport}) on a grid of energies uniform in $\ln E$, from 4.6~TeV (1.0~TeV for IceCube's events of Fig.~\ref{fig:events} and 99~GeV for the future telescopes) to 30~PeV, extended to 300~PeV so that the neutrinos injected above 30~PeV, and their daughters and secondaries, enter it.
+We solve Eq.~(\ref{equ:transport}) on a grid of energies uniform in $\ln E$, from 4.6~TeV (1.0~TeV for IceCube's events of Fig.~\ref{fig:events} and 99~GeV for the future telescopes) to 30~PeV.
+We extend the grid up to 300~PeV, so that it also holds the neutrinos injected above 30~PeV, whose daughters and secondaries can fall below that energy.
 The numerical errors stay below 1\% in the flux, mostly as a shift common to all energies that the free normalization of the flux absorbs, and below $10^{-3}$ in the flavor fractions.
 Since the transport is linear in its sources, we solve it once for each population of sources and at a few values of each spectral index, and interpolate between them in the fits.
+Neutrinos and their secondaries stay in the population of sources that emitted them, even when a new interaction moves them across the break of Eq.~(\ref{equ:bpl}).
 We compute the flux in 768 directions, the pixels of HEALPix with $N_{\rm side} = 8$~\cite{Gorski:2004by}.
 
 \section{The flux at each stage of propagation}
 \label{app:stops}
 
-Figure~\ref{fig:trip} shows the flux and its flavor composition at four stops of the trip, from 10~TeV to 30~PeV: as it reaches the Milky Way, after crossing it, near the Earth, and at the detector.
+Figure~\ref{fig:trip} shows the flux and its flavor composition at four stops of the trip, from 10~TeV to 30~PeV: on arrival at the Milky Way, after crossing it, near the Earth, and at the detector.
 Its top row shows the flux of all flavors relative to that on arrival at the Milky Way; the rows below show the fraction of each flavor.
-Its two columns are $L_e - L_\mu$ at $10^{-20}$~eV, with $g' = 10^{-24}$, and at $10^{-26}$~eV, with $g' = 10^{-27}$.
-At $10^{-20}$~eV, the flavor composition changes at the stop near the Earth, where the Sun's potential acts; at $10^{-26}$~eV, it changes at the stop after the Milky Way, where the flux also drops.
+Its two columns are two cases of $L_e - L_\mu$, with the parameters given above each.
+At $10^{-20}$~eV, the flavor composition changes on the way to the Earth, where the Sun's potential acts; at $10^{-26}$~eV, it changes across the Milky Way, where the flux also drops.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/flux_stops.pdf}
- \caption{\textbf{\textit{Flux and flavor composition of high-energy neutrinos at the stops of their trip.}} \textit{Top:} the flux of all flavors, neutrinos plus antineutrinos, relative to its value on arrival at the Milky Way. \textit{Below:} the fraction of each flavor. The sources emit $\nu_e : \nu_\mu : \nu_\tau = 1 : 2 : 0$ with a spectrum $E^{-2.5}$; the neutrino masses follow the normal ordering, with a lightest mass of $10^{-6}$~eV. See Sec.~\ref{sec:trip} and Appendix~\ref{app:stops} for details. Which stop shapes the flux depends on the range of the mediator: the Sun, for $M = 10^{-20}$~eV, and the Milky Way, for $M = 10^{-26}$~eV.}
+ \caption{\textbf{\textit{Flux and flavor composition of high-energy neutrinos at the stops of their trip.}} \textit{Top:} the flux of all flavors, neutrinos plus antineutrinos, relative to its value on arrival at the Milky Way. \textit{Below:} the fraction of each flavor. The sources have the flavor composition of pion decay and a spectrum $E^{-2.5}$; the neutrino masses follow the normal ordering, with a lightest mass of $10^{-6}$~eV. See Sec.~\ref{sec:trip} and Appendix~\ref{app:stops} for details. Which stop shapes the flux depends on the range of the mediator: the Sun, for $M = 10^{-20}$~eV, and the Milky Way, for $M = 10^{-26}$~eV.}
  \label{fig:trip}
 \end{figure*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Thermal absorption rates and the relics' helicity}
 \label{app:thermal}
-Absorption on a relic of mass $m_r$ is a resonance at $s = M^2$, where $s$ is the square of the energy of the collision in its center-of-momentum frame.
-For a relic at rest, $s = 2E(1+z)\, m_r$.
-The relics, however, move, with Fermi--Dirac momenta at the temperature $T_{\nu,0}(1+z)$.
-A relic of energy $E_p$ and momentum $p$ that meets the high-energy neutrino at an angle $\theta$ gives $s = m_r^2 + 2E(1+z)\, \epsilon$, with $\epsilon = E_p - p\cos\theta$.
-Thus, the motion of the relics spreads the resonance over a range of energies, most of all for a relativistic lightest relic~\cite{Doring:2023vmk, Wang:2025qap}.
-For a vector coupled to left-handed neutrinos, the width of the mediator into neutrinos is $\Gamma = M\, {\rm Tr}(G G^\dagger) / (24\pi)$, to which its width into charged leptons adds where those decays are open; for a scalar, it is $M\, {\rm Tr}(G G^\dagger) / (16\pi)$ with Majorana neutrinos and $M\, {\rm Tr}(G G^\dagger) / (8\pi)$ with Dirac neutrinos.
+Absorption on a relic of mass $m_r$ is resonant at $s = M^2$ (Sec.~\ref{sec:trip}).
+A relic of energy $E_p$ and momentum $p$ that meets the high-energy neutrino at an angle $\theta$ gives $s = m_r^2 + 2E(1+z)\, \epsilon$, with $\epsilon = E_p - p\cos\theta$, instead of $s = 2E(1+z)\, m_r$ for a relic at rest.
+Averaged over the Fermi--Dirac momenta of the relics, the resonance spreads over a range of energies, most of all for a relativistic lightest relic~\cite{Doring:2023vmk, Wang:2025qap}.
+For a vector coupled to left-handed neutrinos, the width of the mediator into neutrinos is $\Gamma_{\rm med} = M\, {\rm Tr}(G G^\dagger) / (24\pi)$, to which $\Gamma_{\rm vis}$ adds where decays into charged leptons are open; for a scalar, it is $M\, {\rm Tr}(G G^\dagger) / (16\pi)$ with Majorana neutrinos and $M\, {\rm Tr}(G G^\dagger) / (8\pi)$ with Dirac neutrinos.
 
-At MeV masses, we average every term of the collision over the momenta of the relics, not only the resonance.
+At MeV masses, we average every collision term over the momenta of the relics, not only the resonance.
 Each product of a collision is boosted along the incoming neutrino by a Lorentz factor of about $E/\sqrt{s} \sim 10^8$.
 Its share of the energy is the same in the frame of the relic as in the cosmological frame, so the energy spectra of the products depend on $s$ alone.
 Averaging over the momenta of the relics then reduces to averaging over $s$.
 
-A Dirac relic retains its helicity from the time of decoupling: $-1/2$ for a neutrino and $+1/2$ for an antineutrino.
-At rest and averaged over directions, it is unpolarized; in motion, its spin follows its momentum.
-The spin of a relic neutrino along the direction of the incoming neutrino is
+A Dirac relic keeps the helicity it had at decoupling, $-1/2$ for a neutrino and $+1/2$ for an antineutrino.
+Its spin along the direction of the incoming neutrino then depends on the direction of its motion; for a relic neutrino, it is
 \begin{equation}
  \label{equ:polarization}
  \pi = \frac{E_p\, \epsilon - m_r^2}{p\, \epsilon} \;,
 \end{equation}
 from $-1$ for a relic that moves along with the incoming neutrino to $+1$ for one that moves against it.
+For a relic at rest, averaged over directions, it vanishes.
 After averaging over the azimuth of the final state, the squared amplitude of a collision is
 \begin{equation}
  \label{equ:helicity_mix}
  |\mathcal{M}|^2 = \frac{1 + \pi}{2}\, |\mathcal{M}_L|^2 + \frac{1 - \pi}{2}\, |\mathcal{M}_R|^2 \;,
 \end{equation}
 up to terms of order $m_r^2/s$, where $\mathcal{M}_L$ and $\mathcal{M}_R$ are the amplitudes for a massless relic of left- or right-handed chirality at the same $s$.
-A vector couples only to the left-handed part; a scalar couples to both, with the visible and sterile secondaries of Appendix~\ref{app:vertices}.
-We take the density of relics everywhere as the cosmological mean, neglecting their clustering in the Milky Way~\cite{Ringwald:2004np, deSalas:2017wtt, Mertsch:2019qjv}.
+A vector couples only to the left-chiral part of the relic; a scalar couples to both, with the visible and sterile secondaries of Appendix~\ref{app:vertices}.
 
-Figure~\ref{fig:helicity} shows the consequences for a $\nu_e$-coupled mediator, with Dirac neutrinos: the flux over that with no new interaction, versus energy, for a scalar (top) and a vector (bottom), at $M = 31.6$~keV with $g = 2 \times 10^{-3}$ and $M = 4.22$~MeV with $g = 1.35 \times 10^{-3}$ (left and right), for lightest neutrino masses of $10^{-6}$~eV (thick lines) and 0.03~eV (thin lines).
+Figure~\ref{fig:helicity} shows the flux relative to that without a new interaction, for a mediator coupled to $\nu_e$ and Dirac neutrinos: for the scalar (top) and the vector (bottom), each at two masses, with the parameters given above each panel, and for two lightest neutrino masses.
 Its lines compare relics at rest, relics in motion without their helicity, and relics in motion with it.
 With a relativistic lightest relic, the helicity matters most: the scalar's resonance on it nearly disappears, while the vector's deepens.
 
@@ -1053,58 +1054,59 @@ With a relativistic lightest relic, the helicity matters most: the scalar's reso
 \label{app:decay}
 A neutrino $\nu_i$ decays into a lighter $\nu_j$ and the mediator when $m_i > m_j + M$ [Fig.~\ref{fig:processes}(g)].
 In vacuum, a neutrino of observed energy $E'$ at redshift $z$ decays at the rate $\Gamma_{i \to j} = \Gamma^{\rm rest}_{ij}\, m_i / [E'(1+z)]$, with $\Gamma^{\rm rest}_{ij}$ the rate at rest.
-The fraction $x = E/E'$ of its parent's energy that the daughter takes is distributed as
+The daughter takes a fraction $x = E/E'$ of the energy of its parent, distributed as
 \begin{equation}
  \label{equ:daughters}
  \frac{d\Gamma^{\rm keep,\,flip}_{i \to j}}{dE} = \frac{\Gamma_{i \to j}}{E'} \left[ a + b\, x + \frac{c}{x} \right]^{\rm keep,\,flip}_{ij}
 \end{equation}
 between the kinematic limits $x_-$ and $x_+$, with coefficients $a$, $b$, $c$ that follow from the helicity amplitudes of the decay.
 The daughter keeps the helicity of its parent (``keep'') or, for Majorana neutrinos, flips it and emerges as an antineutrino (``flip'').
-Every decay keeps one neutrino, so decays conserve the number of neutrinos while they lower their energy.
+Each decay leaves one neutrino or antineutrino, so decays conserve their total number while they lower their energy.
 
 Inside a potential, decays connect the eigenstates of Eq.~(\ref{equ:hamiltonian}), since those are the states in which the neutrinos propagate.
-Writing the potential as $\mathbf{V} = A\, \mathbf{S}$, the eigenvalues of ${\rm diag}(m_i^2) + \sigma\, U^\dagger \mathbf{S} U$, with $\sigma = 2E(1+z) A$, are the effective squared masses $\mu_a(\sigma)$.
+We write the potential of Eq.~(\ref{equ:potential}) as $\mathbf{V} = A\, \mathbf{S}_\alpha$; the eigenvalues of ${\rm diag}(m_i^2) + \sigma\, U^\dagger \mathbf{S}_\alpha U$, with $\sigma = 2E(1+z) A$, are the effective squared masses $\mu_a(\sigma)$.
 A parent in state $a$ with energy $E'$ yields a daughter in state $b$ with energy $xE'$; parent and daughter are projected on their own eigenvectors, evaluated at $\sigma$ and $x\sigma$, respectively.
-Energy conservation fixes the daughter's transverse momentum,
+Energy conservation fixes the transverse momentum of the daughter,
 \begin{equation}
  \label{equ:window}
  k_T^2 = (1 - x) \left[ x\, \mu_a(\sigma) - \mu_b(x\sigma) \right] - x M^2 \geq 0 \;,
 \end{equation}
-and the rate is $d\Gamma_{a \to b}/dx = |\mathcal{A}_{a \to b}|^2 / [16\pi E'(1+z)]$, with the amplitude of the decay
+which sets the kinematic limits $x_\pm$.
+The rate is $d\Gamma_{a \to b}/dx = |\mathcal{A}_{a \to b}|^2 / [16\pi E'(1+z)]$, with the amplitude of the decay
 \begin{equation}
  \label{equ:medium_amp}
  \mathcal{A}_{a \to b} = \sum_{ij} c^*_{jb}(x\sigma)\, c_{ia}(\sigma)\, \mathcal{V}_{ji} \;.
 \end{equation}
 Here, $c_{ia} = \langle\nu_i|a\rangle$ and $\mathcal{V}_{ji}$ is the vacuum amplitude for $\nu_i$ to decay into $\nu_j$ and the mediator.
 
-The potential does not act as a mass in the amplitude; it enters only through the eigenvectors and the kinematic window.
-A state cannot decay into itself or into a state of the same kind that lies above it, so the lowest state of each kind decays only by flipping its helicity.
+The potential does not act as a mass in the amplitude; it enters only through the eigenvectors and the kinematic limits.
+A neutrino state cannot decay into itself or into a neutrino state that lies above it, so the lowest neutrino state decays only by flipping its helicity; the same holds for antineutrinos.
 A potential also opens the decay of a neutrino state into the antineutrino state with the same label, which is closed in vacuum.
 Without a potential, these rates reduce to those of Eq.~(\ref{equ:daughters}).
 
-This treatment is valid as long as the width of every state stays well below its separation from the other states in effective mass squared, \ie, as long as $\zeta_a = 2E'(1+z)\, \Gamma_a / \min_b |\mu_a - \mu_b| \ll 1$; the corrections are of order $\zeta_a$.
+This treatment holds while the width of each state stays well below its separation from the other states in effective squared mass, \ie, while $\zeta_a = 2E'(1+z)\, \Gamma^{\rm dec}_a / \min_b |\mu_a - \mu_b| \ll 1$; the corrections are of order $\zeta_a$.
 Near the line of perturbative unitarity, at $g/M$ of 10 to 100~eV$^{-1}$, $\zeta_a$ reaches 0.1--0.5, so the decay rates there are uncertain by that fraction.
 
 The mediators that these decays emit can decay in turn.
-When the mediator is heavier than two neutrinos, $M > m_k + m_l$, it decays in flight into the pair $\nu_k \nu_l$ [Fig.~\ref{fig:processes}(f)].
-The decay returns the mediator's energy to the flux, as neutrinos and antineutrinos with less energy than the neutrino that emitted it.
+When the mediator is heavier than the sum of two neutrino masses, $M > m_k + m_l$, it decays in flight into the pair $\nu_k \nu_l$ [Fig.~\ref{fig:processes}(f)].
+The decay returns the energy of the mediator to the flux, as neutrinos and antineutrinos with less energy than the neutrino that emitted it.
 We follow these mediators by helicity, which sets how the energy divides between the two daughters: three populations for a vector mediator and one for a scalar, which decays isotropically.
-A mediator of observed energy $E'$ decays at the rate $\Gamma_{\rm med}\, M / [E'(1+z)]$ whatever its helicity, where $\Gamma_{\rm med}$ is its width at rest into neutrino pairs.
-Its helicity at emission and the energies of its daughters follow from the helicity amplitudes of the two decays.
-We take the mediators still alive today as invisible; across the Milky Way, they would decay about $10^{-5}$ times as much as over their cosmological trip.
-For Dirac neutrinos, a scalar decays into one active and one sterile neutrino; a vector decays into two active ones.
+The rate of decay of Eq.~(\ref{equ:mediators}) is the same for every helicity; the helicity at emission and the energies of the daughters follow from the helicity amplitudes of the emission and of the decay.
+For Dirac neutrinos, a scalar decays into one visible and one sterile neutrino; a vector decays into two visible ones.
+We take the mediators that have not decayed by today as invisible; across the Milky Way, they would decay about $10^{-5}$ times as much as over their cosmological trip.
 
 Emission and decay in flight occur together, at couplings near our limits, only for $M$ between about $9 \times 10^{-3}$ and $5 \times 10^{-2}$~eV, where only $\nu_3$ can emit the mediator.
-At smaller masses, they occur only at couplings two to four orders of magnitude above our limits.
-At $M = 10^{-2}$~eV and a coupling of $10^{-5}$, the decay back nearly doubles the flux at Earth.
+At smaller masses, they occur together only at couplings two to four orders of magnitude above our limits.
+At $M = 10^{-2}$~eV and a coupling of $10^{-5}$, the decays of the mediators nearly double the flux at Earth.
 
-We neglect decays from the Sun on.
-There, they change a state by more than $10^{-3}$ only where the flavor already follows the potential, at $\sigma / \Delta m^2_{21} \geq 840$ in the Sun and $\geq 3.4 \times 10^5$ in the Earth; the lowest states, as which the flux arrives, never decay there.
+From the Sun on, we neglect decays.
+There, they change a state by more than $10^{-3}$ only where the potential already sets the flavor, at $\sigma / \Delta m^2_{21} \geq 840$ in the Sun and $\geq 3.4 \times 10^5$ in the Earth, and never for the lowest states, in which decays in the Universe leave the flux.
 
 \section{The collision terms in full}
 \label{app:si}
-Where the potential is negligible, as for mediators above 1~keV and for secret interactions at every mass, the eigenstates of Eq.~(\ref{equ:hamiltonian}) are the mass states, and $F_i(E, z)$ counts the neutrinos per unit energy in $\nu_i$.
-There we write the collision terms of Eq.~(\ref{equ:transport}), $-\Gamma^{\rm abs}_i F_i + \mathcal{R}_i + \sum_{j \neq i} (R_{ij} F_j - R_{ji} F_i)$, together, as
+For secret interactions at every mass, and for the dark portal and $L_e - L_\alpha$ above 1~keV, the potential is negligible.
+The eigenstates of Eq.~(\ref{equ:hamiltonian}) are then the mass states, with $F_i(E, z)$ the number of neutrinos per unit energy in $\nu_i$.
+There, the collision terms of Eq.~(\ref{equ:transport}), $-\Gamma^{\rm abs}_i F_i + \mathcal{R}_i + \sum_{j \neq i} (R_{ij} F_j - R_{ji} F_i)$, become one term that includes every collision with the relics,
 \begin{equation}
  \label{equ:collisions}
  \begin{split}
@@ -1112,7 +1114,7 @@ There we write the collision terms of Eq.~(\ref{equ:transport}), $-\Gamma^{\rm a
  & + \sum_j \int_E^\infty dE'\, K_{ij}(E, E')\, \Gamma_j(E')\, F_j(E') \;,
  \end{split}
 \end{equation}
-where $\Gamma_i$ is the total rate of collisions on the relics, and $K_{ij}(E, E')$ is the energy spectrum of the neutrinos in state $i$ that a collision of $\nu_j$ with energy $E'$ produces.
+where $\Gamma_i$ is the total rate of collisions on the relics and $K_{ij}(E, E')$ is the energy spectrum of the neutrinos in state $i$ that a collision of $\nu_j$ with energy $E'$ produces.
 The energy loss, the decays, and the mediators that the decays emit keep their terms in Eq.~(\ref{equ:transport}).
 
 For Majorana neutrinos, one population holds both helicities of each mass state, since the interaction treats them alike; we split it between neutrinos and antineutrinos in the proportions of the sources.
@@ -1125,18 +1127,16 @@ First, the Majorana mass states couple through the complex matrix $\lambda = U^T
 Second, pair production sums the exchanged mass states coherently; for a coupling to a single flavor, this makes its cross section 1.8 to 2.6 times the one printed in Eqs.~(A10) and (A11) of Ref.~\cite{Esteban:2021tub}.
 For the vector, we derive the cross sections from Eq.~(\ref{equ:lag_si}).
 
-We use these collision terms for secret interactions at every mass, and for the dark portal and $L_e - L_\alpha$ at MeV masses, where their potential is negligible.
-Below 1~keV, they also carry the dark portal's and $L_e - L_\alpha$'s scatterings with large momentum transfer, for couplings above $10^{-4}$.
+Below 1~keV, these collision terms also carry the scatterings with large momentum transfer of the dark portal and of $L_e - L_\alpha$, for couplings above $10^{-4}$.
 
 \subsubsection{Mean free paths on the relic neutrinos}
-Figure~\ref{fig:mean_free_paths} shows the mean free path of a high-energy $\nu_3$ at $z = 0$, $c/\Gamma_3$, versus its energy, for the four models of secret interactions.
-All panels share one benchmark: a mediator of mass $M = 1$~MeV and coupling $g = 10^{-3}$ to $\nu_\tau$, and a lightest neutrino of $10^{-6}$~eV in the normal ordering.
-The first three rows show the collisions on each relic mass state; the last row sums them.
+Figure~\ref{fig:mean_free_paths} shows the mean free path of a high-energy $\nu_3$ at $z = 0$, $c/\Gamma_3$, versus its energy, for the scalar and the vector, each with Majorana and with Dirac neutrinos, with the parameters given above the panels.
+Its first three rows show the collisions on each relic mass state; the last row sums them.
 Each panel shows the total, the total without the interferences, and each channel as if it acted alone, against the Hubble length today, $c/H_0$.
 
 Wherever the mean free path is shorter than the Hubble length, the $s$ channel gives more than 99.99\% of the rate.
-Thus, at this coupling, only the resonance absorbs neutrinos within a Hubble length.
-The relics $\nu_2$ and $\nu_3$ move slowly, so the dips on them lie at $E = M^2/(2 m_r)$, with widths set by the momenta of the relics.
+At this coupling, only the resonance absorbs neutrinos within a Hubble length.
+The relics $\nu_2$ and $\nu_3$ move slowly, so the dips on them lie at $E = M^2/(2 m_r)$, with widths set by their momenta.
 For the relativistic relic $\nu_1$, the quantity $\epsilon$ of Appendix~\ref{app:thermal} is of the order of its momentum, far above its mass.
 Thus, the motion of this relic moves its dip from $M^2/(2 m_r) = 5 \times 10^8$~GeV down to below $10^6$~GeV and spreads it over about two decades in energy.
 The arrows in the first panel follow the dip as the mass or the coupling of the mediator grows.
@@ -1144,7 +1144,7 @@ In the narrow-width limit of the $s$ channel, the energy of the dip scales as $M
 
 Away from the dips, the interferences change the rate by up to a factor of 2, in either direction.
 At energies more than ten times those of the dips on the slow relics, pair production dominates the rate of the scalar.
-For the vector, the $t$ and $u$ channels dominate from about twice the energy of the dip upward.
+For the vector, the $t$ and $u$ channels dominate from about twice the energy of each dip upward.
 Their cross section approaches a constant, so the mean free path barely changes with energy.
 For Dirac neutrinos, the vector acts only on the left-chiral part of the relics: all of the relativistic $\nu_1$, but only part of the slow $\nu_2$ and $\nu_3$.
 The helicity of $\nu_1$ also nearly removes the scalar's dip on it, as in Fig.~\ref{fig:helicity}.
@@ -1163,9 +1163,9 @@ The helicity of $\nu_1$ also nearly removes the scalar's dip on it, as in Fig.~\
 \section{Existing bounds}
 \label{app:bounds}
 Table~\ref{tab:bounds} lists the bounds of other works that Figs.~\ref{fig:lelalpha}--\ref{fig:si} show in gray, with their sources and confidence levels.
-We read most of them off the figures of their sources, from the curves stored in the PDF files of those papers, with the axes calibrated on the drawn tick marks.
-Each bound keeps the confidence level of its source, which varies from one bound to the next and is not always stated.
-For this reason, we show them for orientation only and do not combine them with our limits.
+We read most of them from the curves stored in the PDF files of their sources, with the axes calibrated on their tick marks.
+Each bound keeps the confidence level of its source.
+These levels differ from one bound to the next and are not always stated, so we show the bounds for orientation only and do not combine them with ours.
 
 We express every bound in terms of our couplings.
 For $L_e - L_\alpha$, the couplings of Refs.~\cite{Coloma:2020gfv, Dror:2020fbh, Bauer:2018onh} equal our $g'$.
@@ -1174,9 +1174,9 @@ The compilation of Ref.~\cite{Berryman:2022hds} does not state its normalization
 
 We compute two bounds ourselves.
 First, we obtain the laboratory bounds on $L_e - L_\alpha$ with DarkCast~\cite{Ilten:2018crw, Baruch:2022esd}, which recasts the limits of searches for dark photons, and of other laboratory measurements, into other models; its coupling equals our $g'$.
-Second, we apply the CMB bound on the lifetime of a neutrino that decays into a lighter one and a massless scalar, $\tau_i > 1.3 \times 10^9~{\rm s}\, (m_i / 0.05~{\rm eV})^3$ at 95\%~C.L., from the Planck 2018 data~\cite{Escudero:2019gfk}.
-We apply it to the vacuum decay rates of Appendix~\ref{app:decay} in the $L_e - L_\alpha$ and dark-portal models, for mediators of any spin and of any mass that the decay allows (our extrapolation).
-At each mediator mass, we take the most constraining neutrino state and then the weakest bound over lightest neutrino masses between $10^{-6}$ and 0.1~eV.
+Second, we derive a bound from the CMB limit on the lifetime of a neutrino that decays into a lighter one and a massless scalar, $\tau_i > 1.3 \times 10^9~{\rm s}\, (m_i / 0.05~{\rm eV})^3$ at 95\%~C.L., from the Planck 2018 data~\cite{Escudero:2019gfk}.
+We impose it on the vacuum decay rates of Appendix~\ref{app:decay} for the vectors of $L_e - L_\alpha$ and of the dark portal, at every mass that the decay allows; this extends the limit, derived for a massless scalar, to massive vectors.
+At each mediator mass, we take the neutrino state that constrains the most, and then the weakest of these bounds over lightest neutrino masses between $10^{-6}$ and 0.1~eV.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{table*}[t]
@@ -1217,16 +1217,18 @@ At each mediator mass, we take the most constraining neutrino state and then the
 \section{Where the earlier estimate and our limits part}
 \label{app:provenance}
 Figure~\ref{fig:provenance} shows how the limits on $L_e - L_\mu$ change from the earlier estimate~\cite{Agarwalla:2023sng} to ours, one ingredient at a time, for pion-decay sources and IceCube's flavor composition and spectrum.
-First, we keep its method, the potential at the detector acting from the sources on, but fit our data: the limits rise by 1.1 to 1.6 orders of magnitude.
-Second, we follow the potential along the whole trip, without decays or collisions: no coupling up to our limits is disfavored, for the reason seen in Fig.~\ref{fig:ingredients}.
-Third, the decays set our limits, 3 to 10.5 orders of magnitude above those of the earlier method with our data from $10^{-22}$ to $10^{-10}$~eV; at lighter masses, they and the scatterings on the relics disfavor couplings that the potential alone would leave allowed.
+First, we keep its method, which evaluates the potential at the detector and applies it along the whole trip, but fit our data: the limits weaken by 1.1 to 1.6 orders of magnitude in the coupling.
+Second, we follow the potential along the whole trip, without decays or collisions.
+The flavor composition then stays near the standard one, for the reason given in Sec.~\ref{sec:results}, so no coupling up to our limits is disfavored.
+Third, we add the decays and the collisions with the relics, which give our limits.
+From $10^{-22}$ to $10^{-10}$~eV, the decays set them, 3 to 10.5 orders of magnitude weaker than those of the earlier method with our data; at lighter masses, the decays and the scatterings on the relics disfavor couplings that the potential alone leaves allowed.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure}[t!]
  \centering
  \includegraphics[width=\columnwidth]{figures/provenance.pdf}
  % notebooks/paper_figures.ipynb, Sec. 15 (analysis/provenance_figure.py; output/analysis/provenance_lelmu)
- \caption{\textbf{\textit{Where the earlier estimate and our limits on $L_e - L_\mu$ part.}} Limits at 95\%~C.L.\ for pion-decay sources and IceCube's flavor composition and spectrum, from the earlier estimate~\cite{Agarwalla:2023sng} to ours, one ingredient at a time. The arrows follow the two steps at $10^{-15}$~eV. Without decays or collisions, no coupling below the teal line is disfavored; at $10^{-12}$ and $10^{-10}$~eV, none is up to $10^{-12}$, the largest coupling computed. See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Where the earlier estimate and our limits on $L_e - L_\mu$ part.}} Limits at 95\%~C.L.\ for pion-decay sources and IceCube's flavor composition and spectrum, from the earlier estimate~\cite{Agarwalla:2023sng} to ours, one ingredient at a time. The arrows follow the two steps at $10^{-15}$~eV. Without decays or collisions, no coupling below the teal line is disfavored; at $10^{-12}$ and $10^{-10}$~eV, none is up to $10^{-12}$, the largest coupling computed. See Sec.~\ref{sec:results} and Appendix~\ref{app:provenance} for details.}
  \label{fig:provenance}
 \end{figure}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
