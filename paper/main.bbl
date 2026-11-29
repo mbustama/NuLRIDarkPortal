@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{79}%
+\begin{thebibliography}{83}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -394,6 +394,57 @@
   \bibinfo {pages} {356} (\bibinfo {year} {2008})},\ \Eprint
   {https://arxiv.org/abs/0803.0495} {arXiv:0803.0495 [hep-ph]} \BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Stecker}(1979)}]{Stecker:1978ah}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~W.}\ \bibnamefont
+  {Stecker}},\ }\bibfield  {title} {\bibinfo {title} {{Diffuse fluxes of cosmic
+  high-energy neutrinos}},\ }\href {https://doi.org/10.1086/156919} {\bibfield
+  {journal} {\bibinfo  {journal} {Astrophys. J.}\ }\textbf {\bibinfo {volume}
+  {228}},\ \bibinfo {pages} {919} (\bibinfo {year} {1979})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Kelner}\ \emph {et~al.}(2006)\citenamefont {Kelner},
+  \citenamefont {Aharonian},\ and\ \citenamefont {Bugayov}}]{Kelner:2006tc}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont
+  {Kelner}}, \bibinfo {author} {\bibfnamefont {F.~A.}\ \bibnamefont
+  {Aharonian}},\ and\ \bibinfo {author} {\bibfnamefont {V.~V.}\ \bibnamefont
+  {Bugayov}},\ }\bibfield  {title} {\bibinfo {title} {{Energy spectra of
+  gamma-rays, electrons and neutrinos produced at proton-proton interactions in
+  the very high energy regime}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.74.034018} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {74}},\ \bibinfo
+  {pages} {034018} (\bibinfo {year} {2006})},\ \bibinfo {note} {[Erratum:
+  Phys.~Rev.~D 79, 039901 (2009)]},\ \Eprint
+  {https://arxiv.org/abs/astro-ph/0606058} {arXiv:astro-ph/0606058}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kelner}\ and\ \citenamefont
+  {Aharonian}(2008)}]{Kelner:2008ke}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont
+  {Kelner}}\ and\ \bibinfo {author} {\bibfnamefont {F.~A.}\ \bibnamefont
+  {Aharonian}},\ }\bibfield  {title} {\bibinfo {title} {{Energy spectra of
+  gamma-rays, electrons and neutrinos produced at interactions of relativistic
+  protons with low energy radiation}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.82.099901} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {78}},\ \bibinfo
+  {pages} {034013} (\bibinfo {year} {2008})},\ \bibinfo {note} {[Erratum:
+  Phys.Rev.D 82, 099901 (2010)]},\ \Eprint {https://arxiv.org/abs/0803.0688}
+  {arXiv:0803.0688 [astro-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {H{\"u}mmer}\ \emph {et~al.}(2010)\citenamefont
+  {H{\"u}mmer}, \citenamefont {R{\"u}ger}, \citenamefont {Spanier},\ and\
+  \citenamefont {Winter}}]{Hummer:2010vx}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {H{\"u}mmer}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {R{\"u}ger}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Spanier}},\
+  and\ \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Winter}},\
+  }\bibfield  {title} {\bibinfo {title} {{Simplified models for photohadronic
+  interactions in cosmic accelerators}},\ }\href
+  {https://doi.org/10.1088/0004-637X/721/1/630} {\bibfield  {journal} {\bibinfo
+   {journal} {Astrophys. J.}\ }\textbf {\bibinfo {volume} {721}},\ \bibinfo
+  {pages} {630} (\bibinfo {year} {2010})},\ \Eprint
+  {https://arxiv.org/abs/1002.1310} {arXiv:1002.1310 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Y{\"u}ksel}\ \emph {et~al.}(2008)\citenamefont
   {Y{\"u}ksel}, \citenamefont {Kistler}, \citenamefont {Beacom},\ and\
   \citenamefont {Hopkins}}]{Yuksel:2008cu}%
@@ -944,6 +995,20 @@
   {Astrophys. J.}\ }\textbf {\bibinfo {volume} {622}},\ \bibinfo {pages} {759}
   (\bibinfo {year} {2005})},\ \Eprint {https://arxiv.org/abs/astro-ph/0409513}
   {arXiv:astro-ph/0409513} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kumar~Poddar}\ \emph {et~al.}(2021)\citenamefont
+  {Kumar~Poddar}, \citenamefont {Mohanty},\ and\ \citenamefont
+  {Jana}}]{KumarPoddar:2020kdz}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Kumar~Poddar}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Mohanty}},\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Jana}},\ }\bibfield  {title} {\bibinfo {title} {{Constraints on long range
+  force from perihelion precession of planets in a gauged $L_e-L_{\mu,\tau}$
+  scenario}},\ }\href {https://doi.org/10.1140/epjc/s10052-021-09078-9}
+  {\bibfield  {journal} {\bibinfo  {journal} {Eur. Phys. J. C}\ }\textbf
+  {\bibinfo {volume} {81}},\ \bibinfo {pages} {286} (\bibinfo {year} {2021})},\
+  \Eprint {https://arxiv.org/abs/2002.02935} {arXiv:2002.02935 [hep-ph]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Ilten}\ \emph {et~al.}(2018)\citenamefont {Ilten},
   \citenamefont {Soreq}, \citenamefont {Williams},\ and\ \citenamefont
   {Xue}}]{Ilten:2018crw}%
@@ -972,20 +1037,6 @@
   {\bibinfo  {number} { (2022)},\ \bibinfo {pages} {124}},\ }\Eprint
   {https://arxiv.org/abs/2206.08563} {arXiv:2206.08563 [hep-ph]} \BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Kumar~Poddar}\ \emph {et~al.}(2021)\citenamefont
-  {Kumar~Poddar}, \citenamefont {Mohanty},\ and\ \citenamefont
-  {Jana}}]{KumarPoddar:2020kdz}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
-  {Kumar~Poddar}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
-  {Mohanty}},\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
-  {Jana}},\ }\bibfield  {title} {\bibinfo {title} {{Constraints on long range
-  force from perihelion precession of planets in a gauged $L_e-L_{\mu,\tau}$
-  scenario}},\ }\href {https://doi.org/10.1140/epjc/s10052-021-09078-9}
-  {\bibfield  {journal} {\bibinfo  {journal} {Eur. Phys. J. C}\ }\textbf
-  {\bibinfo {volume} {81}},\ \bibinfo {pages} {286} (\bibinfo {year} {2021})},\
-  \Eprint {https://arxiv.org/abs/2002.02935} {arXiv:2002.02935 [hep-ph]}
-  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Brune}\ and\ \citenamefont
   {P{\"a}s}(2019)}]{Brune:2018sab}%
   \BibitemOpen

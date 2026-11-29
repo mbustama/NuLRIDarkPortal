@@ -126,9 +126,7 @@ High-energy astrophysical neutrinos can probe such effects~\cite{Ackermann:2022r
 Discovered by IceCube~\cite{IceCube:2013low}, they reach the Earth with energies from TeV to PeV, after traveling up to gigaparsecs.
 IceCube now measures both their energy spectrum and their flavor composition~\cite{IceCube:2025tgp, IceCube:2025ewu, IceCube:2025ole}.
 If they come from the decays of pions, they leave their sources with about one $\nu_e$ for every two $\nu_\mu$ and no $\nu_\tau$.
-Each flavor state, $\nu_e$, $\nu_\mu$, or $\nu_\tau$, is a superposition of three states of definite mass, the mass states $\nu_1$, $\nu_2$, and $\nu_3$.
-As a neutrino travels, the phases of its mass states grow at different rates, so its flavor changes: it oscillates.
-These oscillations average out over the trip to Earth, so that, without a new interaction, the neutrinos arrive with nearly equal shares of the three flavors.
+Over the trip to Earth, their flavor oscillations average out, so that, without a new interaction, the neutrinos arrive with nearly equal shares of the three flavors.
 On their way, a new mediator can act on them in three ways: through the potential that ordinary matter sources, which changes their flavor~\cite{Bustamante:2018mzu, Agarwalla:2023sng}; through decays into lighter neutrinos; and through collisions with relic neutrinos left over from the early Universe~\cite{Ng:2014pca, Ioka:2014kca}.
 
 Earlier works treated these effects one at a time.
@@ -217,10 +215,13 @@ It reaches the known neutrinos through the mixing of the dark neutrino with each
  \end{split}
 \end{equation}
 We let the dark neutrino mix with one flavor at a time, so that the interaction has strength $g_D |U_{\alpha 4}|^2$ on $\nu_\alpha$.
-In the model of Ref.~\cite{Jana:2026pwx}, $Z_D$ also mixes with the $Z$ boson, which would let matter source a potential.
-That mixing is at most $(v_\varphi / v_H)(M / m_Z)$, with $m_Z$ the mass of the $Z$ boson and $v_\varphi$ and $v_H$ the vacuum values of the Higgs doublets with and without dark charge.
+In the model of Ref.~\cite{Jana:2026pwx}, $Z_D$ also mixes with the $Z$ boson.
+This mixing lets matter source a potential and gives $Z_D$ an equal coupling to every neutrino flavor.
+It is at most $(v_\varphi / v_H)(M / m_Z)$, with $m_Z$ the mass of the $Z$ boson and $v_\varphi$ and $v_H$ the vacuum values of the Higgs doublets with and without dark charge.
 Their ratio is at most a few, since only the doublet without dark charge gives the top quark its mass, through a Yukawa coupling that must stay perturbative.
-At the light masses where a potential could act, the potential that this mixing allows lies 8--30 orders of magnitude below what IceCube data could detect, so we set the mixing to zero.
+From $10^{-9}$~eV to 10~keV, fits that vary the mixing show that the largest one allowed lies about four orders of magnitude or more below the smallest one that today's data disfavor.
+At the MeV resonances where we tested it, the largest mixing would move our limits by up to a factor of about 1.5 in either direction; at one mass, it would also disfavor couplings where we set no limit.
+We set the mixing to zero, so our limits on the dark portal hold for the model without it.
 
 \subsubsection{Secret interactions}
 In secret interactions, a new mediator couples to neutrinos alone, with a flavor structure set by a matrix $G$.
@@ -243,7 +244,7 @@ The rates of collisions on the relics depend on this mix (Appendix~\ref{app:ther
 \subsubsection{Mass regimes}
 The mass of the mediator decides which of the processes in Fig.~\ref{fig:processes} matter.
 A high-energy neutrino of energy $E$ meets a relic neutrino of mass $m_r$ at resonance when $E = M^2/(2 m_r)$.
-From about a keV to tens of MeV, this resonance falls inside IceCube's energy range for at least one relic mass state.
+From about a keV to tens of MeV, this resonance falls inside IceCube's energy range for at least one of the three relic masses.
 For $M = 10$~MeV, it falls at 1.0 and 5.8~PeV, on the two heavier relics.
 There, absorption carves dips in the spectrum [Fig.~\ref{fig:processes}(b)], while the decays of the mediator return neutrinos of lower energy [Fig.~\ref{fig:processes}(f)].
 For lighter mediators, scatterings on the relics with small momentum transfer move neutrinos between states [Fig.~\ref{fig:processes}(c, d)].
@@ -260,12 +261,12 @@ Above a few hundredths of an eV, where no decay is open, our limits come from th
 \subsubsection{Perturbative unitarity}
 The neutrino masses make the currents to which our vectors couple non-conserved.
 The longitudinal mode of each vector then couples to neutrinos like a scalar at energies far above $M$~\cite{Dror:2020fbh}.
-For the vectors of Eqs.~(\ref{equ:lag_le}), (\ref{equ:lag_dp}), and (\ref{equ:lag_si}), its couplings to the mass states $\nu_i$ and $\nu_j$ are
+The couplings of this mode to the neutrinos of definite mass $\nu_i$ and $\nu_j$ are
 \begin{equation}
  \label{equ:goldstone}
  Y_{ij} = \frac{i}{M} \left( G'_{ij}\, m_i + G'_{ji}\, m_j \right) \;,
 \end{equation}
-where $m_i$ is the mass of $\nu_i$ and $G'$ is the coupling matrix in the basis of mass states [Fig.~\ref{fig:processes}(h)].
+where $m_i$ is the mass of $\nu_i$ and $G'$ is the coupling matrix of Eqs.~(\ref{equ:lag_le}), (\ref{equ:lag_dp}), and (\ref{equ:lag_si}) in the basis of these states [Fig.~\ref{fig:processes}(h)].
 These couplings grow as $1/M$.
 Tree-level perturbative unitarity requires the largest partial-wave amplitude that they produce to stay below $1/2$ in magnitude~\cite{Allwicher:2021rtd}.
 For $L_e - L_\mu$, this excludes $g' > 10^{1.76}\, M/{\rm eV}$ when the lightest neutrino is nearly massless.
@@ -293,6 +294,8 @@ The scalar has no longitudinal mode, so it has no such region.
 \label{sec:trip}
 
 \subsubsection{Neutrino states}
+Each flavor state, $\nu_e$, $\nu_\mu$, or $\nu_\tau$, is a superposition of three states of definite mass, the mass states $\nu_1$, $\nu_2$, and $\nu_3$.
+As a neutrino travels, the phases of its mass states grow at different rates, so its flavor changes: it oscillates.
 We follow neutrinos and antineutrinos separately, from their sources to the detector (Fig.~\ref{fig:schematic}).
 Since their oscillations average out over cosmological distances~\cite{Farzan:2008eg}, we describe the flux by the number of neutrinos in each eigenstate $|a\rangle$, with $a = 1, 2, 3$, of the Hamiltonian
 \begin{equation}
@@ -303,15 +306,17 @@ where $U$ is the lepton mixing matrix, $E$ is the energy observed today, $z$ is 
 Without a potential, the eigenstates are the mass states; where the potential dominates, they are nearly flavor states.
 For $L_e - L_\mu$ in normal ordering, the potential turns $\nu_1$, $\nu_2$, and $\nu_3$ into $\nu_\mu$, $\nu_\tau$, and $\nu_e$, and $\bar\nu_1$ and $\bar\nu_3$ into $\bar\nu_e$ and $\bar\nu_\mu$.
 The cosmological potential changes far more slowly than the neutrinos oscillate, so each neutrino stays in its eigenstate as the potential evolves.
-Only collisions and decays move neutrinos between states, until the Sun, where we switch to a coherent description.
+Only collisions and decays move neutrinos between states, until the Sun, where we switch to a coherent description (Sec.~\ref{sec:sun}).
 
 \subsubsection{Sources}
+In their sources, the neutrinos are made when cosmic-ray protons collide with gas, in proton-proton ($pp$) collisions~\cite{Stecker:1978ah, Kelner:2006tc}, or with photons, in proton-photon ($p\gamma$) collisions~\cite{Stecker:1978ah, Kelner:2008ke, Hummer:2010vx}.
+Both make charged pions; the neutrinos come from the decays of these pions and of the muons that they produce.
 The extragalactic sources lie at redshifts up to $z = 4$, with a comoving number density that tracks the star-formation rate~\cite{Yuksel:2008cu}: it grows as $(1+z)^{3.4}$ up to $z = 1$ and falls as $(1+z)^{-0.3}$ beyond.
 They sit in the cosmic mean density of matter, so the potential where they emit is the cosmological one.
 They emit neutrinos and antineutrinos with the flavor composition of pion decay, $(f_{e,S}, f_{\mu,S}, f_{\tau,S}) = (1/3, 2/3, 0)$, at every energy, split incoherently over the eigenstates of Eq.~(\ref{equ:hamiltonian}) at the source.
 In Sec.~\ref{sec:data}, we also fit this composition.
-The ratio of antineutrinos to neutrinos, $\xi$, is 1, as for proton-proton collisions.
-In the forecasts, it is free between 1/2, as for proton-photon collisions, and 1.
+The ratio of antineutrinos to neutrinos, $\xi$, is 1, as for $pp$ collisions.
+In the forecasts, it is free between 1/2, as for $p\gamma$ collisions, and 1.
 Since the production mechanism is unknown, we give neutrinos and antineutrinos the same flavor composition.
 
 IceCube's measured spectrum is softer above a break at 24.5~TeV than below it~\cite{IceCube:2025ewu}.
@@ -453,6 +458,7 @@ The Milky Way also emits neutrinos, from cosmic rays that collide with its gas a
 Absorption on the relics is negligible there: their column across the Milky Way is about $10^{-5}$ of the cosmic one.
 
 \subsubsection{The Sun, the Moon, and the Earth}
+\label{sec:sun}
 From the Sun on, we follow the flux coherently, since the potentials of the Sun, the Moon, and the Earth change over distances comparable to the oscillation lengths.
 The density matrix of the flux starts as $\rho = \sum_a N_a |a\rangle\langle a|$, with $N_a$ the number of neutrinos, extragalactic and Galactic, in state $a$, and evolves as
 \begin{equation}
@@ -801,7 +807,7 @@ The decays then set our limits.
 Below about $10^{-24}$~eV, the decays and the scatterings on the relics, which the earlier estimate leaves out, make our limits the stronger ones.
 
 For the dark portal, Ref.~\cite{Jana:2026pwx} studied, for DUNE, the potential that matter sources when $Z_D$ mixes with the $Z$ boson, and showed the IceCube sensitivity of Ref.~\cite{Agarwalla:2023sng} for comparison.
-We set that mixing to zero, since the potential that it allows lies far below what IceCube could detect (Sec.~\ref{sec:models}).
+We set that mixing to zero, for the reasons given in Sec.~\ref{sec:models}.
 Instead, we compute the decays and the collisions with the relics that the coupling to neutrinos causes (Figs.~\ref{fig:mfp}, \ref{fig:ingredients}, and~\ref{fig:dp}).
 
 For secret interactions, Refs.~\cite{Ng:2014pca, Ioka:2014kca, Bustamante:2020mep, Esteban:2021tub} assumed that the relic neutrinos are at rest.
@@ -1130,6 +1136,16 @@ There, they change a state by more than $10^{-3}$ only where the potential alrea
 
 \section{The collision terms in full}
 \label{app:si}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t!]
+ \centering
+ \includegraphics[width=\textwidth]{figures/mean_free_paths_by_relic.pdf}
+ \caption{\textbf{\textit{Mean free path of high-energy $\nu_3$ on the relic neutrinos, for secret interactions.}} The rates include the motion of the relics in every channel. The arrows are schematic, from the narrow-width approximation to the $s$ channel. Only the resonance, in the $s$ channel, brings the mean free path below the Hubble length. See Appendix~\ref{app:si} for details.}
+ \label{fig:mean_free_paths}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 For secret interactions at every mass, and for the dark portal and $L_e - L_\alpha$ above 1~keV, the potential is negligible.
 The eigenstates of Eq.~(\ref{equ:hamiltonian}) are then the mass states, with $F_i(E, z)$ the number of neutrinos per unit energy in $\nu_i$.
 There, the collision terms of Eq.~(\ref{equ:transport}), $-\Gamma^{\rm abs}_i F_i + \mathcal{R}_i + \sum_{j \neq i} (R_{ij} F_j - R_{ji} F_i)$, become one term that includes every collision with the relics,
@@ -1175,34 +1191,11 @@ Their cross section approaches a constant, so the mean free path barely changes 
 For Dirac neutrinos, the vector acts only on the left-chiral part of the relics: all of the relativistic $\nu_1$, but only part of the slow $\nu_2$ and $\nu_3$.
 The helicity of $\nu_1$ also nearly removes the scalar's dip on it, as in Fig.~\ref{fig:helicity}.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{figure*}[t!]
- \centering
- \includegraphics[width=\textwidth]{figures/mean_free_paths_by_relic.pdf}
- \caption{\textbf{\textit{Mean free path of high-energy $\nu_3$ on the relic neutrinos, for secret interactions.}} The rates include the motion of the relics in every channel. The arrows are schematic, from the narrow-width approximation to the $s$ channel. Only the resonance, in the $s$ channel, brings the mean free path below the Hubble length. See Appendix~\ref{app:si} for details.}
- \label{fig:mean_free_paths}
-\end{figure*}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Existing bounds}
 \label{app:bounds}
-Table~\ref{tab:bounds} lists the bounds of other works that Figs.~\ref{fig:lelalpha}--\ref{fig:si} show in gray, with their sources and confidence levels.
-We read most of them from the curves stored in the PDF files of their sources, with the axes calibrated on their tick marks.
-Each bound keeps the confidence level of its source.
-These levels differ from one bound to the next and are not always stated, so we show the bounds for orientation only and do not combine them with ours.
-
-We express every bound in terms of our couplings.
-For $L_e - L_\alpha$, the couplings of Refs.~\cite{Coloma:2020gfv, Dror:2020fbh, Bauer:2018onh} equal our $g'$.
-For secret interactions, those of Refs.~\cite{Blinov:2019gcj, Brdar:2020nbj} equal our $G_{\alpha\beta}$.
-The compilation of Ref.~\cite{Berryman:2022hds} does not state its normalization; its laboratory bounds on $G_{ee}$ and $G_{\mu\mu}$ coincide with those of Ref.~\cite{Blinov:2019gcj} to within 0.05 in $\log_{10} G_{\alpha\beta}$, so we take it to be the same.
-
-We compute two bounds ourselves.
-First, we obtain the laboratory bounds on $L_e - L_\alpha$ with DarkCast~\cite{Ilten:2018crw, Baruch:2022esd}, which recasts the limits of searches for dark photons, and of other laboratory measurements, into other models; its coupling equals our $g'$.
-Second, we derive a bound from the CMB limit on the lifetime of a neutrino that decays into a lighter one and a massless scalar, $\tau_i > 1.3 \times 10^9~{\rm s}\, (m_i / 0.05~{\rm eV})^3$ at 95\%~C.L., from the Planck 2018 data~\cite{Escudero:2019gfk}.
-We impose it on the vacuum decay rates of Appendix~\ref{app:decay} for the vectors of $L_e - L_\alpha$ and of the dark portal, at every mass that the decay allows; this extends the limit, derived for a massless scalar, to massive vectors.
-At each mediator mass, we take the neutrino state that constrains the most, and then the weakest of these bounds over lightest neutrino masses between $10^{-6}$ and 0.1~eV.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{table*}[t]
@@ -1240,14 +1233,25 @@ At each mediator mass, we take the neutrino state that constrains the most, and 
 \end{table*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+Table~\ref{tab:bounds} lists the bounds of other works that Figs.~\ref{fig:lelalpha}--\ref{fig:si} show in gray, with their sources and confidence levels.
+We read most of them from the curves stored in the PDF files of their sources, with the axes calibrated on their tick marks.
+Each bound keeps the confidence level of its source.
+These levels differ from one bound to the next and are not always stated, so we show the bounds for orientation only and do not combine them with ours.
+
+We express every bound in terms of our couplings.
+For $L_e - L_\alpha$, the couplings of Refs.~\cite{Coloma:2020gfv, Dror:2020fbh, Bauer:2018onh} equal our $g'$.
+For secret interactions, those of Refs.~\cite{Blinov:2019gcj, Brdar:2020nbj} equal our $G_{\alpha\beta}$.
+The compilation of Ref.~\cite{Berryman:2022hds} does not state its normalization; its laboratory bounds on $G_{ee}$ and $G_{\mu\mu}$ coincide with those of Ref.~\cite{Blinov:2019gcj} to within 0.05 in $\log_{10} G_{\alpha\beta}$, so we take it to be the same.
+
+We compute two bounds ourselves.
+First, we obtain the laboratory bounds on $L_e - L_\alpha$ with DarkCast~\cite{Ilten:2018crw, Baruch:2022esd}, which recasts the limits of searches for dark photons, and of other laboratory measurements, into other models; its coupling equals our $g'$.
+Second, we derive a bound from the CMB limit on the lifetime of a neutrino that decays into a lighter one and a massless scalar, $\tau_i > 1.3 \times 10^9~{\rm s}\, (m_i / 0.05~{\rm eV})^3$ at 95\%~C.L., from the Planck 2018 data~\cite{Escudero:2019gfk}.
+We impose it on the vacuum decay rates of Appendix~\ref{app:decay} for the vectors of $L_e - L_\alpha$ and of the dark portal, at every mass that the decay allows; this extends the limit, derived for a massless scalar, to massive vectors.
+At each mediator mass, we take the neutrino state that constrains the most, and then the weakest of these bounds over lightest neutrino masses between $10^{-6}$ and 0.1~eV.
+
+
 \section{Where the earlier estimate and our limits part}
 \label{app:provenance}
-Figure~\ref{fig:provenance} shows how the limits on $L_e - L_\mu$ change from the earlier estimate~\cite{Agarwalla:2023sng} to ours, one ingredient at a time, for pion-decay sources and IceCube's flavor composition and spectrum.
-First, we keep its method, which evaluates the potential at the detector and applies it along the whole trip, but fit our data: the limits weaken by 1.1 to 1.6 orders of magnitude in the coupling.
-Second, we follow the potential along the whole trip, without decays or collisions.
-The flavor composition then stays near the standard one, for the reason given in Sec.~\ref{sec:results}, so no coupling up to our limits is disfavored.
-Third, we add the decays and the collisions with the relics, which give our limits.
-From $10^{-22}$ to $10^{-10}$~eV, the decays set them, 3 to 10.5 orders of magnitude weaker than those of the earlier method with our data; at lighter masses, the decays and the scatterings on the relics disfavor couplings that the potential alone leaves allowed.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure}[t!]
@@ -1259,6 +1263,14 @@ From $10^{-22}$ to $10^{-10}$~eV, the decays set them, 3 to 10.5 orders of magni
 \end{figure}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\bibliography{references}
+Figure~\ref{fig:provenance} shows how the limits on $L_e - L_\mu$ change from the earlier estimate~\cite{Agarwalla:2023sng} to ours, one ingredient at a time, for pion-decay sources and IceCube's flavor composition and spectrum.
+First, we keep its method, which evaluates the potential at the detector and applies it along the whole trip, but fit our data: the limits weaken by 1.1 to 1.6 orders of magnitude in the coupling.
+Second, we follow the potential along the whole trip, without decays or collisions.
+The flavor composition then stays near the standard one, for the reason given in Sec.~\ref{sec:results}, so no coupling up to our limits is disfavored.
+Third, we add the decays and the collisions with the relics, which give our limits.
+From $10^{-22}$ to $10^{-10}$~eV, the decays set them, 3 to 10.5 orders of magnitude weaker than those of the earlier method with our data; at lighter masses, the decays and the scatterings on the relics disfavor couplings that the potential alone leaves allowed.
+
+
+\bibliography{refs}
 
 \end{document}
