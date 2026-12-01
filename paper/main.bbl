@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{85}%
+\begin{thebibliography}{82}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -382,18 +382,6 @@
   {volume} {10}}\bibfield  {number} {\bibinfo  {number} { (2021)},\ \bibinfo
   {pages} {129}},\ }\Eprint {https://arxiv.org/abs/2108.00013}
   {arXiv:2108.00013 [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Farzan}\ and\ \citenamefont
-  {Smirnov}(2008)}]{Farzan:2008eg}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
-  {Farzan}}\ and\ \bibinfo {author} {\bibfnamefont {A.~Y.}\ \bibnamefont
-  {Smirnov}},\ }\bibfield  {title} {\bibinfo {title} {{Coherence and
-  oscillations of cosmic neutrinos}},\ }\href
-  {https://doi.org/10.1016/j.nuclphysb.2008.07.028} {\bibfield  {journal}
-  {\bibinfo  {journal} {Nucl. Phys. B}\ }\textbf {\bibinfo {volume} {805}},\
-  \bibinfo {pages} {356} (\bibinfo {year} {2008})},\ \Eprint
-  {https://arxiv.org/abs/0803.0495} {arXiv:0803.0495 [hep-ph]} \BibitemShut
-  {NoStop}%
 \bibitem [{\citenamefont {Stecker}(1979)}]{Stecker:1978ah}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.~W.}\ \bibnamefont
@@ -812,21 +800,6 @@
   neutrino mixing with high-energy astrophysical neutrinos}},\ }\href@noop {}
   {\  (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2611.05170}
   {arXiv:2611.05170 [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Sabti}\ \emph {et~al.}(2020)\citenamefont {Sabti},
-  \citenamefont {Alvey}, \citenamefont {Escudero}, \citenamefont {Fairbairn},\
-  and\ \citenamefont {Blas}}]{Sabti:2019mhn}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
-  {Sabti}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Alvey}},
-  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Escudero}}, \bibinfo
-  {author} {\bibfnamefont {M.}~\bibnamefont {Fairbairn}},\ and\ \bibinfo
-  {author} {\bibfnamefont {D.}~\bibnamefont {Blas}},\ }\bibfield  {title}
-  {\bibinfo {title} {{Refined bounds on MeV-scale thermal dark sectors from BBN
-  and the CMB}},\ }\href {https://doi.org/10.1088/1475-7516/2020/01/004}
-  {\bibfield  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo
-  {volume} {01}}\bibfield  {number} {\bibinfo  {number} { (2020)},\ \bibinfo
-  {pages} {004}},\ }\Eprint {https://arxiv.org/abs/1910.01649}
-  {arXiv:1910.01649 [hep-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Garg}\ \emph {et~al.}(2026)\citenamefont {Garg},
   \citenamefont {Krishnamoorthi}, \citenamefont {Kumar},\ and\ \citenamefont
   {Agarwalla}}]{Garg:2026gwx}%
@@ -864,18 +837,6 @@
   {volume} {96}},\ \bibinfo {pages} {035019} (\bibinfo {year} {2017})},\
   \Eprint {https://arxiv.org/abs/1704.05081} {arXiv:1704.05081 [hep-ph]}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Wise}\ and\ \citenamefont
-  {Zhang}(2018)}]{Wise:2018rnb}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~B.}\ \bibnamefont
-  {Wise}}\ and\ \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Zhang}},\
-  }\bibfield  {title} {\bibinfo {title} {{Lepton flavorful fifth force and
-  depth-dependent neutrino matter interactions}},\ }\href
-  {https://doi.org/10.1007/JHEP06(2018)053} {\bibfield  {journal} {\bibinfo
-  {journal} {JHEP}\ }\textbf {\bibinfo {volume} {06}}\bibfield  {number}
-  {\bibinfo  {number} { (2018)},\ \bibinfo {pages} {053}},\ }\Eprint
-  {https://arxiv.org/abs/1803.00591} {arXiv:1803.00591 [hep-ph]} \BibitemShut
-  {NoStop}%
 \bibitem [{\citenamefont {Brdar}\ \emph {et~al.}(2020)\citenamefont {Brdar},
   \citenamefont {Lindner}, \citenamefont {Vogl},\ and\ \citenamefont
   {Xu}}]{Brdar:2020nbj}%
