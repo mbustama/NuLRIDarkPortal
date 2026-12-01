@@ -93,6 +93,24 @@ def test_thin_band_taken_out_region_kept():
     assert ribbons[0][:, 1].min() == pytest.approx(-27.6, abs=0.01) and ribbons[0][:, 2].max() == pytest.approx(-27.2, abs=0.01)
 
 
+def test_thin_band_along_fixed_ratio_taken_out_at_every_mass():
+    """A band 0.7 decade tall along fixed g/M (masses a decade apart), below a region that also follows g/M: taken out
+    at every mass, the first included, while the region stays. Rasterised at fixed g between masses, the band joined
+    the region and stayed everywhere but at the first mass (2026-12-01)."""
+    lx = np.arange(-9.0, -2.9, 1.0)
+    G = np.arange(-16.0, -2.0 + ex.STEP / 2, ex.STEP)
+    cols = []
+    for m in lx:
+        r = G - m
+        cols.append(ex.signed(G, (r >= -4.2) | ((r >= -5.4) & (r <= -4.7))))
+    F = np.ma.masked_invalid(np.stack(cols, axis=1))
+    Fs, _ = ex.thin_bands(lx, G, F, np.ones(F.shape, bool))
+    for k, m in enumerate(lx):
+        r = G - m
+        assert np.all(Fs[(r >= -5.35) & (r <= -4.75), k] < 0)
+        assert np.all(Fs[(r >= -4.15) & (G <= -2.5), k] > 0)
+
+
 def test_merged_planes_share_one_field(tmp_path):
     """The ultralight and MeV planes join into one field on the ultralight couplings: one column at the mass both
     have (the MeV plane's), the MeV plane allowed below its smallest coupling."""

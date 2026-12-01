@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{83}%
+\begin{thebibliography}{85}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -445,6 +445,31 @@
   {pages} {630} (\bibinfo {year} {2010})},\ \Eprint
   {https://arxiv.org/abs/1002.1310} {arXiv:1002.1310 [astro-ph.HE]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Learned}\ and\ \citenamefont
+  {Pakvasa}(1995)}]{Learned:1994wg}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~G.}\ \bibnamefont
+  {Learned}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Pakvasa}},\ }\bibfield  {title} {\bibinfo {title} {{Detecting $\nu_\tau$
+  oscillations at PeV energies}},\ }\href
+  {https://doi.org/10.1016/0927-6505(94)00043-3} {\bibfield  {journal}
+  {\bibinfo  {journal} {Astropart. Phys.}\ }\textbf {\bibinfo {volume} {3}},\
+  \bibinfo {pages} {267} (\bibinfo {year} {1995})},\ \Eprint
+  {https://arxiv.org/abs/hep-ph/9405296} {arXiv:hep-ph/9405296} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Lipari}\ \emph {et~al.}(2007)\citenamefont {Lipari},
+  \citenamefont {Lusignoli},\ and\ \citenamefont {Meloni}}]{Lipari:2007su}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Lipari}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Lusignoli}},\
+  and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Meloni}},\
+  }\bibfield  {title} {\bibinfo {title} {{Flavor composition and energy
+  spectrum of astrophysical neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.75.123005} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {75}},\ \bibinfo
+  {pages} {123005} (\bibinfo {year} {2007})},\ \Eprint
+  {https://arxiv.org/abs/0704.0718} {arXiv:0704.0718 [astro-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Y{\"u}ksel}\ \emph {et~al.}(2008)\citenamefont
   {Y{\"u}ksel}, \citenamefont {Kistler}, \citenamefont {Beacom},\ and\
   \citenamefont {Hopkins}}]{Yuksel:2008cu}%

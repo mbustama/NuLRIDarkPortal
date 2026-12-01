@@ -1,0 +1,31 @@
+# Cardenas & Bustamante, arXiv:2611.14642, 'Earth-sized tests of long-range neutrino interactions'; curve: L_e - L_tau, observed upper limit (8-yr IceCube DeepCore, potential along each path through the Earth)
+# C.L.: 90% (Delta chi^2 = 1.64, one-sided; the C.L. of its figures)
+# coupling convention: g' of its Lagrangian, charges +1 for e and nu_e, -1 for nu_alpha (charge factor k = 1) = our g'
+# excluded side: above the curve (larger g' at fixed M)
+# method: copied from its data release (data/limits.json, upper_limit['90']['observed']; repository https://github.com/mbustama/nu-lri-earth) by tools/deepcore_bounds.py; 0 masses without a limit left out
+# columns: log10(M/eV)  log10(g')
+-15.00000	-25.44941
+-14.75000	-25.44564
+-14.50000	-25.43897
+-14.25000	-25.42724
+-14.00000	-25.40680
+-13.75000	-25.37161
+-13.50000	-25.31265
+-13.25000	-25.21818
+-13.00000	-25.07760
+-12.75000	-24.88965
+-12.50000	-24.66728
+-12.25000	-24.42789
+-12.00000	-24.18031
+-11.75000	-23.93088
+-11.50000	-23.68197
+-11.25000	-23.43194
+-11.00000	-23.18209
+-10.75000	-22.93165
+-10.50000	-22.68202
+-10.25000	-22.43228
+-10.00000	-22.18195
+-9.75000	-21.93113
+-9.50000	-21.68195
+-9.25000	-21.43207
+-9.00000	-21.18200

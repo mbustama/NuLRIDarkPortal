@@ -125,7 +125,10 @@ small, not yet measured), **open** (decided to remove or change, not yet done).
    exclude a thin band (~0.5 decade) along the edge of the pion-decay region, where the flavor composition at Earth
    steps with energy and no energy-independent composition can follow; sources whose composition changes with energy
    (muon damping) could absorb it. Left out of the exclusion figures, described in the notes ('Thin excluded bands
-   with fitted source compositions').
+   with fitted source compositions'). Since 2026-12-01 the filter (`analysis.exclusion.thin_bands`) also takes out
+   the bands that run along constant g/M, which it had kept everywhere but at the lightest mass: the dark portal's
+   coupled to nu_mu below 1e-3 eV and the vector of secret interactions with Majorana neutrinos coupled to nu_mu
+   (forecasts, compositions fitted).
 
 10. **Neutrinos and antineutrinos 1:1 at the sources.** *Accepted.*
 

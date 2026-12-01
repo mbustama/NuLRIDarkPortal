@@ -1,0 +1,245 @@
+{
+ "plane": "proj_future_planA/dp_e_ul",
+ "x": "m_Zd_eV",
+ "y": "g_D_trace",
+ "confidence": "95% C.L., per-mass Delta chi^2 >= 3.84",
+ "reading": "analysis.exclusion.field (PCHIP in log10 g, specks out, upper limits only)",
+ "chi2_no_effect": 1.6392853645665815,
+ "chi2_fit_json_at_smallest_coupling": [],
+ "complete": true,
+ "blocks": [
+  {
+   "dir": "campaign_final/proj_future_planA/dp_e_ul",
+   "finished": true,
+   "points": 357
+  },
+  {
+   "dir": "campaign_ext/proj_future_planA/dp_e_ul/m4_3_p0/asimov",
+   "finished": true,
+   "points": 30
+  },
+  {
+   "dir": "campaign_ext/proj_future_planA/dp_e_ul/m9_7_p0/asimov",
+   "finished": true,
+   "points": 24
+  },
+  {
+   "dir": "campaign_ext/proj_future_planA/dp_e_ul/m9_7_p1/asimov",
+   "finished": true,
+   "points": 24
+  },
+  {
+   "dir": "campaign_ext/proj_future_planA/dp_e_ul/m9_7_p2/asimov",
+   "finished": true,
+   "points": 24
+  },
+  {
+   "dir": "campaign_ext/proj_future_planA/dp_e_ul/m9_7_p3/asimov",
+   "finished": true,
+   "points": 24
+  },
+  {
+   "dir": "campaign_ext/proj_future_planA/dp_e_ul/pilot/asimov",
+   "finished": true,
+   "points": 50
+  }
+ ],
+ "later_records": [],
+ "not_modelled": {
+  "not_perturbative": {
+   "slope": 1.0,
+   "intercept": 2.458774122672111
+  },
+  "longitudinal_left_out": {
+   "slope": 1.0,
+   "intercept": -2.0
+  }
+ },
+ "columns": [
+  {
+   "log10_m": -9.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -14.255,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -14.255,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -8.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -13.255,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -13.255,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -7.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -12.255,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -12.255,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -6.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -11.255,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -11.255,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -5.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -10.255,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -10.255,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -4.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -9.255,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -9.255,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -3.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -8.255,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -8.255,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -2.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -7.245,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -7.245,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": -1.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -2.61,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -2.61,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": 0.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -2.59,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -2.59,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": 1.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -2.57,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -2.57,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": 2.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -2.535,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -2.535,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": 3.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -2.49,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -2.49,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  },
+  {
+   "log10_m": 4.0,
+   "read": true,
+   "excluded_log10_g": [
+    [
+     -2.445,
+     0.0
+    ]
+   ],
+   "lowest_excluded_log10_g": -2.445,
+   "limit_below_grid": false,
+   "all_couplings_computed": false
+  }
+ ],
+ "joined": "campaign_final (masses from 1e-9 eV) and campaign_ext: a point in both keeps its smaller chi^2; chi2_sm and not_modelled from campaign_final (tools/join_extension.py)",
+ "shared_points": 7,
+ "max_abs_dchi2_shared": 0.1118813192358914
+}

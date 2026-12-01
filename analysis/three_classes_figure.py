@@ -14,7 +14,7 @@ belongs to, extragalactic flux only):
   le -- L_e - L_mu, M = 1e-20 eV, g' = 1e-21 (campaign_final_sm le_lmu_ul): the earlier estimate (potential at the
         detector only, Agarwalla:2023sng), + the potentials along the whole trip (decays and relic scatterings off),
         + decays. 'full' (+ relic scatterings) is cached too: it differs from 'decays' by little here, so not drawn.
-  dp -- the dark portal mixed with nu_tau, M = 1e-3 eV, g_D sum|U_a4|^2 = 5.62e-7 (campaign_final dp_tau_ul):
+  dp -- the dark portal coupled to nu_tau, M = 1e-3 eV, g_D |U_tau4|^2 = 5.62e-7 (campaign_final dp_tau_ul):
         decays (relic scatterings off), + relic scatterings.
   si -- secret interactions, a Majorana scalar on nu_tau, M = 10 MeV, g = 0.18 (campaign_si si_scalar_majorana_tau):
         absorption on the relics (the secondaries dropped: dp_si.propagate_si(regeneration=False)), + the secondaries.
@@ -73,7 +73,7 @@ PANELS = {
            [("detector_only", GRAY), ("potentials", TEAL), ("decays", RED)],
            [(1, "Earlier\nestimate", (0.50, 0.675)), (2, "+ Potentials\nalong the trip", (0.25, 0.05)),
             (3, "+ Decays", (0.75, 0.025))]),
-    "dp": (r"Dark portal, mixed with $\nu_\tau$", r"$M = 10^{-3}$ eV, $g_D \sum_\alpha |U_{\alpha 4}|^2 = 5.6 \times 10^{-7}$",
+    "dp": (r"Dark portal, coupled to $\nu_\tau$", r"$M = 10^{-3}$ eV, $g_D |U_{\tau 4}|^2 = 5.6 \times 10^{-7}$",
            [("decays", TEAL), ("full", RED)],
            [(0, "No new\ninteraction", (0.24, 0.05)), (1, "Decays", (0.55, 0.03)),
             (2, "+ Relic\nscatterings", (0.875, 0.04))]),

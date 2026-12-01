@@ -255,14 +255,18 @@ def thin_bands(lx, G, F, C, r=0.4, link=0.6, step=0.05, area=3.0) -> Tuple[np.ma
     that was not sampled there; a band seen at one mass only is dropped. Returns (the field without the bands,
     [(log m, lower log g, upper log g) ribbons])."""
     from scipy import ndimage
-    Ff = F.filled(np.nan)
+    # rasterised between masses as the figures draw the regions (along_ratio: along constant g/M where that is how they
+    # move): interpolated at fixed g instead, a thin band along constant g/M would join the region above it between
+    # masses a decade apart and stay (2026-12-01: the dark portal's thin band below 1e-3 eV, taken out only at 1e-9 eV)
+    xa, _, Fa = along_ratio(lx, G, F)
+    Fa = Fa.filled(np.nan)
     xr = np.arange(lx[0], lx[-1] + step / 2, step)
     rows = np.arange(0, len(G), int(round(step / STEP)))
     R = np.zeros((len(rows), len(xr)), bool)
     for a_, gi in enumerate(rows):
-        ok = np.isfinite(Ff[gi])
+        ok = np.isfinite(Fa[gi])
         if ok.sum() > 1:
-            R[a_] = np.interp(xr, lx[ok], Ff[gi][ok]) > 0
+            R[a_] = np.interp(xr, xa[ok], Fa[gi][ok]) > 0
     pad = int(np.ceil(r / step))
     yy, xx = np.mgrid[-pad:pad + 1, -pad:pad + 1]
     thick = ndimage.binary_opening(np.pad(R, pad, mode="edge"), structure=xx ** 2 + yy ** 2 <= pad ** 2)[pad:-pad,
