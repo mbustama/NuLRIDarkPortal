@@ -246,11 +246,11 @@ The rates of collisions on the relics depend on this mix (Appendix~\ref{app:ther
 
 \subsubsection{Mass regimes}
 The mass of the mediator decides which of the processes in Fig.~\ref{fig:processes} matter.
-A high-energy neutrino of energy $E$ meets a relic neutrino of mass $m_r$ at resonance when $E = M^2/(2 m_r)$.
+A neutrino of energy $E$ is at resonance with a relic neutrino of mass $m_r$ at rest when $E = M^2/(2 m_r)$.
 From about a keV to tens of MeV, this resonance falls inside IceCube's energy range for at least one of the three relic masses.
 For $M = 10$~MeV, it falls at 1.0 and 5.8~PeV, on the two heavier relics.
 There, absorption carves dips in the spectrum [Fig.~\ref{fig:processes}(b)], while the decays of the mediator return neutrinos of lower energy [Fig.~\ref{fig:processes}(f)].
-For lighter mediators, scatterings on the relics with small momentum transfer move neutrinos between mass states [Fig.~\ref{fig:processes}(c, d)].
+Below 1~keV, scatterings on the relics with small momentum transfer move neutrinos between mass states [Fig.~\ref{fig:processes}(c, d)].
 When the mediator is lighter than the difference between two neutrino masses, the heavier neutrino can also decay into the lighter one and the mediator [Fig.~\ref{fig:processes}(g)].
 For vectors, the longitudinal mode makes these decay rates grow as $M$ decreases.
 
@@ -301,7 +301,7 @@ The scalar has no longitudinal mode, so it has no such region.
 Each flavor state, $\nu_e$, $\nu_\mu$, or $\nu_\tau$, is a superposition of three states of definite mass, the mass states $\nu_1$, $\nu_2$, and $\nu_3$.
 As a neutrino travels, the phases of its mass states grow at different rates, so its flavor changes: it oscillates.
 We follow neutrinos and antineutrinos separately, from their sources to the detector (Fig.~\ref{fig:schematic}).
-Since their oscillations average out over cosmological distances, we describe the flux by the number of neutrinos in each eigenstate $|a\rangle$, with $a = 1, 2, 3$, of the Hamiltonian
+Since their oscillations average out early in the trip, we describe the flux by the number of neutrinos in each eigenstate $|a\rangle$, with $a = 1, 2, 3$, of the Hamiltonian
 \begin{equation}
  \label{equ:hamiltonian}
  H(E, z) = \frac{U\, {\rm diag}(m_1^2, m_2^2, m_3^2)\, U^\dagger}{2E(1+z)} + \mathbf{V}(z) \;,
@@ -319,6 +319,7 @@ A positive pion decays as $\pi^+ \to \mu^+ + \nu_\mu$, followed by $\mu^+ \to e^
 Counting neutrinos and antineutrinos together, each chain gives the flavor fractions $(f_{e,S}, f_{\mu,S}, f_{\tau,S}) = (1/3, 2/3, 0)$~\cite{Learned:1994wg, Lipari:2007su}, where $f_{\alpha,S}$ is the share of $\nu_\alpha + \bar\nu_\alpha$ in the flux at the sources.
 
 The extragalactic sources lie at redshifts up to $z = 4$, with a comoving density that tracks the star-formation rate~\cite{Yuksel:2008cu}: it grows as $(1+z)^{3.4}$ up to $z = 1$ and falls as $(1+z)^{-0.3}$ beyond.
+Sources beyond $z = 4$, where this rate falls as $(1+z)^{-3.5}$, would add less than 2\% to the flux for spectral indices from 2 to 3, without a new interaction.
 They sit in the cosmic mean density of matter, so they emit in the cosmological potential.
 They emit this composition at every energy, split incoherently over the eigenstates of Eq.~(\ref{equ:hamiltonian}) at the source.
 In Sec.~\ref{sec:data}, we also fit this composition.
@@ -403,13 +404,17 @@ Table~\ref{tab:terms} lists, for each model, the terms that we include and where
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsubsection{Absorption on the relics}
-State $a$ is absorbed at the rate
+For a vector mediator, state $a$ is absorbed at the rate
 \begin{equation}
  \label{equ:absorption}
- \Gamma^{\rm abs}_a(E, z) = \sum_r \Gamma_r(E, z)\, \frac{1}{2} \left| (U^\dagger G W)_{ra} \right|^2 \;,
+ \Gamma^{\rm abs}_a(E, z) = \sum_r \Gamma_r(E, z) \left| (U^\dagger G W)_{ra} \right|^2 \;,
 \end{equation}
 where $r$ runs over the relic mass states, $G$ is the coupling matrix in the flavor basis ($G = g' \mathbf{S}_\alpha$ for $L_e - L_\alpha$), $W$ holds the eigenvectors of Eq.~(\ref{equ:hamiltonian}) in the flavor basis, and $\Gamma_r$ is the rate of resonant absorption on relic $r$ per unit coupling squared.
-For a narrow resonance and relics at rest, $\Gamma_r = 4\pi\, n_{\rm hel} (1+z)^3\, \delta(s - M^2)$, where $s = 2E(1+z)\, m_r$ is the square of the collision energy and $n_{\rm hel} = 3\zeta(3) T_{\nu,0}^3/(4\pi^2) \approx 56$~cm$^{-3}$ is today's density of relics per mass state and helicity, with $T_{\nu,0}$ their temperature today.
+The vector couples only to the left-chiral part of the relic, which makes up half of a relic at rest (Appendix~\ref{app:thermal}).
+For Majorana neutrinos, a narrow resonance, and relics at rest, $\Gamma_r = 2\pi\, n_{\rm hel} (1+z)^3\, \delta(s - M^2)$, where $s = 2E(1+z)\, m_r$ is the square of the collision energy and $n_{\rm hel} = 3\zeta(3) T_{\nu,0}^3/(4\pi^2) \approx 56$~cm$^{-3}$ is today's density of relics per mass state and helicity, with $T_{\nu,0}$ their temperature today.
+For Dirac neutrinos, only the relic antineutrinos absorb a neutrino, so, at rest, $\Gamma_r$ is half as large.
+We take Majorana neutrinos for $L_e - L_\alpha$ and the dark portal.
+The scalar couples to both chiralities, through other matrices (Appendix~\ref{app:vertices}); we compute its absorption from the cross sections of Appendix~\ref{app:si}.
 Thus, absorption combines coherently the flavor content of state $a$ and that of relic $r$.
 In vacuum, for instance, a vector coupled equally to all flavors absorbs mass state $j$ only on relic $j$.
 
@@ -419,12 +424,12 @@ For a relic much heavier than this temperature, the resonance widens by a fracti
 For a relativistic lightest relic, it spreads over a wide range of energies~\cite{Doring:2023vmk, Wang:2025qap}.
 For Dirac relics, we also account for their helicity (Appendix~\ref{app:thermal}).
 
-Each absorption of a neutrino of energy $E'$ returns two neutrinos: for a vector, a neutrino and an antineutrino, with spectra $3E^2/E'^3$ and $3(E' - E)^2/E'^3$; for a scalar, which decays isotropically, two with flat spectra $1/E'$.
+Each absorption of a neutrino of energy $E' \gg M$ returns two neutrinos: for a vector, a neutrino and an antineutrino, with spectra $3E^2/E'^3$ and $3(E' - E)^2/E'^3$; for a scalar, which decays isotropically, two with flat spectra $1/E'$.
 
 \subsubsection{Decays and scatterings}
-For light mediators, two more processes move neutrinos between states: decays and scatterings on the relics with small momentum transfer [Fig.~\ref{fig:processes}(c, d)].
+Below 1~keV, two more processes move neutrinos between states: decays and scatterings on the relics with small momentum transfer [Fig.~\ref{fig:processes}(c, d)].
 Together, they drain more flux than either alone, since scatterings refill the states that decay.
-A state can decay into a lighter one by emitting the mediator [Fig.~\ref{fig:processes}(g)]; for Majorana neutrinos, the daughter can be an antineutrino.
+A state can decay into a lighter one by emitting a mediator lighter than the difference between their masses [Fig.~\ref{fig:processes}(g)]; for Majorana neutrinos, the daughter can be an antineutrino.
 A mediator heavier than the sum of two neutrino masses then decays into a neutrino pair (Appendix~\ref{app:decay}).
 
 Figure~\ref{fig:secondaries} shows what a process returns when it acts on a high-energy $\nu_3$: the number of neutrinos per unit $x$, the ratio of their energy to that of the incident one.
@@ -964,7 +969,7 @@ This appendix gives the terms of Eq.~(\ref{equ:transport}) other than the source
 We write them for neutrinos; those for antineutrinos follow as in Sec.~\ref{sec:trip}.
 
 \subsubsection{Absorption and its secondaries}
-The rate of absorption is that of Eq.~(\ref{equ:absorption}).
+The rate of absorption is that of Eq.~(\ref{equ:absorption}) for a vector and follows from the cross sections of Appendix~\ref{app:si} for the scalar.
 For a vector, the neutrinos that absorption returns into state $a$ at energy $E$ are
 \begin{equation}
  \label{equ:secondaries}
