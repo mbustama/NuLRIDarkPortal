@@ -87,7 +87,7 @@
 \date{\today}
 
 \begin{abstract}
-Light mediators of new neutrino interactions could act on high-energy astrophysical neutrinos along their trip to Earth, through the potential of ordinary matter, neutrino decays, and collisions with relic neutrinos.
+Mediators of new neutrino interactions could act on high-energy astrophysical neutrinos along their trip to Earth, through the potential of ordinary matter, neutrino decays, and collisions with relic neutrinos.
 Their effect on the flux at Earth depends on where along the trip they act, and through which process.
 Limits on them need the full transport of the neutrinos, with all three acting together.
 We compute it for three families: the gauge bosons of $L_e - L_\mu$ and $L_e - L_\tau$, a dark gauge boson that reaches neutrinos through their mixing with a dark neutrino, and the scalar or vector of secret neutrino interactions.
@@ -104,10 +104,13 @@ For a scalar coupled to $\nu_\tau$, with a mass from 1~keV to 4~MeV, our limits 
 \section{Introduction}
 \label{sec:introduction}
 
-Do neutrinos feel new interactions, carried by light particles that couple to them?
-Many extensions of the Standard Model contain such a mediator: the gauge boson of a difference between lepton numbers ($L_e - L_\alpha$, with $\alpha = \mu, \tau$)~\cite{He:1990pn, Foot:1990mn, He:1991qd}, a dark gauge boson that reaches the neutrinos through their mixing with a dark neutrino~\cite{Bertuzzo:2018itn, Jana:2026pwx}, or a scalar or vector through which neutrinos interact among themselves~\cite{Berryman:2022hds}.
-Because the mediator is light, it can act over long distances, or be produced resonantly when neutrinos collide with other neutrinos at specific energies.
-Either way, its effects build up over the distance that the neutrinos travel.
+Do neutrinos have interactions beyond the weak one?
+Many extensions of the Standard Model contain a new mediator of such interactions: the gauge boson of a difference between lepton numbers ($L_e - L_\alpha$, with $\alpha = \mu, \tau$)~\cite{He:1990pn, Foot:1990mn, He:1991qd}, a dark gauge boson that reaches the neutrinos through their mixing with a dark neutrino~\cite{Bertuzzo:2018itn, Jana:2026pwx}, or a scalar or vector through which neutrinos interact among themselves~\cite{Berryman:2022hds}.
+The mediator's mass, $M$, decides how it acts on neutrinos that travel far.
+If it also couples to ordinary matter, as for $L_e - L_\alpha$, matter acts on neutrinos through a potential of range $1/M$.
+If $M$ is below the mass difference of two neutrinos, the heavier one can decay by emitting the mediator.
+For $M$ between about a keV and tens of MeV, TeV--PeV neutrinos can produce it resonantly in collisions with relic neutrinos.
+Decays and collisions become more likely the farther neutrinos travel.
 
 Laboratory experiments, neutrino oscillations, and cosmology constrain these mediators strongly over wide ranges of mass and coupling~\cite{Bauer:2018onh, Coloma:2020gfv, Blinov:2019gcj, Escudero:2019gfk, Dror:2020fbh}.
 These probes work over terrestrial or solar distances, or in the early Universe, where their reach depends on assumptions about its history.
@@ -434,18 +437,6 @@ Together, they drain more flux than either alone, since scatterings refill the s
 A state can decay into a lighter one by emitting a mediator lighter than the difference between their masses [Fig.~\ref{fig:processes}(g)]; for Majorana neutrinos, the daughter can be an antineutrino.
 A mediator heavier than the sum of two neutrino masses then decays into a neutrino pair (Appendix~\ref{app:decay}).
 
-Figure~\ref{fig:secondaries} shows what a process returns when it acts on a high-energy $\nu_3$: the number of neutrinos per unit $x$, the ratio of their energy to that of the incident one.
-We take one example per family, the same in Figs.~\ref{fig:secondaries}--\ref{fig:events}, with the parameters given above each panel; each lies inside the region that today's data disfavor (Sec.~\ref{sec:results}).
-A decay returns one neutrino, with half of the energy on average; more than half of the daughters flip their helicity and become antineutrinos.
-The mediator carries away the rest, since in these examples it travels farther than the Hubble length before decaying into neutrinos, if it decays at all.
-A collision of secret interactions returns two neutrinos that share the energy of the incident one, or four from pair production.
-
-Figure~\ref{fig:mfp} shows, for the same examples, how far a high-energy neutrino travels at $z = 0$ before each process acts on it, against the Hubble length, $c/H_0$.
-For $L_e - L_\mu$, the heavier states decay within a small fraction of the trip.
-For the dark portal, time dilation stretches the decay length in proportion to energy, so $\nu_2$ survives at the highest energies.
-For secret interactions, collisions with the relics act mostly through the $s$ channel, most strongly at the resonances (Appendix~\ref{app:si}).
-At redshift $z$, the relics are denser by $(1+z)^3$, which shortens the mean free paths for collisions on them; in vacuum, decay lengths at fixed energy do not change.
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
  \centering
@@ -465,6 +456,18 @@ At redshift $z$, the relics are denser by $(1+z)^3$, which shortens the mean fre
  \label{fig:mfp}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Figure~\ref{fig:secondaries} shows what a process returns when it acts on a high-energy $\nu_3$: the number of neutrinos per unit $x$, the ratio of their energy to that of the incident one.
+We take one example per family, the same in Figs.~\ref{fig:secondaries}--\ref{fig:events}, with the parameters given above each panel; each lies inside the region that today's data disfavor (Sec.~\ref{sec:results}).
+A decay returns one neutrino, with half of the energy on average; more than half of the daughters flip their helicity and become antineutrinos.
+The mediator carries away the rest, since in these examples it travels farther than the Hubble length before decaying into neutrinos, if it decays at all.
+A collision of secret interactions returns two neutrinos that share the energy of the incident one, or four from pair production.
+
+Figure~\ref{fig:mfp} shows, for the same examples, how far a high-energy neutrino travels at $z = 0$ before each process acts on it, against the Hubble length, $c/H_0$.
+For $L_e - L_\mu$, the heavier states decay within a small fraction of the trip.
+For the dark portal, time dilation stretches the decay length in proportion to energy, so $\nu_2$ survives at the highest energies.
+For secret interactions, collisions with the relics act mostly through the $s$ channel, most strongly at the resonances (Appendix~\ref{app:si}).
+At redshift $z$, the relics are denser by $(1+z)^3$, which shortens the mean free paths for collisions on them; in vacuum, decay lengths at fixed energy do not change.
 
 \subsubsection{The Milky Way}
 Today, the extragalactic flux enters the Milky Way, whose stars and gas~\cite{McMillan:2016jtx} add their own potential to the cosmological one.
