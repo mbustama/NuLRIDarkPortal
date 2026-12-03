@@ -59,7 +59,7 @@ def _arrow(ax, x, y0, y1, color, text, side="right"):
 def figure():
     import matplotlib.pyplot as plt
     from analysis import exclusion as ex
-    from analysis.figure_style import PANEL, ticks
+    from analysis.figure_style import PANEL, log10_axis, ticks
     rows, full, earlier, (slope, icpt) = load()
     fig, ax = plt.subplots(figsize=(1.45 * PANEL[0], 1.45 * PANEL[0]))
     fig.subplots_adjust(left=0.14, right=0.97, top=0.97, bottom=0.11)
@@ -100,8 +100,10 @@ def figure():
     _arrow(ax, WALK_AT + 0.3, y_nd, y_full, RED, "Decays")
 
     ax.text(0.97, 0.03, r"$L_e - L_\mu$", transform=ax.transAxes, fontsize=20, ha="right", va="bottom", zorder=20,
-            bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="0.25", lw=1.2))
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="black", lw=1.2))
     ticks(ax, (2, 1), (5, 1))
-    ax.set_xlabel(r"Mediator mass, $\log_{10}(M/{\rm eV})$")
-    ax.set_ylabel(r"Coupling, $\log_{10} g'$")
+    log10_axis(ax, "x", step=4)
+    log10_axis(ax, "y", step=5)
+    ax.set_xlabel(r"Mediator mass, $M$ [eV]")
+    ax.set_ylabel(r"Coupling, $g'$")
     return fig

@@ -14,7 +14,7 @@ belongs to, extragalactic flux only):
   le -- L_e - L_mu, M = 1e-20 eV, g' = 1e-21 (campaign_final_sm le_lmu_ul): the earlier estimate (potential at the
         detector only, Agarwalla:2023sng), + the potentials along the whole trip (decays and relic scatterings off),
         + decays. 'full' (+ relic scatterings) is cached too: it differs from 'decays' by little here, so not drawn.
-  dp -- the dark portal mixed with nu_tau, M = 1e-3 eV, g_D sum|U_a4|^2 = 5.62e-7 (campaign_final dp_tau_ul):
+  dp -- the dark portal coupled to nu_tau, M = 1e-3 eV, g_D |U_tau4|^2 = 5.62e-7 (campaign_final dp_tau_ul):
         decays (relic scatterings off), + relic scatterings.
   si -- secret interactions, a Majorana scalar on nu_tau, M = 10 MeV, g = 0.18 (campaign_si si_scalar_majorana_tau):
         absorption on the relics (the secondaries dropped: dp_si.propagate_si(regeneration=False)), + the secondaries.
@@ -73,7 +73,7 @@ PANELS = {
            [("detector_only", GRAY), ("potentials", TEAL), ("decays", RED)],
            [(1, "Earlier\nestimate", (0.50, 0.675)), (2, "+ Potentials\nalong the trip", (0.25, 0.05)),
             (3, "+ Decays", (0.75, 0.025))]),
-    "dp": (r"Dark portal, mixed with $\nu_\tau$", r"$M = 10^{-3}$ eV, $g_D \sum_\alpha |U_{\alpha 4}|^2 = 5.6 \times 10^{-7}$",
+    "dp": (r"Dark portal, coupled to $\nu_\tau$", r"$M = 10^{-3}$ eV, $g_D |U_{\tau 4}|^2 = 5.6 \times 10^{-7}$",
            [("decays", TEAL), ("full", RED)],
            [(0, "No new\ninteraction", (0.24, 0.05)), (1, "Decays", (0.55, 0.03)),
             (2, "+ Relic\nscatterings", (0.875, 0.04))]),
@@ -145,6 +145,7 @@ def figure(path=CACHE):
     import matplotlib.pyplot as plt
     import ternary
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    from analysis.figure_style import unity_label
     sys.path[:0] = [REPO]
     from analysis import mese, surfaces
 
@@ -166,7 +167,7 @@ def figure(path=CACHE):
         comp = lambda k: mese.event_weighted_fractions(E[band], FX[f"{key}_{k}"][band])
         x0 = c / 3.0
         fig.patches.append(FancyBboxPatch((x0 + 0.012, 0.012), 0.31, 0.976, boxstyle="round,pad=0,rounding_size=0.015",
-                                          transform=fig.transFigure, fill=False, lw=0.7, ec="0.4", zorder=0))
+                                          transform=fig.transFigure, fill=False, lw=0.7, ec="black", zorder=0))
         fig.text(x0 + 0.167, 0.972, name, ha="center", va="top", fontsize=8.5)
         fig.text(x0 + 0.167, 0.922, par, ha="center", va="top", fontsize=7.5)
 
@@ -229,17 +230,19 @@ def figure(path=CACHE):
         bx = fig.add_axes([x0 + (0.085 if c == 0 else 0.167 - 0.1075), 0.1, 0.215, 0.22])
         ref = FX[f"{key}_none"].sum(axis=1)
         bx.axhline(1.0, color="k", lw=0.6, ls=":", zorder=1)
+        EG = E / 1e9                       # GeV, as every energy axis of the paper (his rule, 2026-11-28)
         for k, color in steps:
-            bx.plot(E, FX[f"{key}_{k}"].sum(axis=1) / ref, color=color, lw=1.2,
+            bx.plot(EG, FX[f"{key}_{k}"].sum(axis=1) / ref, color=color, lw=1.2,
                     ls="-" if color == RED else (0, (3, 1.6)))
         if key == "si" and "si_rest" in FX:   # the full calculation with every relic at rest (his request 2026-11-22)
-            bx.plot(E, FX["si_rest"].sum(axis=1) / ref, color=GRAY, lw=1.0, ls=(0, (1, 1.2)), zorder=6)
-            bx.text(1.4e13, 1.6e-3, "Dotted: relics at rest", fontsize=5.5, color=GRAY, ha="left", va="bottom")
+            bx.plot(EG, FX["si_rest"].sum(axis=1) / ref, color=GRAY, lw=1.0, ls=(0, (1, 1.2)), zorder=6)
+            bx.text(1.4e4, 1.6e-3, "Dotted: relics at rest", fontsize=5.5, color=GRAY, ha="left", va="bottom")
         bx.set_xscale("log")
-        bx.set_xlim(1e13, 3e16)
+        bx.set_xlim(1e4, 3e7)
         bx.set_yscale("log")
         bx.set_ylim(1e-3, 3)
-        bx.set_xlabel(r"Neutrino energy, $E$ [eV]", fontsize=fs, labelpad=1)
+        unity_label(bx.yaxis)                  # "1" for 10^0 (his request)
+        bx.set_xlabel(r"Neutrino energy, $E$ [GeV]", fontsize=fs, labelpad=1)
         if c == 0:
             bx.set_ylabel("Flux relative to\nno new interaction", fontsize=fs, labelpad=2)
         bx.tick_params(labelsize=6.5, which="major", length=2.5, width=0.5)

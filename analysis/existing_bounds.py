@@ -210,6 +210,11 @@ for curve, label, draw in (("mesons", "Meson decays (longitudinal mode)", True),
                  }.get(curve, "Majorana panel; C.L. not stated in the paper"))
 BOUNDS["dror_early_universe"]["draw"] = False
 BOUNDS["dror_early_universe"]["verify"] = "DIRAC panel: replaced by the Majorana curves dror_*"
+# L_e - L_alpha, ultralight: IceCube DeepCore atmospheric neutrinos (his go 2026-12-01; tools/deepcore_bounds.py)
+_reg("garg_deepcore", "DeepCore (potential at the detector)", "Garg:2026gwx", _LE,
+     "garg_2601.01220_fig1.txt", verify="90% C.L.; one trace of both curves of Fig. 1 (they coincide within the line width)")
+_reg("cardenas_deepcore", "DeepCore (potential along each path)", "Cardenas:2026vop", _LE,
+     {m: f"cardenas_2611.14642_{_F[m]}.txt" for m in _LE}, verify="90% C.L., observed; from its data release")
 # L_e - L_alpha, MeV: Bauer et al. (above 2 MeV; SN and BBN not shown there), besides DarkCast
 for curve, label in (("whitedwarfs", "White-dwarf cooling"), ("superk", "Super-K (matter effects)")):
     _reg(f"bauer_{curve}", label, "Bauer:2018onh", _LE,

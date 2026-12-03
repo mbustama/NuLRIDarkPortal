@@ -114,7 +114,10 @@ def boundary(cfg_raw):
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def export(key, dirs, out_root):
+def export(key, dirs, out_root, chi2_sm=None, not_modelled=None):
+    """Join the blocks `dirs` of plane `key` and write its summary and limits.json under `out_root`. chi2_sm and
+    not_modelled, when given, replace the no-effect chi^2 and the not-modelled lines found from the blocks (a join with
+    another campaign's plane keeps that campaign's: tools/join_extension.py)."""
     names, pts, blocks, cfg = None, {}, [], None
     for d in dirs:
         n, p, fin, c = block_points(d)
@@ -137,6 +140,8 @@ def export(key, dirs, out_root):
     # have no effect; a block's fit.json is not it where light columns act already at the smallest coupling, as the
     # dark portal's decay does: its fit.json at 1e-13 eV, g = 1e-8 is 164.9 against 9.88 without an effect)
     sm = float(np.nanmin(chi[:, 0])) if np.isfinite(chi[:, 0]).any() else None
+    if chi2_sm is not None:
+        sm = float(chi2_sm)
     _, sms = no_effect(dirs, names[1], ys[0])
     odir = os.path.join(out_root, key, "data")
     os.makedirs(odir, exist_ok=True)
@@ -178,7 +183,7 @@ def export(key, dirs, out_root):
            "reading": "analysis.exclusion.field (PCHIP in log10 g, specks out, upper limits only)",
            "chi2_no_effect": sm, "chi2_fit_json_at_smallest_coupling": sms,
            "complete": all(b["finished"] for b in blocks), "blocks": blocks, "later_records": extra,
-           "not_modelled": boundary(cfg), "columns": cols}
+           "not_modelled": boundary(cfg) if not_modelled is None else not_modelled, "columns": cols}
     json.dump(res, open(os.path.join(out_root, key, "limits.json"), "w"), indent=1)
     return res
 
