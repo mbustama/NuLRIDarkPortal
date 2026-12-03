@@ -173,6 +173,7 @@ In the second, the dark portal, a dark gauge boson reaches the known neutrinos o
 In the third, secret interactions, a scalar or vector mediator couples to neutrinos alone~\cite{Berryman:2022hds}.
 All three act through neutrino decays and through collisions with relic neutrinos.
 The latter two do not couple to ordinary matter, so only the first also acts through a potential.
+For $L_e - L_\alpha$ and the dark portal, we take the neutrinos to be Majorana; for secret interactions, we consider both Majorana and Dirac neutrinos.
 
 Figure~\ref{fig:vertices} shows how the mediator of each model couples to neutrinos: its vertex, with the coupling defined in Eqs.~(\ref{equ:lag_le}), (\ref{equ:lag_dp}), and (\ref{equ:lag_si}).
 For Majorana neutrinos, the vertex of a scalar joins two neutrinos.
@@ -415,7 +416,6 @@ In vacuum, for instance, a vector coupled equally to all flavors absorbs mass st
 The vector couples only to the left-chiral part of the relic, which makes up half of a relic at rest (Appendix~\ref{app:thermal}).
 For Majorana neutrinos, a narrow resonance, and relics at rest, $\Gamma_r = 2\pi\, n_{\rm hel} (1+z)^3\, \delta(s - M^2)$, where $s = 2E(1+z)\, m_r$ is the square of the collision energy and $n_{\rm hel} = 3\zeta(3) T_{\nu,0}^3/(4\pi^2) \approx 56$~cm$^{-3}$ is today's density of relics per mass state and helicity, with $T_{\nu,0}$ their temperature today.
 For Dirac neutrinos, only the relic antineutrinos absorb a neutrino, so, at rest, $\Gamma_r$ is half as large.
-We take Majorana neutrinos for $L_e - L_\alpha$ and the dark portal.
 The scalar couples to both chiralities, through other matrices (Appendix~\ref{app:vertices}), so we take its absorption from the cross sections of Appendix~\ref{app:si}.
 
 We average $\Gamma_r$, and at MeV masses every collision term, over the thermal momenta of the relics, at the temperature $T_{\nu,0}(1+z)$, with $T_{\nu,0} = 1.68 \times 10^{-4}$~eV.
@@ -769,6 +769,8 @@ Below a few hundredths of an eV, the edges of the regions follow constant $g'/M$
 Without the decays, the couplings along these edges would not be disfavored from $10^{-27}$~eV up (Fig.~\ref{fig:ingredients} shows an example).
 Below $10^{-27}$~eV, scatterings on the relic neutrinos also deplete the flux, by up to three orders of magnitude.
 For $L_e - L_\mu$, a thin band along $g'/M \approx 10^{-2}$~eV$^{-1}$ remains allowed today between about $10^{-13}$ and $10^{-5}$~eV, which the future telescopes would close.
+Inside this band, the flavor composition at Earth is compatible with IceCube's flavor measurement.
+On either side, it is not: the flux is $\nu_e$-rich, about 60\% $\nu_e$, at smaller $g'/M$, and has almost no $\nu_\tau$ at larger $g'/M$.
 Between $10^{-26}$ and $10^{-24}$~eV, a second band remains allowed today, which the future telescopes would also close.
 At $10^{-26}$~eV, the decays there leave a $\nu_e$-rich composition that IceCube's flavor measurement allows.
 
@@ -806,7 +808,7 @@ We have not tested lighter mediators.
 \subsubsection{Which processes set the limits}
 \label{sec:setlimits}
 At light masses, the decays of the heavier neutrinos set the edges of our regions for $L_e - L_\alpha$, for the dark portal, and for the vector of secret interactions coupled to one flavor.
-Mediators heavier than a few hundredths of an eV cannot be emitted in these decays, so collisions with the relic neutrinos set our limits there [Fig.~\ref{fig:processes}(b)--(e)].
+Mediators heavier than a few hundredths of an eV cannot be emitted in neutrino decays, so collisions with the relic neutrinos set the limits of every model there, the scalar of secret interactions included [Fig.~\ref{fig:processes}(b)--(e)].
 We tested which collisions matter at 1 and 100~eV, with today's data, for $L_e - L_\mu$, for the dark portal coupled to $\nu_e$, and for the vector of secret interactions coupled to $\nu_\tau$ with Majorana neutrinos.
 Without the scatterings with large momentum transfer and pair production, $\Delta\chi^2$ stays below 0.7 at every coupling that we computed, up to $10^{-2}$, including those that our limits disfavor.
 So the potential, the scatterings with small momentum transfer, and the energy loss, which remain, set no limit at these masses.
@@ -1168,7 +1170,10 @@ When the mediator is heavier than the sum of two neutrino masses, $M > m_k + m_l
 The decay returns the energy of the mediator to the flux, as neutrinos and antineutrinos with less energy than the neutrino that emitted it.
 We follow these mediators by helicity, which sets how the energy divides between the two daughters: three populations for a vector mediator and one for a scalar, which decays isotropically.
 The rate of decay of Eq.~(\ref{equ:mediators}) is the same for every helicity; the helicity at emission and the energies of the daughters follow from the helicity amplitudes of the emission and of the decay.
-For Dirac neutrinos, a scalar decays into one visible and one sterile neutrino; a vector decays into two visible ones.
+For Dirac neutrinos, a scalar decays into one visible and one sterile neutrino.
+A vector decays into two visible neutrinos if they are highly relativistic in its rest frame.
+Near this threshold, a daughter emitted backward in that frame reaches us with the opposite helicity: an antineutrino for Majorana neutrinos, a sterile neutrino for Dirac ones.
+Our helicity amplitudes, which keep the daughters' masses, include this.
 We take the mediators that have not decayed by today as invisible; across the Milky Way, they would decay about $10^{-5}$ times as much as over their cosmological trip.
 
 Emission and decay in flight occur together, at couplings near our limits, only for $M$ between about $9 \times 10^{-3}$ and $5 \times 10^{-2}$~eV, where only $\nu_3$ can emit the mediator.
