@@ -150,7 +150,7 @@ Following the whole trip shifts the limits by orders of magnitude, in both direc
 Above $10^{-24}$~eV, the earlier estimate for $L_e - L_\alpha$~\cite{Agarwalla:2023sng} would disfavor couplings up to $10^{11.5}$ times smaller than ours.
 Only one or two of these orders of magnitude come from the estimated IceCube measurement that it used.
 Along the whole trip, the potential acts only after the oscillations have averaged out, so the flavor composition stays close to the one expected without a new interaction.
-At lighter masses, the decays and the scatterings on the relic neutrinos, which that estimate leaves out, make our limits the tighter ones.
+At lighter masses, our limits are the tighter ones, because that estimate leaves out decays and scatterings on the relic neutrinos.
 
 With today's IceCube data, our limits on the coupling of the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and of the $L_e - L_\tau$ boson lighter than $10^{-22}$~eV are stronger than every existing bound except the cosmological one on the neutrino lifetime.
 For a scalar of secret interactions coupled to $\nu_\tau$, they are stronger than the laboratory bounds from 1~keV to 4~MeV and than the IceCube analysis of Ref.~\cite{Esteban:2021tub} below about 10~MeV.
@@ -410,13 +410,13 @@ For a vector mediator, state $a$ is absorbed at the rate
  \Gamma^{\rm abs}_a(E, z) = \sum_r \Gamma_r(E, z) \left| (U^\dagger G W)_{ra} \right|^2 \;,
 \end{equation}
 where $r$ runs over the relic mass states, $G$ is the coupling matrix in the flavor basis ($G = g' \mathbf{S}_\alpha$ for $L_e - L_\alpha$), $W$ holds the eigenvectors of Eq.~(\ref{equ:hamiltonian}) in the flavor basis, and $\Gamma_r$ is the rate of resonant absorption on relic $r$ per unit coupling squared.
+Thus, absorption combines coherently the flavor content of state $a$ and that of relic $r$.
+In vacuum, for instance, a vector coupled equally to all flavors absorbs mass state $j$ only on relic $j$.
 The vector couples only to the left-chiral part of the relic, which makes up half of a relic at rest (Appendix~\ref{app:thermal}).
 For Majorana neutrinos, a narrow resonance, and relics at rest, $\Gamma_r = 2\pi\, n_{\rm hel} (1+z)^3\, \delta(s - M^2)$, where $s = 2E(1+z)\, m_r$ is the square of the collision energy and $n_{\rm hel} = 3\zeta(3) T_{\nu,0}^3/(4\pi^2) \approx 56$~cm$^{-3}$ is today's density of relics per mass state and helicity, with $T_{\nu,0}$ their temperature today.
 For Dirac neutrinos, only the relic antineutrinos absorb a neutrino, so, at rest, $\Gamma_r$ is half as large.
 We take Majorana neutrinos for $L_e - L_\alpha$ and the dark portal.
-The scalar couples to both chiralities, through other matrices (Appendix~\ref{app:vertices}); we compute its absorption from the cross sections of Appendix~\ref{app:si}.
-Thus, absorption combines coherently the flavor content of state $a$ and that of relic $r$.
-In vacuum, for instance, a vector coupled equally to all flavors absorbs mass state $j$ only on relic $j$.
+The scalar couples to both chiralities, through other matrices (Appendix~\ref{app:vertices}), so we take its absorption from the cross sections of Appendix~\ref{app:si}.
 
 We average $\Gamma_r$, and at MeV masses every collision term, over the thermal momenta of the relics, at the temperature $T_{\nu,0}(1+z)$, with $T_{\nu,0} = 1.68 \times 10^{-4}$~eV.
 The motion of the relics broadens each resonance.
@@ -424,7 +424,9 @@ For a relic much heavier than this temperature, the resonance widens by a fracti
 For a relativistic lightest relic, it spreads over a wide range of energies~\cite{Doring:2023vmk, Wang:2025qap}.
 For Dirac relics, we also account for their helicity (Appendix~\ref{app:thermal}).
 
-Each absorption of a neutrino of energy $E' \gg M$ returns two neutrinos: for a vector, a neutrino and an antineutrino, with spectra $3E^2/E'^3$ and $3(E' - E)^2/E'^3$; for a scalar, which decays isotropically, two with flat spectra $1/E'$.
+Each absorption of a neutrino of energy $E' \gg M$ returns two neutrinos.
+For a vector, they are a neutrino and an antineutrino, with spectra $3E^2/E'^3$ and $3(E' - E)^2/E'^3$.
+For a scalar, which decays isotropically, both follow the flat spectrum $1/E'$.
 
 \subsubsection{Decays and scatterings}
 Below 1~keV, two more processes move neutrinos between states: decays and scatterings on the relics with small momentum transfer [Fig.~\ref{fig:processes}(c, d)].
@@ -449,7 +451,7 @@ At redshift $z$, the relics are denser by $(1+z)^3$, which shortens the mean fre
  \centering
  \includegraphics[width=\textwidth]{figures/secondary_spectra.pdf}
  % notebooks/paper_figures.ipynb, Sec. 11 (analysis/secondary_spectra.py)
- \caption{\textbf{\textit{Energy spectra of the neutrinos that each process returns, for one example of each family.}} For secret interactions, the relic is at rest and the incident energy is 10~PeV. The area under each curve is the number of neutrinos per process. Arrows: scatterings on the relics, which return one neutrino at $x = 1$. The mediators emitted in the decays take the rest of the energy. Both decays and absorption shift the flux toward lower energies; decays also produce antineutrinos. See Sec.~\ref{sec:trip} for details.}
+ \caption{\textbf{\textit{Energy spectra of the neutrinos that each process returns, for one example of each family.}} For secret interactions, the relic is at rest and the incident energy is 10~PeV. The area under each curve is the number of neutrinos per process. Arrows: scatterings on the relics, which return one neutrino at $x = 1$. In the decays, the mediators take the rest of the energy. Decays and absorption shift the flux to lower energies; decays also produce antineutrinos. See Sec.~\ref{sec:trip} for details.}
  \label{fig:secondaries}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -467,7 +469,7 @@ At redshift $z$, the relics are denser by $(1+z)^3$, which shortens the mean fre
 \subsubsection{The Milky Way}
 Today, the extragalactic flux enters the Milky Way, whose stars and gas~\cite{McMillan:2016jtx} add their own potential to the cosmological one.
 This potential also changes slowly: along the paths that we checked, the oscillations are faster than the change of the eigenstates by at least $10^5$, so each neutrino stays in its eigenstate as it crosses the Galaxy.
-Where it opens decays that the cosmological potential does not, we follow the flux across the Galaxy line of sight by line of sight [Eq.~(\ref{equ:galactic}) in Appendix~\ref{app:transport}].
+Where it opens decays that the cosmological potential does not, we follow the flux line of sight by line of sight [Eq.~(\ref{equ:galactic}) in Appendix~\ref{app:transport}].
 The Milky Way also emits neutrinos, from cosmic rays that collide with its gas and from unresolved sources~\cite{Schwefer:2022zly, IceCube:2023ame}; we follow them from where they are emitted, through the same processes.
 Absorption on the relics is negligible there: their column across the Milky Way is about $10^{-5}$ of the cosmic one.
 
@@ -617,7 +619,7 @@ For the future telescopes, the effect would be smaller still: by the time they t
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{table*}[t!]
- \caption{\label{tab:params}\textbf{\textit{The parameters of the fits.}} We scan the mass and the coupling of the mediator and minimize over every other free parameter, within its range and, where one is given, with a Gaussian prior, written as central value $\pm$ width. The widths of the hadronic yields are those of Ref.~\cite{Barr:2006it}, per region. See Sec.~\ref{sec:data} for details.}
+ \caption{\label{tab:params}\textbf{\textit{The parameters of the fits.}} We scan the mass and the coupling of the mediator and minimize over every other parameter, within its range and, where one is given, with a Gaussian prior (central value $\pm$ width). The widths of the hadronic yields are those of Ref.~\cite{Barr:2006it}, per region. See Sec.~\ref{sec:data} for details.}
  \begin{ruledtabular}
  \begin{tabular}{>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
  Parameter & Range or prior & Data sets \\
@@ -905,7 +907,7 @@ A scalar coupled only to $\nu_\tau$ is also limited more strongly than in the la
 So are scalars coupled to $\nu_\mu$ or to all flavors, in some of the dips that absorption carves between 1 and 4~MeV.
 Below 2.3~MeV, big-bang nucleosynthesis excludes these scalars in a standard cosmology.
 Wherever else we can compare, existing bounds remain stronger.
-For the dark portal, the cosmological bound on the neutrino lifetime is stronger wherever decays are open.
+For the dark portal, the CMB bound on the neutrino lifetime is stronger where decays occur.
 
 Our limits fix the mixing parameters at their best fit, place the relic neutrinos at their cosmological density everywhere, and assume a source flavor composition that does not vary with energy.
 Varying the mixing parameters barely changes the limits (Sec.~\ref{sec:data}).
@@ -1014,7 +1016,7 @@ with the coefficient, summed over changes of relic mass,
  \end{split}
 \end{equation}
 where $\eta_r$ is the number of relics in state $r$ relative to that at decoupling, and the brackets average over their thermal energies, at the temperature $T_{\nu,0} (1+z)\, \eta_r^{1/3}$.
-Dirac relics couple to the vector only through their left-chiral part, so $\langle 1/E_r \rangle$ becomes $\langle (1+v_r)/(2E_r) \rangle$, with $v_r$ the speed of the relic.
+Dirac relics, of speed $v_r$, couple to the vector only through their left-chiral part, so $\langle 1/E_r \rangle$ becomes $\langle (1+v_r)/(2E_r) \rangle$.
 
 \subsubsection{Decays}
 State $a$ decays at the total rate
@@ -1292,7 +1294,7 @@ We compute two bounds ourselves.
 First, we obtain the laboratory bounds on $L_e - L_\alpha$ with DarkCast~\cite{Ilten:2018crw, Baruch:2022esd}, which recasts the limits of searches for dark photons, and of other laboratory measurements, into other models; its coupling equals our $g'$.
 Second, we derive a bound from the CMB limit on the lifetime of a neutrino that decays into a lighter one and a massless scalar, $\tau_i > 1.3 \times 10^9~{\rm s}\, (m_i / 0.05~{\rm eV})^3$ at 95\%~C.L., from the Planck 2018 data~\cite{Escudero:2019gfk}.
 We impose it on the vacuum decay rates of Appendix~\ref{app:decay} for the vectors of $L_e - L_\alpha$ and of the dark portal, at every mass that the decay allows; this extends the limit, derived for a massless scalar, to massive vectors.
-At each mediator mass, we take the neutrino state that constrains the most, and then the weakest of these bounds over lightest neutrino masses between $10^{-6}$ and 0.1~eV.
+At each mediator mass, we take the most constraining neutrino state, then the weakest of these bounds over lightest neutrino masses from $10^{-6}$ to 0.1~eV.
 
 
 \section{Where the earlier estimate and our limits part}
