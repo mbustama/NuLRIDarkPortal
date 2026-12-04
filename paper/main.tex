@@ -105,8 +105,8 @@ For a scalar coupled to $\nu_\tau$, with a mass from 1~keV to 4~MeV, our limits 
 \label{sec:introduction}
 
 Do neutrinos have interactions beyond the weak one?
-Many extensions of the Standard Model contain a new mediator of such interactions: the gauge boson of a difference between lepton numbers ($L_e - L_\alpha$, with $\alpha = \mu, \tau$)~\cite{He:1990pn, Foot:1990mn, He:1991qd}, a dark gauge boson that reaches the neutrinos through their mixing with a dark neutrino~\cite{Bertuzzo:2018itn, Jana:2026pwx}, or a scalar or vector through which neutrinos interact among themselves~\cite{Berryman:2022hds}.
-The mediator's mass, $M$, decides how it acts on neutrinos that travel far.
+Many extensions of the Standard Model contain a new mediator of such interactions; \eg, the gauge boson of a difference between lepton numbers ($L_e - L_\alpha$, with $\alpha = \mu, \tau$)~\cite{He:1990pn, Foot:1990mn, He:1991qd}, a dark gauge boson that reaches the neutrinos through their mixing with a dark neutrino~\cite{Bertuzzo:2018itn, Jana:2026pwx}, or a scalar or vector through which neutrinos interact among themselves~\cite{Berryman:2022hds}.
+How the mediator affects neutrinos depends on its mass, $M$.
 If it also couples to ordinary matter, as for $L_e - L_\alpha$, matter acts on neutrinos through a potential of range $1/M$.
 If $M$ is below the mass difference of two neutrinos, the heavier one can decay by emitting the mediator.
 For $M$ between about a keV and tens of MeV, TeV--PeV neutrinos can produce it resonantly in collisions with relic neutrinos.
@@ -137,9 +137,10 @@ References~\cite{Bustamante:2018mzu, Agarwalla:2023sng} evaluated the potential 
 References~\cite{Ng:2014pca, Ioka:2014kca, Bustamante:2020mep, Esteban:2021tub} took the relic neutrinos at rest.
 Reference~\cite{Kolb:1987qy} averaged over the motion of massless relics, for supernova neutrinos.
 References~\cite{Doring:2023vmk, Wang:2025qap} let the lightest relic move, for neutrinos from point sources and from supernovae.
+Each of these works describes only part of what happens to the neutrinos on their way to Earth.
 
-In this work, we compute the full transport of high-energy neutrinos along their whole trip, through the Universe and the Milky Way, past the Sun, and through the Earth, with the potential, the decays, and the collisions acting together.
-We apply it to the three families of mediators above and fit the resulting fluxes to IceCube's measurements of the flavor composition and the spectrum.
+We compute the full transport of high-energy neutrinos along their whole trip, through the Universe and the Milky Way, past the Sun, and through the Earth, with the potential, the decays, and the collisions acting together.
+We apply it to the three families of mediators above---$L_e - L_\alpha$, dark portal, and secret interactions---and fit the resulting fluxes to IceCube's measurements of the flavor composition and energy spectrum.
 \textbf{Because a mediator's effect on the flux at Earth depends on where along the trip and through which process it acts, we compute limits with the full transport.}
 
 Figure~\ref{fig:schematic} shows the trip.
@@ -149,10 +150,9 @@ Near the Sun, the flavor evolves coherently in the potentials of the Sun, the Mo
 Inside the Earth, the neutrinos cross its layers on their way to IceCube, at the South Pole.
 Of the mediators above, only the $L_e - L_\alpha$ gauge boson couples to ordinary matter, which sources these potentials; every mediator acts through collisions with the relic neutrinos.
 
-Following the whole trip shifts the limits by orders of magnitude, in both directions.
-Above $10^{-24}$~eV, the earlier estimate for $L_e - L_\alpha$~\cite{Agarwalla:2023sng} would disfavor couplings up to $10^{11.5}$ times smaller than ours.
-Only one or two of these orders of magnitude come from the estimated IceCube measurement that it used.
-Along the whole trip, the potential acts only after the oscillations have averaged out, so the flavor composition stays close to the one expected without a new interaction.
+Our limits on $L_e - L_\alpha$ differ from those of the earlier estimate of Refs.~\cite{Bustamante:2018mzu, Agarwalla:2023sng} in both directions.
+Above $M \approx 10^{-24}$~eV, they change by up to 11.5 orders of magnitude, mostly because the potential acts only after the oscillations have averaged out along the trip.
+The flavor composition then stays close to the one expected without a new interaction.
 At lighter masses, our limits are the tighter ones, because that estimate leaves out decays and scatterings on the relic neutrinos.
 
 With today's IceCube data, our limits on the coupling of the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and of the $L_e - L_\tau$ boson lighter than $10^{-22}$~eV are stronger than every existing bound except the cosmological one on the neutrino lifetime.
@@ -171,12 +171,16 @@ The appendices give the vertices of each model, the transport in full, the therm
 \label{sec:models}
 
 We consider three families of light mediators, which act on high-energy neutrinos in different ways.
-In the first, the gauge boson of $L_e - L_\alpha$~\cite{He:1990pn, Foot:1990mn, He:1991qd} couples to electrons, so the electrons in ordinary matter source a potential that changes the flavor of the neutrinos.
-In the second, the dark portal, a dark gauge boson reaches the known neutrinos only through their mixing with a dark neutrino~\cite{Bertuzzo:2018itn, Jana:2026pwx}.
-In the third, secret interactions, a scalar or vector mediator couples to neutrinos alone~\cite{Berryman:2022hds}.
-All three act through neutrino decays and through collisions with relic neutrinos.
-The latter two do not couple to ordinary matter, so only the first also acts through a potential.
-For $L_e - L_\alpha$ and the dark portal, we take the neutrinos to be Majorana; for secret interactions, we consider both Majorana and Dirac neutrinos.
+\begin{description}
+ \item[{\boldmath$L_e - L_\alpha$}] The gauge boson of $L_e - L_\alpha$~\cite{He:1990pn, Foot:1990mn, He:1991qd} couples to electrons, so the electrons in ordinary matter source a potential that changes the flavor of the neutrinos.
+ We take the neutrinos to be Majorana, as in the main analysis of Ref.~\cite{Dror:2020fbh}.
+ With Dirac neutrinos, a decay that flips the helicity of the neutrino would yield an undetectable right-handed neutrino instead of an antineutrino.
+ \item[Dark portal] A dark gauge boson couples only to a dark neutrino, so it reaches the known neutrinos through their mixing with it~\cite{Bertuzzo:2018itn, Jana:2026pwx}.
+ The neutrinos are Majorana, since the model generates their masses through an inverse seesaw, which breaks lepton number~\cite{Bertuzzo:2018ftf, Jana:2026pwx}.
+ \item[Secret interactions] A scalar or vector mediator couples to neutrinos alone~\cite{Berryman:2022hds}.
+ We consider both Majorana and Dirac neutrinos, since whether neutrinos are one or the other is unknown~\cite{Barenboim:2026mvn} and the two give different high-energy fluxes~\cite{Esteban:2021tub}.
+\end{description}
+All three can act through neutrino decays~\cite{Beacom:2002vi, Bustamante:2016ciw, Denton:2018aml, Bustamante:2020niz} and through collisions with relic neutrinos.
 
 Figure~\ref{fig:vertices} shows how the mediator of each model couples to neutrinos: its vertex, with the coupling defined in Eqs.~(\ref{equ:lag_le}), (\ref{equ:lag_dp}), and (\ref{equ:lag_si}).
 For Majorana neutrinos, the vertex of a scalar joins two neutrinos.
@@ -185,6 +189,13 @@ For Dirac neutrinos, it turns a left-handed neutrino into a right-handed one.
 Figure~\ref{fig:processes} shows every process that our calculation includes, built from these vertices, with a vector mediator and, below it, with a scalar one: (a) the potential of ordinary matter; (b) resonant absorption on a relic neutrino; (c, d) scattering on a relic, through the $t$ and $u$ channels; (e) the production of a pair of mediators; (f) the decay of the mediator; (g) the decay of a neutrino into a lighter one and the mediator; and (h) the longitudinal mode of a vector mediator, which acts like a scalar at high energies.
 
 \subsubsection{\texorpdfstring{$L_e - L_\alpha$}{Le - Lalpha}}
+Long-range forces coupled to conserved charges were first proposed for baryon number~\cite{Lee:1955vk} and later for the lepton-flavor numbers~\cite{Okun:1995dn}.
+In the Standard Model, gauging a difference between lepton-flavor numbers is free of anomalies~\cite{He:1990pn, He:1991qd, Foot:1990mn, Foot:1990uf, Foot:1994vd} and adds a neutral gauge boson.
+If that boson is light, matter far from the neutrinos sources a potential that changes their oscillations~\cite{Joshipura:2003jh, Bandyopadhyay:2006uh}.
+Searches and forecasts for this potential use neutrinos from the Sun and from reactors~\cite{Grifols:2003gy, Bandyopadhyay:2006uh, Gonzalez-Garcia:2006vic}, atmospheric neutrinos~\cite{Joshipura:2003jh, Samanta:2010zh, Khatun:2018lzs, Garg:2026gwx, Garg:2026rmy, Cardenas:2026vop}, accelerator neutrinos~\cite{Heeck:2010pg, Davoudiasl:2011sz, Chatterjee:2015gta, Singh:2023nek, Agarwalla:2024ylc, Giarnetti:2024mdt, ESSnuSB:2025shd}, supernova neutrinos~\cite{Dighe:2026mxk}, high-energy astrophysical neutrinos~\cite{Bustamante:2018mzu, Agarwalla:2023sng}, and global fits to oscillation data~\cite{Coloma:2020gfv}.
+References~\cite{Wise:2018rnb, Smirnov:2019cae} computed the potential inside the Earth, where it changes along each path.
+Reference~\cite{Cardenas:2026vop} fit this changing potential to IceCube DeepCore data.
+
 Under the symmetry $L_e - L_\alpha$, with $\alpha = \mu$ or $\tau$, the new boson $Z'$, of mass $M$, couples with strength $g'$ to the electron and the electron neutrino, and with the opposite sign to the charged lepton $\ell_\alpha$ and its neutrino:
 \begin{equation}
  \label{equ:lag_le}
@@ -204,11 +215,14 @@ Following Ref.~\cite{Agarwalla:2023sng}, the potential [Fig.~\ref{fig:processes}
 \end{equation}
 where $n_e$ is the number density of electrons and, in the flavor basis, $\mathbf{S}_\mu = {\rm diag}(1, -1, 0)$ and $\mathbf{S}_\tau = {\rm diag}(1, 0, -1)$.
 Antineutrinos feel $-\mathbf{V}$.
-The electrons of the Universe, of the Milky Way, of the Sun, of the Moon, and of the Earth all contribute~\cite{Bustamante:2018mzu}.
+The electrons of the Universe, of the Milky Way, of the Sun, of the Moon, and of the Earth all contribute~\cite{Bustamante:2018mzu, Agarwalla:2023sng}.
 Each body contributes once the range reaches it, so the lighter the mediator, the more distant the matter that the neutrinos feel.
 Above twice the electron mass, the mediator also decays into charged-lepton pairs [Fig.~\ref{fig:processes}(f)].
 
 \subsubsection{The dark portal}
+The dark neutrino portal was proposed to generate the neutrino masses~\cite{Bertuzzo:2018ftf} and to explain the excess of electron-like events at MiniBooNE~\cite{Bertuzzo:2018itn, Ballett:2018ynz}.
+Related models produce sizable neutrino self-interactions~\cite{Berbig:2020wve} and mediate long-range forces~\cite{Jana:2026pwx}.
+
 In the dark portal, no Standard-Model particle carries charge under the new gauge symmetry, $U(1)_D$.
 A dark neutrino carries it and mixes with the known neutrinos.
 The dark gauge boson, $Z_D$, has mass $M$ and coupling $g_D$.
@@ -231,6 +245,11 @@ At the MeV resonances where we tested it, the largest mixing would move our limi
 We set the mixing to zero, so our dark-portal limits hold for the model without it.
 
 \subsubsection{Secret interactions}
+Interactions among neutrinos alone arise, for example, through the Majoron, the Goldstone boson of a spontaneously broken lepton number~\cite{Chikashige:1980ui, Gelmini:1980re}.
+Reference~\cite{Berryman:2022hds} reviews their motivations and the bounds on them.
+They could reduce the Hubble tension~\cite{Kreisch:2019yzn, Berbig:2020wve}, although big-bang nucleosynthesis and laboratory measurements constrain them~\cite{Blinov:2019gcj, Brdar:2020nbj}.
+Astrophysical neutrinos test them through collisions with the relic neutrinos: the neutrinos of supernovae~\cite{Kolb:1987qy, Shalgar:2019rqe, Wang:2025qap}, high-energy neutrinos~\cite{Ng:2014pca, Ioka:2014kca, Ibe:2014pja, Blum:2014ewa, DiFranzo:2015qea, Kelly:2018tyg, Murase:2019xqi, Bustamante:2020mep, Creque-Sarbinowski:2020qhz, Mazumdar:2020ibx, Esteban:2021tub, Carpio:2021jhu, Hyde:2023eph, Doring:2023vmk, Franklin:2024amy}, and ultra-high-energy neutrinos~\cite{Machado:2025ltu}.
+
 In secret interactions, a new mediator couples to neutrinos alone, with a flavor structure set by a matrix $G$.
 A scalar, $\phi$, and a vector, $V$, couple as
 \begin{equation}
@@ -837,9 +856,9 @@ At the resonances, the gain reaches 3.4 orders of magnitude.
 
 \subsubsection{Comparison with earlier work}
 For $L_e - L_\alpha$, Refs.~\cite{Bustamante:2018mzu, Agarwalla:2023sng} evaluated the potential at the detector and applied it along the whole trip.
-The limits of Ref.~\cite{Agarwalla:2023sng}, the dashed line in Fig.~\ref{fig:lelalpha}, come from an estimated IceCube measurement of the flavor composition, with pion-decay sources.
+The limits of Ref.~\cite{Agarwalla:2023sng}, the dashed line in Fig.~\ref{fig:lelalpha}, come from a projected IceCube measurement of the flavor composition, with pion-decay sources.
 Above about $10^{-24}$~eV, they lie up to 11.5 orders of magnitude below ours.
-Recomputing them one ingredient at a time (Appendix~\ref{app:provenance}), we find that the estimated measurement accounts for 1.1 to 1.6 of these orders of magnitude.
+Recomputing them one ingredient at a time (Appendix~\ref{app:provenance}), we find that fitting our data instead accounts for 1.1 to 1.6 of these orders of magnitude.
 Placing the potential along the trip lifts the limits above ours, to near the bound of perturbative unitarity.
 The decays then set our limits.
 Below about $10^{-24}$~eV, the decays and the scatterings on the relics, which the earlier estimate leaves out, make our limits the stronger ones.
