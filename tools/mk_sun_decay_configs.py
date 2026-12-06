@@ -1,0 +1,103 @@
+"""Configs of the rerun with the decays from the Sun on (2026-12-06; docs/dev/SUN_EARTH_DECAYS_2026-12-06.md): the
+campaign_final_sm planes' points where step 1 found the decays acting (depth >= 1e-3, output/analysis/
+sun_earth_decay_scan.json) between 0.5 dex below them and 1 dex above each column's stored 95% edge, on the planes' own
+grid (couplings 0.5 dex apart). Two mass columns per config (the runner needs nx >= 2: the column and the next grid
+mass), at most 8 couplings (16 points, one worker each); the campaign's settings otherwise.
+
+  python tools/mk_sun_decay_configs.py <limits export root> <scan json>   -> analysis/configs/campaign_sd/*.json
+"""
+import copy
+import json
+import math
+import os
+import sys
+
+import numpy as np
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path[:0] = [REPO, os.path.join(REPO, "src")]
+from analysis import exclusion as ex  # noqa: E402
+
+PLANES = [("now_ic26", "now_icecube"), ("proj_future", "proj_future_planA")]
+MODELS = [("le_lmu", "L_e-L_mu"), ("le_ltau", "L_e-L_tau")]
+CFG = os.path.join(REPO, "analysis", "configs", "campaign_final_sm")
+OUT = os.path.join(REPO, "analysis", "configs", "campaign_sd")
+MAX_NY = 8
+
+
+def main(root, scan_path):
+    scan = json.load(open(scan_path))
+    E = np.array(scan["E"])
+    fit = (E >= 1e13) & (E <= 1e16)
+    os.makedirs(OUT, exist_ok=True)
+    names = []
+    for model, mname in MODELS:
+        dep = {}
+        for r in scan["res"]:
+            if r["model"] != mname:
+                continue
+            v = max(np.array(r["sun_depth"])[fit].max(), np.array(r["earth_depth"])[fit].max())
+            k = (r["lm"], r["lg"])
+            dep[k] = max(dep.get(k, 0.0), v)
+        for cdir, edir in PLANES:
+            for suf in ("", "_fx"):
+                plane = f"{model}_ul{suf}"
+                path = ex.plane(root, edir, plane)
+                summ = json.load(open(path))
+                x = np.round(np.log10(summ["grids"][0]), 6)
+                y = np.round(np.log10(summ["grids"][1]), 6)
+                lx, G, F, _, _ = ex.field(path)
+                Fv = np.ma.filled(F, np.nan)
+                valid = ~np.ma.getmaskarray(F)
+                cols = {}
+                for lm in x:
+                    lows = [lg for (m, lg), v in dep.items() if abs(m - lm) < 0.01 and v >= 1e-3]
+                    if not lows:
+                        continue
+                    j = int(np.argmin(abs(lx - lm)))
+                    e = np.where((Fv[:, j] > 0) & valid[:, j])[0]
+                    edge = G[e[0]] if len(e) else y[-1]
+                    sel = y[(y >= min(lows) - 0.5 - 1e-9) & (y <= edge + 1.0 + 1e-9)]
+                    if len(sel):
+                        cols[float(lm)] = (float(sel.min()), float(sel.max()))
+                done = set()
+                for lm in sorted(cols):
+                    if lm in done:
+                        continue
+                    pair = [lm] + ([lm + 1.0] if (lm + 1.0) in cols else [])
+                    done.update(pair)
+                    lo = min(cols[m][0] for m in pair)
+                    hi = max(cols[m][1] for m in pair)
+                    ys = np.arange(lo, hi + 1e-9, 0.5)
+                    base = next(f for f in sorted(os.listdir(os.path.join(CFG, cdir)))
+                                if f.startswith(plane + "__b") and _covers(os.path.join(CFG, cdir, f), lm))
+                    d0 = json.load(open(os.path.join(CFG, cdir, base)))
+                    for c0 in range(0, len(ys), MAX_NY):
+                        yy = ys[c0:c0 + MAX_NY]
+                        if len(yy) == 1:
+                            yy = np.array([yy[0], yy[0] + 0.5])
+                        d = copy.deepcopy(d0)
+                        pl = d["planes"][0]
+                        pl.update(x_range=[10 ** lm, 10 ** (lm + 1.0)], nx=2, y_range=[10 ** yy[0], 10 ** yy[-1]],
+                                  ny=len(yy))
+                        name = f"{plane}_m{int(round(lm))}_g{yy[0]:.1f}".replace("-", "m").replace(".", "p")
+                        d["name"] = name
+                        d["_comment"] = (f"Rerun with the decays from the Sun on (2026-12-06) from campaign_final_sm/"
+                                         f"{cdir}/{base}: masses 1e{lm:g}, 1e{lm + 1:g} eV, couplings "
+                                         f"1e{yy[0]:.1f}..1e{yy[-1]:.1f}.")
+                        d["output_dir"] = f"output/analysis/campaign_sd/{cdir}/{name}"
+                        json.dump(d, open(os.path.join(OUT, f"{cdir}__{name}.json"), "w"), indent=1)
+                        names.append(f"{cdir}__{name}")
+    open(os.path.join(OUT, "list.txt"), "w").write("\n".join(names) + "\n")
+    n_pts = sum(2 * json.load(open(os.path.join(OUT, n + ".json")))["planes"][0]["ny"] for n in names)
+    print(f"{len(names)} configs, {n_pts} points -> {OUT}/list.txt")
+
+
+def _covers(path, lm):
+    pl = json.load(open(path))["planes"][0]
+    a, b = math.log10(pl["x_range"][0]), math.log10(pl["x_range"][1])
+    return a - 1e-9 <= lm <= b + 1e-9
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], sys.argv[2]))
