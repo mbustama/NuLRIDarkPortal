@@ -26,7 +26,20 @@ OUT = os.path.join(REPO, "analysis", "configs", "campaign_sd")
 MAX_NY = 8
 
 
+def _set_conversion():
+    """tools/make_set_configs.SETS: the data sets of the stored limits (now_icecube: the released MESE grid, flavors
+    weighted by MESE's events over 5 TeV-10 PeV, the combined-fit segments; proj_future_planA: All8 with the
+    antineutrino share free). 2026-12-06: the rerun's first configs took the blocks before this conversion (the
+    older surface, flux weighting over 10 TeV-30 PeV; All8_base, share fixed) -- not the stored limits' likelihood."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_set_configs", os.path.join(REPO, "tools", "make_set_configs.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.SETS
+
+
 def main(root, scan_path):
+    SETS = _set_conversion()
     scan = json.load(open(scan_path))
     E = np.array(scan["E"])
     fit = (E >= 1e13) & (E <= 1e16)
@@ -81,6 +94,13 @@ def main(root, scan_path):
                         if len(yy) == 1:
                             yy = np.array([yy[0], yy[0] + 0.5])
                         d = copy.deepcopy(d0)
+                        # the stored limits' data set (make_set_configs.convert's rule)
+                        st = SETS[edir]
+                        data = json.loads(json.dumps(st["data"]))
+                        if edir in ("now_mese_dr2", "proj_future_planA") and "flavor_band_eV" in d["data"]:
+                            data["flavor_band_eV"] = d["data"]["flavor_band_eV"]
+                        d["data"] = data
+                        d["parameters"] = dict(d["parameters"], **st["parameters"])
                         pl = d["planes"][0]
                         pl.update(x_range=[10 ** lm, 10 ** (lm + 1.0)], nx=2, y_range=[10 ** yy[0], 10 ** yy[-1]],
                                   ny=len(yy))
@@ -92,9 +112,9 @@ def main(root, scan_path):
                         d["_comment"] = (f"Rerun with the decays from the Sun on (2026-12-06) from campaign_final_sm/"
                                          f"{cdir}/{base}: masses 1e{lm:g}, 1e{lm + 1:g} eV, couplings "
                                          f"1e{yy[0]:.1f}..1e{yy[-1]:.1f}.")
-                        d["output_dir"] = f"output/analysis/campaign_sd/{cdir}/{name}"
-                        json.dump(d, open(os.path.join(OUT, f"{cdir}__{name}.json"), "w"), indent=1)
-                        names.append(f"{cdir}__{name}")
+                        d["output_dir"] = f"output/analysis/campaign_sd/{edir}/{name}"
+                        json.dump(d, open(os.path.join(OUT, f"{edir}__{name}.json"), "w"), indent=1)
+                        names.append(f"{edir}__{name}")
     open(os.path.join(OUT, "list.txt"), "w").write("\n".join(names) + "\n")
     n_pts = sum(2 * json.load(open(os.path.join(OUT, n + ".json")))["planes"][0]["ny"] for n in names)
     print(f"{len(names)} configs, {n_pts} points -> {OUT}/list.txt")
