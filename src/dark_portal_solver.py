@@ -100,6 +100,18 @@ def _species_matrices(U_pmns, M_sq, u_arr, U_LRI_struct, V_SM_struct, anti: bool
     return u_s, M_rot, S_eff, V_SM_eff
 
 
+#: the decays from the Sun on (dp_local_decays; 2026-12-06): on by default in this branch; params['local_decays'] = False
+#: (or this flag) runs the handover of the campaign's solver (tag solver-before-sun-decays), bit for bit
+LOCAL_DECAYS = True
+
+
+def _local_decays_on(local_decays, neutrino_decay, absorption_model, m_Zd) -> bool:
+    """Whether the handover may carry the decays from the Sun on: the switch, decays on, the Lagrangian coupling, and
+    a mediator below 1 keV (the potentials of the Sun and the Earth; heavier mediators have none at these ranges)."""
+    on = LOCAL_DECAYS if local_decays is None else bool(local_decays)
+    return bool(on and neutrino_decay and absorption_model == "lagrangian" and float(m_Zd) < SI_COSMOLOGY_MIN_M_EV)
+
+
 def propagate_spectrum(E_bins: np.ndarray, z_bins: np.ndarray, rho_src: np.ndarray,
                        H0: float, Omega_m: float, Omega_L: float,
                        U_pmns: np.ndarray, M_sq: np.ndarray,
@@ -127,7 +139,7 @@ def propagate_spectrum(E_bins: np.ndarray, z_bins: np.ndarray, rho_src: np.ndarr
                        potential_product=None, relic_scattering: bool = True,
                        inj_window=(0.0, np.inf), earth_transfer: str = "off", neutrino_decay: bool = True,
                        phi_cache=None, arrival_only: bool = False, source_z=None, track=None,
-                       mediator_decay_back=None):
+                       mediator_decay_back=None, local_decays=None):
     """
     Executes the complete spectrum integration, driving the underlying JIT kernels.
     Neutrinos and antineutrinos are evolved together through the cosmological phase (an
@@ -781,9 +793,9 @@ def propagate_spectrum(E_bins: np.ndarray, z_bins: np.ndarray, rho_src: np.ndarr
             sp["F"] = np.ascontiguousarray(np.broadcast_to(w_s * f_arr, (N_E, 3)))
         arrival = arrival_basis
 
-    if arrival_only:
+    if arrival_only or _local_decays_on(local_decays, neutrino_decay, absorption_model, m_Zd):
         # the populations at z = 0 and each kind's handover (its arguments but the populations), for the caller to
-        # carry the beam across the Galaxy first (_flux_runs)
+        # carry the beam across the Galaxy first (_flux_runs), or for the decays from the Sun on (dp_local_decays)
         hand = []
         for sp in species:
             hand.append(((sp["M_rot"], sp["u"], m_Zd, g_D, eps_prime, T_nu0, use_debye_screening, eta_bg,
@@ -797,7 +809,27 @@ def propagate_spectrum(E_bins: np.ndarray, z_bins: np.ndarray, rho_src: np.ndarr
                               sun_path_cos=sun_path_cos, arrival=arrival, matter_charge=matter_charge,
                               debye_sq_z0=(debye_sq(T_nu0) if lagrangian else None), potential_product=pp,
                               earth_transfer=earth_transfer)))
-        return dict(P=[np.array(sp["F"], dtype=np.float64) for sp in species], handover=hand)
+        if arrival_only:
+            return dict(P=[np.array(sp["F"], dtype=np.float64) for sp in species], handover=hand)
+        # the decays from the Sun on (docs/dev/SUN_EARTH_DECAYS_2026-12-06.md): both kinds together where they act
+        if any(np.any(sp["F"]) for sp in species):
+            import dp_local_decays
+            G_dec = (np.asarray(G_coupling, dtype=np.complex128) if G_coupling is not None
+                     else dp_absorption.dark_portal_coupling(g_D, u_arr, eps_prime))
+            LH = dp_local_decays.LocalHandover(E_bins, hand, G_dec, U_pmns, m_nu_bg_arr, m_Zd)
+            if LH.active:
+                res = LH.run(np.stack([np.asarray(sp["F"], dtype=np.float64) for sp in species]))
+                if verbose >= 1:
+                    safe_print(f"Decays from the Sun on: depth bound {LH.bound:.3g}; SM / new potential where they "
+                               f"act {LH.stats.get('sm_over_new', 0.0):.3g}")
+                outs = [r[0] if earth_band_costh is not None else r for r in res]
+                for F in outs + ([r[1] for r in res] if earth_band_costh is not None else []):
+                    if not np.isfinite(F).all():
+                        raise ValueError(f"Non-finite flux out of the handover with decays at m_Zd_eV={m_Zd:.6g}, "
+                                         f"g_D={g_D:.6g}.")
+                if earth_band_costh is not None:
+                    return outs[0], outs[1], res[0][1], res[1][1]
+                return outs[0], outs[1]
     out = []
     bands = []
     n_b = 0 if earth_band_costh is None else len(earth_band_costh) - 1
@@ -1395,7 +1427,7 @@ def _flux_from_setup(E_bins: np.ndarray, params: Dict, setup: Dict, injection,
         potential_product=params.get('potential_product', None),
         inj_window=params.get('inj_window_eV', (0.0, np.inf)),
         earth_transfer=params.get('earth_transfer', 'off'), arrival_only=arrival_only,
-        source_z=source_z, track=track
+        source_z=source_z, track=track, local_decays=params.get('local_decays', None)
     )
 
 
@@ -1896,6 +1928,28 @@ def _flux_runs(E_run, params, setup, runs, band_costh=None):
     width = np.diff(costh)
     wb = width / width.sum()
     out = [[None, None, None, None] for _ in runs]
+    if _local_decays_on(params.get('local_decays', None), params.get('neutrino_decay', True),
+                        params.get('absorption_model', 'lagrangian'), params['m_Zd_eV']):
+        # the decays from the Sun on (dp_local_decays): each band's populations through the Sun and the band's chords,
+        # both kinds together (the decays couple bins and kinds, so the handover's unit responses do not apply)
+        import dp_local_decays
+        hand = [(a_, dict(k_, earth_band_costh=costh)) for a_, k_ in arr[0]['handover']]
+        G_dec = (np.asarray(params['G_coupling'], dtype=np.complex128) if params.get('G_coupling') is not None
+                 else dp_absorption.dark_portal_coupling(params['g_D'], setup['u_arr_base'], params['epsilon_prime']))
+        LH = dp_local_decays.LocalHandover(E_run, hand, G_dec, setup['U_pmns_base'], params['m_nu_bg_arr'],
+                                           params['m_Zd_eV'])
+        if LH.active:
+            R = LH.run_bands(np.ascontiguousarray(np.transpose(Qb, (1, 0, 3, 2, 4))))      # (C, N_b, 2, N, 3)
+            if not np.isfinite(R).all():
+                raise ValueError(f"Non-finite per-band flux with the decays from the Sun on at "
+                                 f"m_Zd_eV={params['m_Zd_eV']:.6g}")
+            for c in range(len(runs)):
+                for s in range(2):
+                    out[c][s] = np.einsum('b,bif->if', wb, R[c, :, s])
+                    out[c][2 + s] = R[c, :, s]
+            if band_costh is None:
+                return [(o[0], o[1]) for o in out]
+            return [tuple(o) for o in out]
     for s in range(2):
         args, kw = arr[0]['handover'][s]
         kw = dict(kw, earth_band_costh=costh)
@@ -2647,6 +2701,8 @@ def build_solver_params(config: Dict) -> Tuple[np.ndarray, Dict]:
     params['thermal_products'] = bool(config['dark_portal'].get('thermal_products', False))
     params['relic_scattering'] = bool(config['dark_portal'].get('relic_scattering', True))
     params['neutrino_decay'] = bool(config['dark_portal'].get('neutrino_decay', True))
+    # the decays from the Sun on (dp_local_decays, 2026-12-06): None = the module's default (LOCAL_DECAYS)
+    params['local_decays'] = config['dark_portal'].get('local_decays', None)
     params['mediator_decay_back'] = bool(config['dark_portal'].get('mediator_decay_back',
                                                                    mediator_decay_back_default()))
     if params['mediator_decay_back']:

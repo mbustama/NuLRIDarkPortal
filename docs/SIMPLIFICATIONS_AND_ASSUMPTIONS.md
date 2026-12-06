@@ -362,7 +362,9 @@ small, not yet measured), **open** (decided to remove or change, not yet done).
     boundary); (iii) the daughter's eigenvector held at its bin's centre (second order in the bin width: widths to 2e-4,
     bins to 1e-8 against the exact formula); (iv) the sigma ladder, interpolated in log sigma between rungs in the
     cosmology, the nearest rung in the Galaxy; (v) no decays from the Sun on: they matter only where the same
-    potential's coherent effects are overwhelming (Sun theta >= 840, Earth theta >= 3.4e5). The extragalactic beam's
+    potential's coherent effects are overwhelming (Sun theta >= 840, Earth theta >= 3.4e5). **Superseded on branch sun-earth-decays (2026-12-06):** the
+    decays from the Sun on are carried (dp_local_decays; docs/dev/SUN_EARTH_DECAYS_2026-12-06.md) where their depth
+    bound reaches 1e-6; the thresholds above were not reproduced. The extragalactic beam's
     crossing of the Galaxy, measured to move the detected flux by 13-41% (shape up to 34%, a flavor fraction up to
     0.5) at g/M = 0.1 eV^-1, is followed since 2026-10-25 (dark_portal_solver._flux_runs: every line of sight with the
     Galactic component's processes, per declination band into the Sun/Earth handover). For the cost, the Galactic

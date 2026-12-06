@@ -162,6 +162,10 @@ def _build_default_config() -> Dict:
             # Since 2026-11-08 also the secret interactions' mediator below 1 keV (dp_mediator.SIMediator; the
             # secret interactions read neutrino_decay and relic_scattering here too): one setting for every model.
             "mediator_decay_back": True,
+            # The neutrinos' decays from the Sun on, in the potentials of the Sun and the Earth (2026-12-06;
+            # dp_local_decays): None or True -- carried where they act (a depth bound above 1e-6); False -- left out
+            # (the campaign's solver, tag solver-before-sun-decays, bit for bit).
+            "local_decays": None,
             # The trip (2026-11-07, the paper's Fig. 1; dark_portal_solver.TRIPS): 'full'; 'no_local' -- the beam as
             # it arrives at the Milky Way, nothing local acting; 'detector' -- the earlier standard, the source
             # flavors decohered at the total potential at the detector, no transport and no collisions.
