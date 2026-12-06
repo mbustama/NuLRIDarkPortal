@@ -49,7 +49,7 @@ largest a run met): the eigenstates of H, not of H - i Gamma / 2.
 import numpy as np
 from numba import njit, prange
 
-from dp_transit import frame_at, texture_scales
+from dp_transit import eigh_graded, frame_at, texture_scales
 
 # packed Hermitian 3x3: [Re00, Re11, Re22, Re01, Im01, Re02, Im02, Re12, Im12]; tr(A B) = sum TRW * a * b
 TRW = np.array([1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0])
@@ -85,6 +85,29 @@ def vertex_matrices(G_flavor, U, m):
         K[s, 0, 1] = D @ Gs.conj() @ D
         K[s, 1, 0] = D @ Gs
         K[s, 1, 1] = Gs.conj() @ D
+    return K
+
+
+def vertex_matrices_texture(G_flavor, U, m, Qs):
+    """K[s, rel, X] of vertex_matrices on the texture bases (2026-12-06): alpha = V'^dag K V with V, V' the parent's
+    and the daughter's eigenvectors on their kinds' texture bases Qs[s] (flavor -> texture; the mass basis of kind s
+    is Ucs[s] = U, U*): K_tex = Qs[sd]^dag (Ucs[sd] K Ucs[s]^dag) Qs[s]. The kept vertex G_s is taken from the flavor
+    basis directly (G, or G* for the antineutrino: Ucs G_s Ucs^dag = G_flavor exactly), so that a coupling diagonal
+    with the potential stays exactly diagonal on its texture basis -- its suppressed vertices (m^2 / sigma)."""
+    Kmass = vertex_matrices(G_flavor, U, m)
+    G = np.asarray(G_flavor, dtype=np.complex128)
+    U = np.asarray(U, dtype=np.complex128)
+    Ucs = (U, U.conj())
+    K = np.zeros((2, 2, 2, 3, 3), dtype=np.complex128)
+    for s in range(2):
+        for rel in range(2):
+            sd = s if rel == 0 else 1 - s
+            for X in range(2):
+                if rel == 0 and X == 0:
+                    Kf = G if s == 0 else G.conj()
+                else:
+                    Kf = Ucs[sd] @ Kmass[s, rel, X] @ Ucs[s].conj().T
+                K[s, rel, X] = np.asarray(Qs[sd]).conj().T @ Kf @ np.asarray(Qs[s])
     return K
 
 
@@ -163,19 +186,28 @@ def _sandwich(A, H, B, out):
 
 
 @njit(cache=True, parallel=True)
-def _ladder_eigen(Qs, Mps, ss, floors, shifts, moff, Ucs, Sps, m, sig, mu, m2, dd, P9):
+def _ladder_eigen(Qs, Mps, ss, floors, shifts, moff, Ucs, Sps, m, sig, D0, mu, m2, dd, P9, eta, dev, P9t):
     """At the ladder's sigma values, per kind s and state a (ascending): mu the eigenvalue of M^2 + sigma S_s
     (absolute: the texture's identity shift added back, the kinds compared), m2 = <a|D^2|a> its mass content's mass
     squared, dd = <a|S_s|a> (mu = m2 + sigma dd), P9 the projector c c^dag on the mass basis (packed); per kind the
     texture basis of dp_transit.texture_scales (Qs, Mps, ss, floors), its shift, the offset moff[s] of the masses
     squared over M_rot's eigenvalues (the solver's M_rot holds the differences only), its mixing matrix Ucs[s] and its
     texture on the mass basis Sps[s]. At sigma = 0 the mass states exactly (no rounding of the two kinds'
-    diagonalizations: the flips nu_i -> nubar_i stay closed)."""
+    diagonalizations: the flips nu_i -> nubar_i stay closed).
+    The finite parts (2026-12-06): dev = dd - D0[s, a] (D0 the texture's eigenvalue the state tends to) and
+    eta = mu - sigma D0[s, a] = m2 + sigma dev, from the eigenvector's texture-basis components (dev = sum_k |V_ka|^2
+    (s_k - s_a) / |V_a|^2: the own component's term exactly zero, the others small and relatively accurate in the
+    graded Jacobi of dp_transit.eigh_graded). Taken as mu - sigma D0 they would lose eps sigma (10% of dm21^2 at
+    sigma / dm21^2 = 1e15, the Sun at a PeV): every difference of the decays' kinematics is formed from these.
+    P9t: the projector V V^dag on kind s's texture basis (packed), for the decays' vertex traces (Ladder: the vertices
+    are taken on the texture bases, where a suppressed vertex is a product of small, accurate components; on the mass
+    basis it is a cancellation of O(1) entries, eps |K|^2 against |<b|K|a>|^2 ~ (m^2 / sigma)^2 |K|^2)."""
     n = sig.shape[0]
     order = np.argsort(m)
     for r in prange(n):
         vals = np.empty(3)
         W = np.empty((3, 3), dtype=np.complex128)
+        V = np.empty((3, 3), dtype=np.complex128)
         c = np.empty((3, 3), dtype=np.complex128)
         Hc = np.empty((3, 3), dtype=np.complex128)
         out = np.empty(9)
@@ -189,6 +221,20 @@ def _ladder_eigen(Qs, Mps, ss, floors, shifts, moff, Ucs, Sps, m, sig, mu, m2, d
                     mu[r, s, a] = m[i] * m[i]
                     m2[r, s, a] = m[i] * m[i]
                     dd[r, s, a] = Sps[s, i, i].real
+                    eta[r, s, a] = m[i] * m[i]
+                    dev[r, s, a] = Sps[s, i, i].real - D0[s, a]
+                    # the mass state i on the texture basis: V = Q^dag Ucs[s][:, i]
+                    for k in range(3):
+                        acc = 0.0 + 0.0j
+                        for f in range(3):
+                            acc += np.conj(Qs[s, f, k]) * Ucs[s, f, i]
+                        V[k, a] = acc
+                    for k in range(3):
+                        for j in range(3):
+                            Hc[k, j] = V[k, a] * np.conj(V[j, a])
+                    _pack(Hc, out)
+                    for q in range(9):
+                        P9t[r, s, a, q] = out[q]
                     for k in range(3):
                         for j in range(3):
                             Hc[k, j] = c[k, a] * np.conj(c[j, a])
@@ -196,7 +242,14 @@ def _ladder_eigen(Qs, Mps, ss, floors, shifts, moff, Ucs, Sps, m, sig, mu, m2, d
                     for q in range(9):
                         P9[r, s, a, q] = out[q]
                 continue
-            frame_at(Qs[s], Mps[s], ss[s], floors[s], sig[r], vals, W)
+            # frame_at, with the texture-basis eigenvectors V kept (W = Q V as there, bit for bit)
+            eigh_graded(Mps[s], sig[r], ss[s], floors[s], vals, V)
+            for i in range(3):
+                for j in range(3):
+                    acc = 0.0 + 0.0j
+                    for k in range(3):
+                        acc += Qs[s, i, k] * V[k, j]
+                    W[i, j] = acc
             for i in range(3):
                 for a in range(3):
                     acc = 0.0 + 0.0j
@@ -216,6 +269,20 @@ def _ladder_eigen(Qs, Mps, ss, floors, shifts, moff, Ucs, Sps, m, sig, mu, m2, d
                         v += np.conj(Qs[s, f, k]) * W[f, a]
                     acc_r += (v.real * v.real + v.imag * v.imag) * ss[s, k]
                 dd[r, s, a] = acc_r + shifts[s]
+                nrm = 0.0
+                dv = 0.0
+                for k in range(3):
+                    pk = V[k, a].real ** 2 + V[k, a].imag ** 2
+                    nrm += pk
+                    dv += pk * (ss[s, k] - ss[s, a])
+                dev[r, s, a] = dv / nrm
+                eta[r, s, a] = m2[r, s, a] + sig[r] * (dv / nrm)
+                for k in range(3):
+                    for j in range(3):
+                        Hc[k, j] = V[k, a] * np.conj(V[j, a]) / nrm
+                _pack(Hc, out)
+                for q in range(9):
+                    P9t[r, s, a, q] = out[q]
                 for i in range(3):
                     for j in range(3):
                         Hc[i, j] = c[i, a] * np.conj(c[j, a])
@@ -262,10 +329,10 @@ NMOM = 10
 
 
 @njit(cache=True)
-def _daughter_side(h, m2, dd, D0, P9, P9w, SPup, SPlo, SPdmax, SPdmin, PS):
+def _daughter_side(h, m2, dev, P9, P9w, SPup, SPlo, SPdmax, SPdmin, PS):
     """Per daughter kind and state over the ladder: the trace-weighted projectors P9w, the classification bounds'
     sparse tables (range max of eta h^2 and min of eta / h^2, eta = m2 h^(-2 rho); range max and min of
-    delta = dd - D0) and the prefix sums PS (NPS weights above)."""
+    delta = dd - D0, the finite part dev of _ladder_eigen) and the prefix sums PS (NPS weights above)."""
     nr = m2.shape[0]
     lh = np.log(h)
     up = np.empty(nr)
@@ -279,7 +346,7 @@ def _daughter_side(h, m2, dd, D0, P9, P9w, SPup, SPlo, SPdmax, SPdmin, PS):
                 et = m2[r, sd, b] * np.exp(-2.0 * lh * r)
                 up[r] = et * h * h
                 lo[r] = et / (h * h)
-                dl[r] = dd[r, sd, b] - D0[sd, b]
+                dl[r] = dev[r, sd, b]
             _sparse(up, SPup[sd, b], True)
             _sparse(lo, SPlo[sd, b], False)
             _sparse(dl, SPdmax[sd, b], True)
@@ -505,17 +572,18 @@ def _explicit(rel, N9, Pw, muh, Dl, mb, Ms, h, a_lo, a_hi, tau):
 
 
 @njit(cache=True, parallel=True)
-def _plans(h, Ms, CO, K, mu, m2, dd, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmin, PS, plan_tot, plan_own,
+def _plans(h, Ms, CO, K, eta, m2, dev, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmin, PS, plan_tot, plan_own,
            plan_nexp, plan_k, plan_f, plan_nrun, plan_run, err):
     """The decay plan of every rung r and channel ch (module docstring), in units of 1 / (16 pi M^2 E_parent): the total
     rate plan_tot[r, ch] (with the daughters below the ladder by the vacuum tail), the own bin's plan_own[r, ch], the
     cut bins plan_k / plan_f[r, ch, :plan_nexp] (offsets k >= 1, rates), the runs of bins wholly inside
     plan_run[r, ch, :plan_nrun] = (k1, k2) (offsets, k1 <= k2). With the daughter bin's eigenvector held, the kinematics
     is Q = z alpha_hat - z sigma delta(rho) - m2(rho), alpha_hat = mu_a - sigma D0_b, delta = <S>_b - D0_b (D0_b the
-    texture's own eigenvalue the state tends to, so that sigma delta stays small where sigma is large). err[r] != 0: the
+    texture's own eigenvalue the state tends to, so that sigma delta stays small where sigma is large; alpha_hat =
+    eta_a + sigma (D0_a - D0_b) and every Q(z = 1) from the finite parts eta, dev of _ladder_eigen). err[r] != 0: the
     rung's plan failed (1: more cut bins than plan_k holds, 2: more runs than plan_run holds, 3: the stack, 4: a
     non-integrable tail)."""
-    nr = mu.shape[0]
+    nr = eta.shape[0]
     nexp_cap = plan_k.shape[2]
     nrun_cap = plan_run.shape[2]
     lh = np.log(h)
@@ -553,9 +621,10 @@ def _plans(h, Ms, CO, K, mu, m2, dd, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmi
                         ch = ((s * 3 + a) * 2 + rel) * 3 + b
                         if rel == 0 and b >= a:
                             continue                     # kept decays go to lower states only: a -> a is closed
-                        if mu[r, s, a] <= mu[r, sd, b] + Ms:
+                        dD = D0[s, a] - D0[sd, b]
+                        if (eta[r, s, a] - eta[r, sd, b]) + sr * dD <= Ms:
                             continue                     # closed (mu'_b(z sigma) / z >= mu'_b(sigma), Weyl)
-                        al = mu[r, s, a] - sr * D0[sd, b]
+                        al = eta[r, s, a] + sr * dD
                         tot = 0.0
                         ne = 0
                         nru = 0
@@ -564,7 +633,7 @@ def _plans(h, Ms, CO, K, mu, m2, dd, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmi
                             rho = r - k
                             if rho < 0:
                                 break
-                            Dl = m2[r, s, a] - m2[rho, sd, b] + sr * (dd[r, s, a] - dd[rho, sd, b])
+                            Dl = m2[r, s, a] - m2[rho, sd, b] + sr * (dev[r, s, a] - dev[rho, sd, b] + dD)
                             mb = m2[rho, sd, b]
                             f = _explicit(rel, N9, P9w[sd, b, rho], Dl + mb, Dl, mb, Ms, h,
                                           np.exp(lh * (-2.0 * k - 1.0)), np.exp(lh * (-2.0 * k + 1.0)), tau)
@@ -633,7 +702,7 @@ def _plans(h, Ms, CO, K, mu, m2, dd, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmi
                                 continue
                             if lo == hi:
                                 k = r - lo
-                                Dl = m2[r, s, a] - m2[lo, sd, b] + sr * (dd[r, s, a] - dd[lo, sd, b])
+                                Dl = m2[r, s, a] - m2[lo, sd, b] + sr * (dev[r, s, a] - dev[lo, sd, b] + dD)
                                 mb = m2[lo, sd, b]
                                 f = _explicit(rel, N9, P9w[sd, b, lo], Dl + mb, Dl, mb, Ms, h,
                                               np.exp(lh * (-2.0 * k - 1.0)), np.exp(lh * (-2.0 * k + 1.0)), tau)
@@ -657,7 +726,7 @@ def _plans(h, Ms, CO, K, mu, m2, dd, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmi
                             stack_hi[nst] = hi
                             nst += 1
                         # the daughters below the ladder (rung 0: the vacuum daughter)
-                        Dl = m2[r, s, a] - m2[0, sd, b] + sr * (dd[r, s, a] - dd[0, sd, b])
+                        Dl = m2[r, s, a] - m2[0, sd, b] + sr * (dev[r, s, a] - dev[0, sd, b] + dD)
                         mb = m2[0, sd, b]
                         ft = _explicit(rel, N9, P9w[sd, b, 0], Dl + mb, Dl, mb, Ms, h, 0.0,
                                        np.exp(lh * (-2.0 * r - 1.0)), tau)
@@ -671,12 +740,12 @@ def _plans(h, Ms, CO, K, mu, m2, dd, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmi
 
 
 @njit(cache=True, parallel=True)
-def _psi(K, CO, mu, m2, dd, D0, P9, psi, zeno, plan_tot, Ms):
+def _psi(K, CO, eta, m2, dev, D0, P9, psi, zeno, plan_tot, Ms, sig):
     """psi[r, cl, k] (trace-weighted, packed): the daughter side of the runs' gains at rung r for class
     cl = (s, rel, b): sum_XY coef_k R_XY, R_XY = K_Y^dag P'_b K_X, coef_k the daughter's factor of parent moment k
     (NMOM, deposit). zeno[r]: max over the states of 2 E Gamma_a / min_b |mu_a - mu_b| over the other states of its
     kind (the decay width over the smallest splitting: the eigenstate picture needs it small)."""
-    nr = mu.shape[0]
+    nr = eta.shape[0]
     for r in prange(nr):
         Pb = np.empty((3, 3), dtype=np.complex128)
         Rc = np.empty((3, 3), dtype=np.complex128)
@@ -712,7 +781,7 @@ def _psi(K, CO, mu, m2, dd, D0, P9, psi, zeno, plan_tot, Ms):
                             R9[xy, q] = tmp9[q] * TRW[q]
                     cl = (s * 2 + rel) * 3 + b
                     mb = m2[r, sd, b]
-                    de = dd[r, sd, b] - D0[sd, b]
+                    de = dev[r, sd, b]
                     for k in range(NMOM):
                         for q in range(9):
                             psi[r, cl, k, q] = 0.0
@@ -749,7 +818,7 @@ def _psi(K, CO, mu, m2, dd, D0, P9, psi, zeno, plan_tot, Ms):
                 gap = np.inf
                 for b in range(3):
                     if b != a:
-                        gap = min(gap, abs(mu[r, s, a] - mu[r, s, b]))
+                        gap = min(gap, abs((eta[r, s, a] - eta[r, s, b]) + sig[r] * (D0[s, a] - D0[s, b])))
                 z = max(z, 2.0 * W / gap) if gap > 0.0 else np.inf
         zeno[r] = z
 
@@ -757,7 +826,7 @@ def _psi(K, CO, mu, m2, dd, D0, P9, psi, zeno, plan_tot, Ms):
 class Ladder:
     """The decay plans of a run (module docstring) on the sigma values sig[r] = sig0 h^(2 r) (h the grid's half-bin
     ratio): .arrays for the njit kernels (sig, mu, P9, D0, plan_tot, plan_own, plan_nexp, plan_k, plan_f, plan_nrun,
-    plan_run, psi, zeno, Ms, sig0: the rungs' nominal sigma is sig0 h^(2 r), sig the physical one, zero below the
+    plan_run, psi, zeno, Ms, sig0, eta, P9t: the rungs' nominal sigma is sig0 h^(2 r), sig the physical one, zero below the
     vacuum); .coord(c) the ladder coordinate of the grid's bin 0 for a coefficient c (sigma = E |c|);
     .zeno[r] the validity measure; .diag[0] the largest one the steps met."""
 
@@ -791,6 +860,14 @@ class Ladder:
                     np.max(np.asarray(m, dtype=np.float64) ** 2)):
                 raise ValueError("dp_medium.Ladder: M_rot's eigenvalues are not the masses squared up to a constant")
             smax = max(smax, float(np.max(np.abs(np.linalg.eigvalsh(S_h)))))
+        # the two kinds' asymptotes: equal values exactly equal (the flips nu -> nubar between states that tend to the
+        # same potential have Q = O(m^2), formed with sigma (D0_a - D0_b): a rounding difference there would cost eps
+        # sigma, as texture_basis makes degenerate eigenvalues of one texture exactly equal; same tolerance)
+        tol0 = 64.0 * np.finfo(np.float64).eps * max(float(np.max(np.abs(D0))), 1e-300)
+        for a in range(3):
+            for b in range(3):
+                if D0[1, b] != D0[0, a] and abs(D0[1, b] - D0[0, a]) <= tol0:
+                    D0[1, b] = D0[0, a]
         # the ladder's bottom: a grid's length below the vacuum (SIGMA_VAC relative), so that a step whose bin 0 lies
         # below it (c = 0 included) has every bin's plan on vacuum rungs (bin p at rung p + 2)
         sig_vac = SIGMA_VAC * min(gaps) / max(smax, 1e-300)
@@ -818,8 +895,11 @@ class Ladder:
         m2 = np.zeros((nr, 2, 3))
         dd = np.zeros((nr, 2, 3))
         P9 = np.zeros((nr, 2, 3, 9))
-        _ladder_eigen(Qs, Mps, ss, floors, shifts, moff, Ucs, Sps, mvec, sig, mu, m2, dd, P9)
-        K = np.ascontiguousarray(vertex_matrices(G_flavor, U, m))
+        eta = np.zeros((nr, 2, 3))
+        dev = np.zeros((nr, 2, 3))
+        P9t = np.zeros((nr, 2, 3, 9))
+        _ladder_eigen(Qs, Mps, ss, floors, shifts, moff, Ucs, Sps, mvec, sig, D0, mu, m2, dd, P9, eta, dev, P9t)
+        K = np.ascontiguousarray(vertex_matrices_texture(G_flavor, U, m, Qs))
         CO = coefficients(M)
         Ms = float(M) * float(M)
         L = max(1, int(np.ceil(np.log2(nr))) + 1)
@@ -829,7 +909,7 @@ class Ladder:
         SPdmax = np.zeros((2, 3, L, nr))
         SPdmin = np.zeros((2, 3, L, nr))
         PS = np.zeros((2, 3, NPS, nr + 1, 9))
-        _daughter_side(self.h, m2, dd, D0, P9, P9w, SPup, SPlo, SPdmax, SPdmin, PS)
+        _daughter_side(self.h, m2, dev, P9t, P9w, SPup, SPlo, SPdmax, SPdmin, PS)
         plan_tot = np.zeros((nr, NCH))
         plan_own = np.zeros((nr, NCH))
         plan_nexp = np.zeros((nr, NCH), dtype=np.int64)
@@ -843,7 +923,7 @@ class Ladder:
             plan_f = np.zeros((nr, NCH, nexp))
             plan_run = np.zeros((nr, NCH, nrun, 2), dtype=np.int64)
             err[:] = 0
-            _plans(self.h, Ms, CO, K, mu, m2, dd, D0, P9, sig, P9w, SPup, SPlo, SPdmax, SPdmin, PS, plan_tot,
+            _plans(self.h, Ms, CO, K, eta, m2, dev, D0, P9t, sig, P9w, SPup, SPlo, SPdmax, SPdmin, PS, plan_tot,
                    plan_own, plan_nexp, plan_k, plan_f, plan_nrun, plan_run, err)
             if not np.any(err):
                 break
@@ -859,18 +939,21 @@ class Ladder:
         self.capacity = (nexp, nrun)
         psi = np.zeros((nr, NCL, NMOM, 9))
         zeno = np.zeros(nr)
-        _psi(K, CO, mu, m2, dd, D0, P9, psi, zeno, plan_tot, Ms)
+        _psi(K, CO, eta, m2, dev, D0, P9t, psi, zeno, plan_tot, Ms, sig)
         self.sig = sig
         self.mu = mu
         self.m2 = m2
         self.dd = dd
         self.D0 = D0
+        self.eta = eta
+        self.dev = dev
+        self.P9t = P9t
         self.P9 = P9
         self.Ms = Ms
         self.zeno = zeno
         self.diag = np.zeros(2)
         self.arrays = (sig, mu, P9, D0, plan_tot, plan_own, plan_nexp, plan_k, plan_f, plan_nrun, plan_run, psi, zeno,
-                       Ms, float(bottom))
+                       Ms, float(bottom), eta, P9t)
 
     def coord(self, c):
         """The ladder coordinate x0 of the grid's bin 0 for the coefficient c (bin p between rungs floor(x0 + p) and
@@ -948,9 +1031,9 @@ def deposit(lad, x0, p, s, a, n, Ep, h, pend, add, sub, act):
     -- the cut bins' numbers into pend[e, s', b], the runs into the gains' running sums add / sub[e, set, cl, k, :]
     (set 0 the lower rung's plan, 1 the upper's; k the NMOM parent moments of the parent's projector)."""
     sig = lad[0]
-    mu = lad[1]
-    P9 = lad[2]
+    P9 = lad[16]                 # the texture basis' projectors (psi's basis)
     D0 = lad[3]
+    eta = lad[15]
     plan_nexp = lad[6]
     plan_k = lad[7]
     plan_f = lad[8]
@@ -980,7 +1063,7 @@ def deposit(lad, x0, p, s, a, n, Ep, h, pend, add, sub, act):
                     continue
                 cl = (s * 2 + rel) * 3 + b
                 act[st, cl] = True
-                al = mu[r, s, a] - sr * D0[sd, b]
+                al = eta[r, s, a] + sr * (D0[s, a] - D0[sd, b])
                 fz = nw / (Ep * Ep)
                 f1 = nw * uinv / Ep
                 mom[0] = fz
@@ -1102,11 +1185,14 @@ def decay_sweep(lad, x0, E, F0, F1, L, pend, acc, add, sub, act):
     N = E.shape[0]
     h = np.sqrt(E[1] / E[0])
     Ms = lad[13]
-    mu = lad[1]
+    sig = lad[0]
+    D0 = lad[3]
+    eta = lad[15]
     gin = np.zeros((2, 3))
     Lam = np.zeros((2, 3))
     own = np.zeros((2, 3, 2, 3))
-    mabs = np.zeros(6)
+    eab = np.zeros(6)
+    dab = np.zeros(6)
     order = np.zeros(6, dtype=np.int64)
     for st in range(2):
         for cl in range(NCL):
@@ -1126,17 +1212,26 @@ def decay_sweep(lad, x0, E, F0, F1, L, pend, acc, add, sub, act):
         pref = 1.0 / (16.0 * np.pi * Ms * Eb)
         bin_rates(lad, x0, b, pref, Lam, own)
         r0, w = rung_of_bin(x0, b)
+        # the absolute effective masses squared, sig_b D0 + eta (interpolated as the rates), compared through their
+        # differences sig_b (D0_i - D0_j) + (eta_i - eta_j): the states that tend to the same potential keep their
+        # O(m^2) order (formed as absolute values their difference would be lost to eps sigma)
+        sgb = (1.0 - w) * sig[r0]
+        if w > 0.0:
+            sgb += w * sig[r0 + 1]
         for s in range(2):
             for a in range(3):
-                v = (1.0 - w) * mu[r0, s, a]
+                v = (1.0 - w) * eta[r0, s, a]
                 if w > 0.0:
-                    v += w * mu[r0 + 1, s, a]
-                mabs[3 * s + a] = v
+                    v += w * eta[r0 + 1, s, a]
+                eab[3 * s + a] = v
+                dab[3 * s + a] = D0[s, a]
         for i in range(6):
             order[i] = i
         for x in range(6):
             for y in range(5 - x):
-                if mabs[order[y]] < mabs[order[y + 1]]:
+                i = order[y]
+                j = order[y + 1]
+                if sgb * (dab[i] - dab[j]) + (eab[i] - eab[j]) < 0.0:
                     tmp = order[y]
                     order[y] = order[y + 1]
                     order[y + 1] = tmp

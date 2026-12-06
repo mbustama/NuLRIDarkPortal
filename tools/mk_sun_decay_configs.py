@@ -1,7 +1,8 @@
 """Configs of the rerun with the decays from the Sun on (2026-12-06; docs/dev/SUN_EARTH_DECAYS_2026-12-06.md): the
 campaign_final_sm planes' points where step 1 found the decays acting (depth >= 1e-3, output/analysis/
 sun_earth_decay_scan.json) between 0.5 dex below them and 1 dex above each column's stored 95% edge, on the planes' own
-grid (couplings 0.5 dex apart). Two mass columns per config (the runner needs nx >= 2: the column and the next grid
+grid (couplings 0.5 dex apart; from 0.5 dex below the lower of that and the edge, 2026-12-06). One point per chain
+(exact_profile.chain_length 1: every worker busy). Two mass columns per config (the runner needs nx >= 2: the column and the next grid
 mass), at most 8 couplings (16 points, one worker each); the campaign's settings otherwise.
 
   python tools/mk_sun_decay_configs.py <limits export root> <scan json>   -> analysis/configs/campaign_sd/*.json
@@ -57,7 +58,10 @@ def main(root, scan_path):
                     j = int(np.argmin(abs(lx - lm)))
                     e = np.where((Fv[:, j] > 0) & valid[:, j])[0]
                     edge = G[e[0]] if len(e) else y[-1]
-                    sel = y[(y >= min(lows) - 0.5 - 1e-9) & (y <= edge + 1.0 + 1e-9)]
+                    # from 0.5 dex below the lower of the decays' onset and the stored edge (2026-12-06: the rerun's
+                    # fits find chi^2 ~0.2 below the stored ones at no effect, so a stored edge left outside the window
+                    # could move with the merged column minimum), to 1 dex above the edge
+                    sel = y[(y >= min(min(lows), edge) - 0.5 - 1e-9) & (y <= edge + 1.0 + 1e-9)]
                     if len(sel):
                         cols[float(lm)] = (float(sel.min()), float(sel.max()))
                 done = set()
@@ -82,6 +86,9 @@ def main(root, scan_path):
                                   ny=len(yy))
                         name = f"{plane}_m{int(round(lm))}_g{yy[0]:.1f}".replace("-", "m").replace(".", "p")
                         d["name"] = name
+                        # one point per chain (2026-12-06: chains of 8 along <= 8 couplings left 14 of 16 workers idle);
+                        # each point from the global best fit, then the repair passes' neighbours as before
+                        d.setdefault("exact_profile", {})["chain_length"] = 1
                         d["_comment"] = (f"Rerun with the decays from the Sun on (2026-12-06) from campaign_final_sm/"
                                          f"{cdir}/{base}: masses 1e{lm:g}, 1e{lm + 1:g} eV, couplings "
                                          f"1e{yy[0]:.1f}..1e{yy[-1]:.1f}.")

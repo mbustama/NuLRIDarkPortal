@@ -84,3 +84,26 @@ pilot at the production worker count for the cost, then his go for the rerun of 
   decays off: the old handover.
 - tests/test_local_decays.py: 4 tests, 14 s (coarse grid): segment march = old march (exact), decays off = old
   handover (1e-10), batch = single (1e-12), gate and switch.
+- 2026-12-06 (morning): Tycho run 1155646 (40 configs) CANCELLED after 7.5 h (his "Stop it and fix"): fits stalled and
+  jumped between basins at strong couplings (Delta chi^2 34, 0.5, 109 at neighbouring couplings, M = 1e-13 eV); ~2 of
+  32 cores busy per task (exact_profile.chain_length 8 with <= 8 couplings: one chain per mass column).
+- ROOT CAUSE (measured): dp_medium's in-medium kinematics and vertices lost precision at large sigma. (i) The
+  eigenvalues' finite parts were formed as mu - sigma D0 and dd_a - dd_b (eps sigma: 10% of dm21^2 at
+  sigma / dm21^2 = 1e15). (ii) The vertices |<b|K|a>|^2 were traces of mass-basis projectors (O(1) entries), whose
+  rounding eps |K|^2, against a suppressed vertex (m^2 / sigma)^2 |K|^2 and multiplied by Q^2 / M^2 ~ sigma^2, made
+  the widths wrong above sigma / dm21^2 ~ 1e14 (2% at 1e14, 26% at 1e16, NEGATIVE at 1e18-1e20; step 1's negative
+  depths) and the daughters ill-conditioned (a 1e-15 input change moved the detected flux by 3.5% at L_e - L_mu,
+  M = 1e-14 eV, g' = 10^-17.5, where the Earth's sigma reaches 1e21 dm21^2).
+- FIX (src/dp_medium.py): _ladder_eigen keeps eta = mu - sigma D0_a and dev = <S> - D0_a from the graded Jacobi's
+  texture-basis eigenvectors (dev = sum_k |V_ka|^2 (s_k - s_a): the own term exactly zero); every kinematic difference
+  (open check, alpha_hat, Q(z = 1), delta, the decay order in a bin, zeno) is formed from them; the two kinds' equal
+  asymptotes made exactly equal (64 eps, as texture_basis). The vertex traces are taken on the texture bases
+  (P9t = V V^dag; vertex_matrices_texture, the kept vertex from the flavor-basis coupling directly), where a
+  suppressed vertex is a product of small accurate components. lad[2] (mass-basis P9) kept for dp_sweep's mediators.
+- Checks of the fix (scratchpad sd/): widths against a 40-digit direct integration of the module's |A|^2 (wcheck.py,
+  wcheck_hi.py): agree to the ladder's interpolation (~1e-3) at sigma / dm21^2 = 1e-2 .. 1e20 (the old ladder only
+  to 1e12). Widths grow as sigma (the flips through the mediator's longitudinal mode, not mixing-suppressed): the
+  decays from the Sun and the Earth on are PHYSICAL. Input response at the Earth point: 1e-15 -> 2.8e-15 (was 3.5%);
+  end to end, m_lightest x (1 + 4.5e-8): 1.2e-13 (was 1.3%). Decays off: branch = main checkout fd751ad to 1.4e-14 (two
+  points). Number out / in <= 1 (0.9977, 0.99999, 0.972 at three points); no negative populations; Sun grid x2:
+  1.5e-13, 3.5e-8, 4.3e-13; Earth steps x2: <= 3e-12. Unit tests test_local_decays + test_medium: 17 passed.

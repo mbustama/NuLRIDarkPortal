@@ -364,7 +364,12 @@ small, not yet measured), **open** (decided to remove or change, not yet done).
     cosmology, the nearest rung in the Galaxy; (v) no decays from the Sun on: they matter only where the same
     potential's coherent effects are overwhelming (Sun theta >= 840, Earth theta >= 3.4e5). **Superseded on branch sun-earth-decays (2026-12-06):** the
     decays from the Sun on are carried (dp_local_decays; docs/dev/SUN_EARTH_DECAYS_2026-12-06.md) where their depth
-    bound reaches 1e-6; the thresholds above were not reproduced. The extragalactic beam's
+    bound reaches 1e-6; the thresholds above were not reproduced. **Precision fix (2026-12-06):** above sigma / dm21^2 ~
+    1e14 the ladder's widths and daughters had lost precision (finite parts of the eigenvalues formed by
+    cancellation; vertex traces on the mass basis), to negative widths at 1e18; now the finite parts come from the
+    eigenvectors and the traces are taken on the texture bases: widths equal a 40-digit direct integration to the
+    ladder's 1e-3 from 1e-2 to 1e20 (cosmology and Galaxy unchanged to 1.4e-14). The widths grow as sigma (the flips
+    through the mediator's longitudinal mode): the decays from the Sun and the Earth on are physical. The extragalactic beam's
     crossing of the Galaxy, measured to move the detected flux by 13-41% (shape up to 34%, a flavor fraction up to
     0.5) at g/M = 0.1 eV^-1, is followed since 2026-10-25 (dark_portal_solver._flux_runs: every line of sight with the
     Galactic component's processes, per declination band into the Sun/Earth handover). For the cost, the Galactic
