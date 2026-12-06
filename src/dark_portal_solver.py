@@ -1520,6 +1520,11 @@ def _galactic_transfer(E_bins: np.ndarray, params: Dict, setup: Dict, band_costh
             return np.ascontiguousarray(T), np.ascontiguousarray(T)
         T = np.broadcast_to(dp_galactic.averaged_transfer(setup['U_pmns_base']) @ f_S, (n_b, len(E_bins), 3))
         return np.ascontiguousarray(T), np.ascontiguousarray(T)
+    if _galactic_local(E_bins, params, setup, band_costh) is not None:
+        # a transfer per unit emitted flux, scaled per energy by the emission, misplaces the daughters of the decays
+        # from the Sun on (2026-12-06): only propagate_sky_basis's and galactic_allsky's '3d' paths carry them
+        raise NotImplementedError("The Galactic transfer with the decays from the Sun on: use galactic.emission '3d' "
+                                  "through propagate_sky_basis or galactic_allsky (or dark_portal.local_decays False)")
     if gal['emission'] == 'local':
         _, _, T_nu, T_nb = _flux_from_setup(E_bins, params, setup, (1.0, 1.0), band_costh=band_costh,
                                             arrival_flavor=f_S)
@@ -1527,6 +1532,45 @@ def _galactic_transfer(E_bins: np.ndarray, params: Dict, setup: Dict, band_costh
     R_nu, R_nb = _galactic_responses(E_bins, params, setup, band_costh)
     F = _galactic_emission_populations(E_bins, params, setup, nside, f_S=f_S)
     return dict(F_nu=F[0], F_nb=F[1], R_nu=R_nu, R_nb=R_nb)
+
+
+def _galactic_local(E_bins: np.ndarray, params: Dict, setup: Dict, band_costh):
+    """The decays from the Sun on for the Galactic component (2026-12-06): a dp_local_decays.LocalHandover on the
+    handover of the Galactic emission's local-eigenstate populations (arrival_basis 'eigen': no cosmological phase),
+    with the bands of band_costh (cos(zenith) order), or None where the decays are off or do not act. Where they act
+    the unit responses (_galactic_responses) do not apply: a unit population at every energy at once, scaled per
+    energy, misplaces the daughters (they move down in energy) and the flips (they change the kind)."""
+    if setup.get('si', False) or not _local_decays_on(params.get('local_decays', None),
+                                                      params.get('neutrino_decay', True),
+                                                      params.get('absorption_model', 'lagrangian'), params['m_Zd_eV']):
+        return None
+    import dp_local_decays
+    arr = _flux_from_setup(E_bins, params, setup, (1.0, 1.0), arrival_flavor=np.ones(3), arrival_basis='eigen',
+                           arrival_only=True)
+    costh = np.asarray(band_costh, dtype=np.float64)
+    hand = [(a_, dict(k_, earth_band_costh=costh)) for a_, k_ in arr['handover']]
+    G_dec = (np.asarray(params['G_coupling'], dtype=np.complex128) if params.get('G_coupling') is not None
+             else dp_absorption.dark_portal_coupling(params['g_D'], setup['u_arr_base'], params['epsilon_prime']))
+    LH = dp_local_decays.LocalHandover(E_bins, hand, G_dec, setup['U_pmns_base'], params['m_nu_bg_arr'],
+                                       params['m_Zd_eV'])
+    return LH if LH.active else None
+
+
+def _galactic_local_bands(LH, inputs):
+    """Each input's band fluxes through the decays from the Sun on, both kinds together: inputs a list of
+    (A_nu, A_nb), each (N_b, N_E, 3) local-eigenstate populations per band in cos(zenith) order (LH's bands); returns
+    the list of (T_nu, T_nb), each (N_b, N_E, 3) flavor fluxes, from one batched LH.run_bands."""
+    X = np.ascontiguousarray(np.stack([np.stack([a, b], axis=1) for a, b in inputs]), dtype=np.float64)
+    # in chunks of at most GALACTIC_LOCAL_INPUTS band inputs: the decays' buffers are ~15 MB per input on a 439-bin
+    # grid (a forecast's 2 compositions x 7 sites x 20 bands would hold ~4 GB per worker)
+    step = max(1, GALACTIC_LOCAL_INPUTS // X.shape[1])
+    R = np.concatenate([LH.run_bands(X[i:i + step]) for i in range(0, X.shape[0], step)])   # (B, N_b, 2, N_E, 3)
+    if not np.isfinite(R).all():
+        raise ValueError("Non-finite Galactic band flux with the decays from the Sun on")
+    return [(np.ascontiguousarray(R[i, :, 0]), np.ascontiguousarray(R[i, :, 1])) for i in range(len(inputs))]
+
+
+GALACTIC_LOCAL_INPUTS = 80
 
 
 def _galactic_responses(E_bins: np.ndarray, params: Dict, setup: Dict, band_costh):
@@ -2496,6 +2540,32 @@ def propagate_sky_basis(E_bins: np.ndarray, params: Dict, sources=((1.0, 0.0, 0.
                                                 f_S=np.asarray(c, dtype=np.float64))
                 g_nu.append(em_b[:, :, None] * T_nu[::-1])
                 g_nb.append(em_b[:, :, None] * T_nb[::-1])
+        elif (LHg := _galactic_local(E_bins, params, setup, grid.costh_edges)) is not None:
+            # the decays from the Sun on (2026-12-06): every composition's band populations, and each site's, through
+            # the Sun and the bands' chords in one batch (the declination bands reversed into cos-zenith order)
+            pops = _galactic_emission_populations(E_bins, params, setup, grid.nside,
+                                                  compositions=[np.asarray(c, dtype=np.float64)
+                                                                for c in galactic_compositions])
+            lats = list(sites)
+            inputs = []
+            for ic in range(len(galactic_compositions)):
+                F_nu, F_nb = pops[ic]
+                inputs.append((dp_galactic.band_means(em[:, :, None] * F_nu, grid.band, grid.n_bands)[::-1],
+                               dp_galactic.band_means(em[:, :, None] * F_nb, grid.band, grid.n_bands)[::-1]))
+                for lat in lats:
+                    inputs.append((site_band_means(em[:, :, None] * F_nu, sites[lat]),
+                                   site_band_means(em[:, :, None] * F_nb, sites[lat])))
+            res = _galactic_local_bands(LHg, inputs)
+            k = 0
+            for ic in range(len(galactic_compositions)):
+                T_nu, T_nb = res[k]
+                k += 1
+                g_nu.append(T_nu[::-1])
+                g_nb.append(T_nb[::-1])
+                for lat in lats:
+                    s_nu[lat].append(res[k][0])
+                    s_nb[lat].append(res[k][1])
+                    k += 1
         else:
             R_nu_z, R_nb_z = _galactic_responses(E_bins, params, setup, grid.costh_edges)      # cos-zenith order
             R_nu, R_nb = np.ascontiguousarray(R_nu_z[::-1]), np.ascontiguousarray(R_nb_z[::-1])
@@ -2585,6 +2655,17 @@ def galactic_allsky(E_bins: np.ndarray, params: Dict, compositions=((1.0, 0.0, 0
             T_nu, T_nb = _galactic_transfer(E_bins, params, setup, grid.costh_edges, grid.nside, f_S=c)
             T = (T_nu + T_nb)[::-1]
             out[i] = np.tensordot(share, em_b[:, :, None] * T, axes=(0, 0))
+        return np.ascontiguousarray(out[:, :N])
+    LHg = _galactic_local(E_bins, params, setup, grid.costh_edges)
+    if LHg is not None:
+        # the decays from the Sun on (2026-12-06): the band populations through the Sun and the chords, in one batch
+        pops = _galactic_emission_populations(E_bins, params, setup, grid.nside, compositions=comps)
+        res = _galactic_local_bands(LHg, [(dp_galactic.band_means(em[:, :, None] * pops[i][0], grid.band,
+                                                                    grid.n_bands)[::-1],
+                                           dp_galactic.band_means(em[:, :, None] * pops[i][1], grid.band,
+                                                                    grid.n_bands)[::-1]) for i in range(len(comps))])
+        for i in range(len(comps)):
+            out[i] = np.tensordot(share, (res[i][0] + res[i][1])[::-1], axes=(0, 0))
         return np.ascontiguousarray(out[:, :N])
     R_nu, R_nb = _galactic_responses(E_bins, params, setup, grid.costh_edges)
     R_nu, R_nb = R_nu[::-1], R_nb[::-1]

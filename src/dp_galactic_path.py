@@ -367,7 +367,8 @@ _DUMMY_LADDER = (np.ones(2), np.zeros((2, 2, 3)), np.zeros((2, 2, 3, 9)), np.zer
                  np.zeros((2, _NC)), np.zeros((2, _NC), dtype=np.int64), np.zeros((2, _NC, _NE), dtype=np.int64),
                  np.zeros((2, _NC, _NE)), np.zeros((2, _NC), dtype=np.int64),
                  np.zeros((2, _NC, _NR, 2), dtype=np.int64),
-                 np.zeros((2, dp_medium.NCL, dp_medium.NMOM, 9)), np.zeros(2), 1.0, 1.0)
+                 np.zeros((2, dp_medium.NCL, dp_medium.NMOM, 9)), np.zeros(2), 1.0, 1.0,
+                 np.zeros((2, 2, 3)), np.zeros((2, 2, 3, 9)))      # eta, P9t (dp_medium.Ladder.arrays, 2026-12-06)
 
 
 _NC, _NE, _NR = dp_medium.NCH, dp_medium.NEXP, dp_medium.NRUN
@@ -375,7 +376,8 @@ _DUMMY_LADDER = (np.ones(2), np.zeros((2, 2, 3)), np.zeros((2, 2, 3, 9)), np.zer
                  np.zeros((2, _NC)), np.zeros((2, _NC), dtype=np.int64), np.zeros((2, _NC, _NE), dtype=np.int64),
                  np.zeros((2, _NC, _NE)), np.zeros((2, _NC), dtype=np.int64),
                  np.zeros((2, _NC, _NR, 2), dtype=np.int64),
-                 np.zeros((2, dp_medium.NCL, dp_medium.NMOM, 9)), np.zeros(2), 1.0, 1.0)
+                 np.zeros((2, dp_medium.NCL, dp_medium.NMOM, 9)), np.zeros(2), 1.0, 1.0,
+                 np.zeros((2, 2, 3)), np.zeros((2, 2, 3, 9)))      # eta, P9t (dp_medium.Ladder.arrays, 2026-12-06)
 
 
 @njit(cache=True)

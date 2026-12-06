@@ -107,3 +107,8 @@ pilot at the production worker count for the cost, then his go for the rerun of 
   end to end, m_lightest x (1 + 4.5e-8): 1.2e-13 (was 1.3%). Decays off: branch = main checkout fd751ad to 1.4e-14 (two
   points). Number out / in <= 1 (0.9977, 0.99999, 0.972 at three points); no negative populations; Sun grid x2:
   1.5e-13, 3.5e-8, 4.3e-13; Earth steps x2: <= 3e-12. Unit tests test_local_decays + test_medium: 17 passed.
+- 2026-12-06 (night): rerun 1158532/1158602 cancelled -- the Galactic component used unit responses through the
+  local stage (_galactic_responses), invalid where the decays couple bins and kinds. Now the Galactic band and site
+  populations go through LocalHandover.run_bands (_galactic_local, _galactic_local_bands; propagate_sky_basis,
+  galactic_allsky); _galactic_transfer raises where the decays act. Full suite on effb74a: 12 failures, fixed or
+  under check (massless daughters' exact zeros in _explicit; dp_galactic_path's stand-in ladder; one test's capture).

@@ -565,6 +565,16 @@ def _explicit(rel, N9, Pw, muh, Dl, mb, Ms, h, a_lo, a_hi, tau):
         for q in range(9):
             acc += N9[xy, q] * Pw[q]
         tau[xy] = acc
+    if mb == 0.0:
+        # a massless daughter (<D^2>_b = |D c'|^2 = 0, so D c' = 0): the vertices with D on its side vanish exactly
+        # -- kept beta = c'^dag D G* D c, flipped alpha = c'^dag D G c, and their cross terms. On the texture bases
+        # (2026-12-06) the traces give rounding instead of the mass basis' exact zero, which the 1/z term's
+        # integral down to z = 0 (the vacuum tail) cannot take
+        if rel == 0:
+            tau[1] = 0.0
+        else:
+            tau[0] = 0.0
+        tau[2] = 0.0
     n0, n1, N1 = _ycoeffs(rel, tau, Dl, muh, Ms)
     if a_lo <= 0.0 and zl <= 0.0 and N1 != 0.0:
         return np.nan                    # a 1/z term down to z = 0: not integrable (the caller's error)

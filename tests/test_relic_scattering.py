@@ -250,6 +250,7 @@ def test_combined_mode_with_decays():
     try:
         dps.EXTRAGALACTIC_CROSSING = False          # the handover sees the populations themselves
         p["inj_window_eV"] = (0.0, np.inf)
+        p["local_decays"] = False                   # the old per-kind handover, whose input this test captures
         assert np.allclose(dps.injection_weights(p), (0.5, 0.5))
         dps.propagate_weighted(E, p, sources=[np.full(3, 1.0 / 3.0)])
     finally:
