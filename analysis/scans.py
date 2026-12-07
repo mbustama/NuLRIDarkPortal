@@ -340,6 +340,14 @@ class _PointRunners(_Runners):
         return map(f, tasks)
 
 
+def _scan_only():
+    """The points this job may fit or repair (NULRI_SCAN_ONLY="i,j;k,l"), as a set of index tuples, or None for all."""
+    spec = os.environ.get("NULRI_SCAN_ONLY", "").strip()
+    if not spec:
+        return None
+    return {tuple(int(x) for x in part.split(",")) for part in spec.split(";") if part.strip()}
+
+
 def _point_runners() -> bool:
     """Whether scans run their points in this process with parallel solver runs (_PointRunners)."""
     return os.environ.get("NULRI_SCAN_RUNNERS", "0") == "1"
@@ -598,6 +606,12 @@ def _scan(cfg: AnalysisConfig, names: List[str], grids: List[np.ndarray], best: 
         rest = [ix for ix in ch if ix not in done]
         if rest:
             todo.append(([(ix, held_of(ix)) for ix in rest], best_start, settings, sink))
+    # NULRI_SCAN_ONLY="i,j;k,l" (2026-12-07): this job fits and repairs only these points of the plane, so several jobs
+    # can share one plane, each in its own copy of the output folder (tools/plane_parts.py merges their checkpoints;
+    # records carry the scan's identity, which the folder does not enter)
+    only = _scan_only()
+    if only is not None:
+        todo = [t for t in todo if all(tuple(ix) in only for ix, _ in t[0])]
     # the repair passes use every worker too (2026-10-20: sized by the chains left, a resumed plane with all its points
     # done ran its repair passes, ~90 core-hours, in this one process)
     serial = _point_runners() and workers > 1
@@ -656,7 +670,7 @@ def _scan(cfg: AnalysisConfig, names: List[str], grids: List[np.ndarray], best: 
                 tasks.append((ix, held_of(ix), own["values"], own["chi2"], cands, nb_mid, edge, settings,
                               bool(own.get("certified", False))))
             seen = checked.get(k, set())
-            todo_k = [t for t in tasks if t[0] not in seen]
+            todo_k = [t for t in tasks if t[0] not in seen and (only is None or t[0] in only)]
             changed = set(improved_in.get(k, set()))
             # each outcome is paired with its own task: the pool returns them in the order they finish (2026-11-23: zip
             # with the task list wrote each marker on the point next in the list, so a restart skipped points still
@@ -683,7 +697,7 @@ def _scan(cfg: AnalysisConfig, names: List[str], grids: List[np.ndarray], best: 
                 + (f" ({len(tasks) - len(todo_k)} checked before a restart)" if len(todo_k) < len(tasks) else ""))
             if not changed:
                 break
-    result.points = [done[ix] for ix in indices]
+    result.points = [done[ix] for ix in indices if ix in done]     # a part (NULRI_SCAN_ONLY) leaves others open
     result.seconds = time.perf_counter() - t0
     return result
 

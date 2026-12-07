@@ -143,3 +143,41 @@ def test_plane_with_parallel_runs(monkeypatch):
     c = run("1", 1)
     assert c.passes == 1
     assert all(q["chi2"] <= p["chi2"] for p, q in zip(b.points, c.points))
+
+
+@pytest.mark.slow
+def test_plane_parts(monkeypatch, tmp_path):
+    """NULRI_SCAN_ONLY (tools/plane_parts.py): a job restricted to some points fits only those, with the same chi^2 as
+    the whole plane; a repair pass restricted to one point checks only it; merging the parts' checkpoints gives the
+    plane every point."""
+    monkeypatch.delenv("NULRI_FLUX_CACHE", raising=False)
+    monkeypatch.setenv("NULRI_SCAN_RUNNERS", "1")
+    from analysis import scans
+    from test_exact_profile import _raw as exact_raw
+    raw = exact_raw()
+    raw["exact_profile"] = dict(raw.get("exact_profile") or {}, chain_length=1)
+    cfg = config_mod.from_dict(raw)
+    best = {p.name: p.start for p in cfg.parameters}
+    xs, ys = np.array([1e-13, 1e-12]), np.array([1e-31, 1e-30])
+    centre = (1.0 / 3.0, 2.0 / 3.0)
+    whole = scans.plane(cfg, "m_Zd_eV", "g_D_eps_trace", xs, ys, best, centre, workers=2, max_passes=0,
+                        log=lambda *a: None)
+    ck = {}
+    for part in ("0,1", "1,0;1,1", "0,0"):
+        monkeypatch.setenv("NULRI_SCAN_ONLY", part)
+        ck[part] = str(tmp_path / f"part_{part.replace(';', '_').replace(',', '')}.jsonl")
+        r = scans.plane(cfg, "m_Zd_eV", "g_D_eps_trace", xs, ys, best, centre, workers=2, max_passes=0,
+                        checkpoint=ck[part], log=lambda *a: None)
+        want = {tuple(int(x) for x in p.split(",")) for p in part.split(";")}
+        assert {tuple(p["index"]) for p in r.points} == want
+        for p in r.points:
+            q = next(w for w in whole.points if w["index"] == p["index"])
+            assert abs(p["chi2"] - q["chi2"]) < 1e-3
+    merged = tmp_path / "plane.jsonl"
+    merged.write_text("".join(open(ck[p]).read() for p in ck))
+    monkeypatch.setenv("NULRI_SCAN_ONLY", "1,1")
+    r = scans.plane(cfg, "m_Zd_eV", "g_D_eps_trace", xs, ys, best, centre, workers=2, max_passes=1,
+                    checkpoint=str(merged), log=lambda *a: None)
+    assert len(r.points) == 4
+    marks = [json.loads(l) for l in open(merged) if '"repair_checked"' in l]
+    assert {tuple(m["index"]) for m in marks} == {(1, 1)}
