@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{124}%
+\begin{thebibliography}{128}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -1065,6 +1065,54 @@
   {Astrophys. J. Lett.}\ }\textbf {\bibinfo {volume} {683}},\ \bibinfo {pages}
   {L5} (\bibinfo {year} {2008})},\ \Eprint {https://arxiv.org/abs/0804.4008}
   {arXiv:0804.4008 [astro-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Esteban}\ \emph {et~al.}(2024)\citenamefont
+  {Esteban}, \citenamefont {Gonz{\'a}lez-Garc{\'\i}a}, \citenamefont {Maltoni},
+  \citenamefont {Mart{\'\i}nez-Soler}, \citenamefont {Pinheiro},\ and\
+  \citenamefont {Schwetz}}]{Esteban:2024eli}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Esteban}}, \bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
+  {Gonz{\'a}lez-Garc{\'\i}a}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Maltoni}}, \bibinfo {author} {\bibfnamefont
+  {I.}~\bibnamefont {Mart{\'\i}nez-Soler}}, \bibinfo {author} {\bibfnamefont
+  {J.~P.}\ \bibnamefont {Pinheiro}},\ and\ \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Schwetz}},\ }\bibfield  {title} {\bibinfo {title}
+  {{NuFit-6.0: updated global analysis of three-flavor neutrino
+  oscillations}},\ }\href {https://doi.org/10.1007/JHEP12(2024)216} {\bibfield
+  {journal} {\bibinfo  {journal} {JHEP}\ }\textbf {\bibinfo {volume}
+  {12}}\bibfield  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages}
+  {216}},\ }\Eprint {https://arxiv.org/abs/2410.05380} {arXiv:2410.05380
+  [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{NuF()}]{NuFIT61}%
+  \BibitemOpen
+  \href@noop {} {\bibinfo {title} {{NuFIT 6.1}}},\ \bibinfo {howpublished}
+  {\url{http://www.nu-fit.org}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abdul~Karim}\ \emph {et~al.}(2025)\citenamefont
+  {Abdul~Karim} \emph {et~al.}}]{DESI:2025zgx}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Abdul~Karim}} \emph {et~al.} (\bibinfo {collaboration} {DESI}),\ }\bibfield
+  {title} {\bibinfo {title} {{DESI DR2 results. II. Measurements of baryon
+  acoustic oscillations and cosmological constraints}},\ }\href
+  {https://doi.org/10.1103/tr6y-kpc6} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {112}},\ \bibinfo
+  {pages} {083515} (\bibinfo {year} {2025})},\ \Eprint
+  {https://arxiv.org/abs/2503.14738} {arXiv:2503.14738 [astro-ph.CO]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}\ \emph {et~al.}(2015)\citenamefont
+  {Bustamante}, \citenamefont {Beacom},\ and\ \citenamefont
+  {Winter}}]{Bustamante:2015waa}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}}, \bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
+  {Beacom}},\ and\ \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Winter}},\ }\bibfield  {title} {\bibinfo {title} {{Theoretically palatable
+  flavor combinations of astrophysical neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.115.161302} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {115}},\
+  \bibinfo {pages} {161302} (\bibinfo {year} {2015})},\ \Eprint
+  {https://arxiv.org/abs/1506.02645} {arXiv:1506.02645 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Aghanim}\ \emph {et~al.}(2020)\citenamefont {Aghanim}
   \emph {et~al.}}]{Planck:2018vyg}%
   \BibitemOpen
@@ -1250,28 +1298,14 @@
    (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
   {https://arxiv.org/abs/2611.34797} {arXiv:2611.34797 [astro-ph.HE]}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Esteban}\ \emph {et~al.}(2024)\citenamefont
-  {Esteban}, \citenamefont {Gonz{\'a}lez-Garc{\'\i}a}, \citenamefont {Maltoni},
-  \citenamefont {Mart{\'\i}nez-Soler}, \citenamefont {Pinheiro},\ and\
-  \citenamefont {Schwetz}}]{Esteban:2024eli}%
+\bibitem [{\citenamefont
+  {Bustamante}(2026{\natexlab{c}})}]{NuNewInteractionsCosmicRepo}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
-  {Esteban}}, \bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
-  {Gonz{\'a}lez-Garc{\'\i}a}}, \bibinfo {author} {\bibfnamefont
-  {M.}~\bibnamefont {Maltoni}}, \bibinfo {author} {\bibfnamefont
-  {I.}~\bibnamefont {Mart{\'\i}nez-Soler}}, \bibinfo {author} {\bibfnamefont
-  {J.~P.}\ \bibnamefont {Pinheiro}},\ and\ \bibinfo {author} {\bibfnamefont
-  {T.}~\bibnamefont {Schwetz}},\ }\bibfield  {title} {\bibinfo {title}
-  {{NuFit-6.0: updated global analysis of three-flavor neutrino
-  oscillations}},\ }\href {https://doi.org/10.1007/JHEP12(2024)216} {\bibfield
-  {journal} {\bibinfo  {journal} {JHEP}\ }\textbf {\bibinfo {volume}
-  {12}}\bibfield  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages}
-  {216}},\ }\Eprint {https://arxiv.org/abs/2410.05380} {arXiv:2410.05380
-  [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{NuF()}]{NuFIT61}%
-  \BibitemOpen
-  \href@noop {} {\bibinfo {title} {{NuFIT 6.1}}},\ \bibinfo {howpublished}
-  {\url{http://www.nu-fit.org}}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\href@noop {} {\bibinfo {title}
+  {{nu-new-interactions-cosmic}}},\ \bibinfo {howpublished}
+  {\url{https://github.com/mbustama/nu-new-interactions-cosmic}} (\bibinfo
+  {year} {2026}{\natexlab{c}})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bustamante}\ \emph
   {et~al.}(2026{\natexlab{a}})\citenamefont {Bustamante}, \citenamefont {Liu},\
   and\ \citenamefont {Barenboim}}]{Bustamante:2026aur}%
@@ -1315,20 +1349,6 @@
   {number} {\bibinfo  {number} { (2021)},\ \bibinfo {pages} {054}},\ }\Eprint
   {https://arxiv.org/abs/2012.12893} {arXiv:2012.12893 [hep-ph]} \BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Barr}\ \emph {et~al.}(2006)\citenamefont {Barr},
-  \citenamefont {Gaisser}, \citenamefont {Robbins},\ and\ \citenamefont
-  {Stanev}}]{Barr:2006it}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.~D.}\ \bibnamefont
-  {Barr}}, \bibinfo {author} {\bibfnamefont {T.~K.}\ \bibnamefont {Gaisser}},
-  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Robbins}},\ and\ \bibinfo
-  {author} {\bibfnamefont {T.}~\bibnamefont {Stanev}},\ }\bibfield  {title}
-  {\bibinfo {title} {{Uncertainties in atmospheric neutrino fluxes}},\ }\href
-  {https://doi.org/10.1103/PhysRevD.74.094009} {\bibfield  {journal} {\bibinfo
-  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {74}},\ \bibinfo
-  {pages} {094009} (\bibinfo {year} {2006})},\ \Eprint
-  {https://arxiv.org/abs/astro-ph/0611266} {arXiv:astro-ph/0611266}
-  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Fedynitch}\ \emph {et~al.}(2015)\citenamefont
   {Fedynitch}, \citenamefont {Engel}, \citenamefont {Gaisser}, \citenamefont
   {Riehn},\ and\ \citenamefont {Stanev}}]{Fedynitch:2015zma}%
@@ -1384,15 +1404,14 @@
   {2011})},\ \bibinfo {note} {[Erratum: Eur.Phys.J.C 73, 2501 (2013)]},\
   \Eprint {https://arxiv.org/abs/1007.1727} {arXiv:1007.1727 [physics.data-an]}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Bustamante}\ and\ \citenamefont
-  {Liu}(2026)}]{Bustamante:2026fxa}%
+\bibitem [{\citenamefont {Wilks}(1938)}]{Wilks:1938dza}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Bustamante}}\ and\ \bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
-  {Liu}},\ }\bibfield  {title} {\bibinfo {title} {{Constraining tau-sterile
-  neutrino mixing with high-energy astrophysical neutrinos}},\ }\href@noop {}
-  {\  (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2611.05170}
-  {arXiv:2611.05170 [hep-ph]} \BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~S.}\ \bibnamefont
+  {Wilks}},\ }\bibfield  {title} {\bibinfo {title} {{The large-sample
+  distribution of the likelihood ratio for testing composite hypotheses}},\
+  }\href {https://doi.org/10.1214/aoms/1177732360} {\bibfield  {journal}
+  {\bibinfo  {journal} {Annals Math. Statist.}\ }\textbf {\bibinfo {volume}
+  {9}},\ \bibinfo {pages} {60} (\bibinfo {year} {1938})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Baryakhtar}\ \emph {et~al.}(2017)\citenamefont
   {Baryakhtar}, \citenamefont {Lasenby},\ and\ \citenamefont
   {Teo}}]{Baryakhtar:2017ngi}%
@@ -1536,6 +1555,29 @@
   {Astrophys. J.}\ }\textbf {\bibinfo {volume} {622}},\ \bibinfo {pages} {759}
   (\bibinfo {year} {2005})},\ \Eprint {https://arxiv.org/abs/astro-ph/0409513}
   {arXiv:astro-ph/0409513} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Barr}\ \emph {et~al.}(2006)\citenamefont {Barr},
+  \citenamefont {Gaisser}, \citenamefont {Robbins},\ and\ \citenamefont
+  {Stanev}}]{Barr:2006it}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.~D.}\ \bibnamefont
+  {Barr}}, \bibinfo {author} {\bibfnamefont {T.~K.}\ \bibnamefont {Gaisser}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Robbins}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Stanev}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Uncertainties in atmospheric neutrino fluxes}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.74.094009} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {74}},\ \bibinfo
+  {pages} {094009} (\bibinfo {year} {2006})},\ \Eprint
+  {https://arxiv.org/abs/astro-ph/0611266} {arXiv:astro-ph/0611266}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}\ and\ \citenamefont
+  {Liu}(2026)}]{Bustamante:2026fxa}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}}\ and\ \bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
+  {Liu}},\ }\bibfield  {title} {\bibinfo {title} {{Constraining tau-sterile
+  neutrino mixing with high-energy astrophysical neutrinos}},\ }\href@noop {}
+  {\  (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2611.05170}
+  {arXiv:2611.05170 [hep-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kumar~Poddar}\ \emph {et~al.}(2021)\citenamefont
   {Kumar~Poddar}, \citenamefont {Mohanty},\ and\ \citenamefont
   {Jana}}]{KumarPoddar:2020kdz}%

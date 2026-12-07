@@ -362,7 +362,17 @@ small, not yet measured), **open** (decided to remove or change, not yet done).
     boundary); (iii) the daughter's eigenvector held at its bin's centre (second order in the bin width: widths to 2e-4,
     bins to 1e-8 against the exact formula); (iv) the sigma ladder, interpolated in log sigma between rungs in the
     cosmology, the nearest rung in the Galaxy; (v) no decays from the Sun on: they matter only where the same
-    potential's coherent effects are overwhelming (Sun theta >= 840, Earth theta >= 3.4e5). The extragalactic beam's
+    potential's coherent effects are overwhelming (Sun theta >= 840, Earth theta >= 3.4e5). **2026-12-05: NOT shown safe** (tools/check_sun_earth_decays.py,
+    output/figures/sun_decay_check.png): on the L_e - L_alpha ultralight planes, today and forecasts, couplings ALLOWED by
+    the data lie beyond these thresholds (conservative: E = 3e16 eV, no screening) for 1e-26 <~ M <~ 1e-12 eV, up to the
+    95% edge; there, decays from the Sun on are not shown negligible. Open (Mauricio to decide: compute them, or state a
+    limitation). STEP 1 MEASURED (2026-12-05, tools/sun_earth_decay_depth.py with dp_medium.widths, which equal
+    dp_decay's vacuum rates at zero potential; output/analysis/sun_earth_decay_scan.json, output/figures/sun_decay_depth.png):
+    at allowed points just below today's limits (L_e - L_mu 1e-23..1e-12 eV, L_e - L_tau 1e-19..1e-12 eV) the higher
+    states decay with depth > 1% from the Sun on (Sun: 1 AU at the potential of 1 AU; Earth: a full chord), and the
+    vacuum decays over c/H0 are not complete there (nu_2 depth down to 3e-7), so the flux is in those states. The
+    lowest states never decay (depth <= 7e-9). The October thresholds (840, 3.4e5) were NOT reproduced: depth > 1e-3
+    needs sigma/dm21 >= 3e9 at M <= 3e-17 eV. Decays from the Sun on are needed in the solver (step 2). The extragalactic beam's
     crossing of the Galaxy, measured to move the detected flux by 13-41% (shape up to 34%, a flavor fraction up to
     0.5) at g/M = 0.1 eV^-1, is followed since 2026-10-25 (dark_portal_solver._flux_runs: every line of sight with the
     Galactic component's processes, per declination band into the Sun/Earth handover). For the cost, the Galactic
