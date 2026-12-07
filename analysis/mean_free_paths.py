@@ -224,8 +224,12 @@ def figure(path=CACHE):
     fig.canvas.draw()
     ren, inv = fig.canvas.get_renderer(), fig.transFigure.inverted()
     x_right = inv.transform(ylab.get_window_extent(ren).p1)[0]
-    box, descent = xlab.get_window_extent(ren), xlab._get_layout(ren)[2]
-    y_bottom = inv.transform((box.x0, box.y0 + descent))[1]
+    # the x label's descent from the renderer's public method (Text._get_layout, private, changed in matplotlib 3.11);
+    # ismath as matplotlib decides it (Text._preprocess_math)
+    box, text = xlab.get_window_extent(ren), xlab.get_text()
+    ismath = "TeX" if xlab.get_usetex() else ("$" in text)
+    descent = ren.get_text_width_height_descent(text, xlab.get_fontproperties(), ismath=ismath)[2]
+    y_bottom = float(inv.transform(np.array([[float(box.x0), float(box.y0) + float(descent)]]))[0, 1])
     ylab.set(ha="left", va="bottom", rotation_mode="anchor")
     axes[0].yaxis.set_label_coords(x_right, y_bottom, transform=fig.transFigure)
     L = lambda color, lw, label: plt.Line2D([], [], color=color, lw=lw, label=label)
