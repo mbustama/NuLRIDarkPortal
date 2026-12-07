@@ -24,7 +24,7 @@ LX = np.arange(-30.0, 1.001, 0.25)
 def main(out, cfgs):
     res = {"_comment": __doc__.strip().splitlines()[0], "log10_m": LX.tolist()}
     for c in cfgs:
-        model = re.sub(r"_ul__b\d+\.json$", "", os.path.basename(c))
+        model = re.sub(r"_ul(_fx)?(__b\d+)?\.json$", "", os.path.basename(c))
         _, g = eb.cmb_lifetime(c, 10.0 ** LX)
         res[model] = [None if not np.isfinite(v) else float(np.log10(v)) for v in g]
         print(model, "open up to log10 M =", max((x for x, v in zip(LX, res[model]) if v is not None), default=None))

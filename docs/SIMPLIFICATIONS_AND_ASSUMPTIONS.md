@@ -624,3 +624,16 @@ small, not yet measured), **open** (decided to remove or change, not yet done).
     and the normalization at 1000. The floor was measured (2026-11-09, jobs 36613/36614): releasing it moves the edge
     Delta chi^2 by median 0.00, at most 0.25. The ceiling and the cap: not measured. Not in the paper (Mauricio,
     2026-11-24: internal; Table II states the ranges).
+
+26. **The CMB bound on the neutrino lifetime drawn in Figs. 12 and 14** (2026-12-07; his choice of the lightest-mass
+    range). *What:* Chen, Oldengott, Pierobon & Wong 2022 (arXiv:2203.09075) Eq. (36), scenario A: tau_0(nu_i -> nu_j)
+    > 1.2e6 s F[0.12 m_i/0.05 eV] Phi(m_j/m_i) (m_i/0.05 eV)^5 (Planck 2018, 95% credible), applied to our vacuum rates
+    (dp_decay.rest_rates) channel by channel (any channel over its limit excludes), the weakest over lightest masses
+    1e-6..0.03 eV (Planck Sum m < 0.12 eV); analysis/existing_bounds.cmb_lifetime, tests/test_cmb_lifetime.py. It
+    replaces Escudero & Fairbairn 2019 (1.3e9 s (m/0.05)^3, superseded by Barenboim et al. 2021: damping ~ (m/E)^5),
+    1.7-1.8 decades weaker in the coupling. *Accepted approximations:* (a) derived for a massless boson; our massive
+    vectors: valid well below the mass gap m_i - m_j, extrapolated near it; (b) vacuum rates: the cosmic L_e - L_alpha
+    potential at recombination is <~ 1e-8 eV near our limits, << Dm^2/2E ~ 1e-3 eV (estimate); (c) needs decays after
+    neutrino decoupling: at our limits tau_0 >~ 1e-5 s >> 5e-8 s (estimate); (d) the emitted mediator assumed stable
+    until recombination. *Effect:* present limits stay 2.9-5.5 decades (L_e - L_alpha) and 2.6-4.4 decades (dark
+    portal) above the line; forecasts of L_e - L_tau dip below it at 1e-16..1e-15 eV, L_e - L_mu reaches it at 1e-20 eV.

@@ -70,7 +70,7 @@
 \email{mbustamante@nbi.ku.dk}
 \affiliation{Niels Bohr International Academy, Niels Bohr Institute,\\University of Copenhagen, 2100 Copenhagen, Denmark}
 
-\author{Mariia Petropavlova\,\orcidlink{0000-0002-0416-0795}}
+\author{Maria Petropavlova\,\orcidlink{0000-0002-0416-0795}}
 \email{mariia.petropavlova@cvut.cz}
 \affiliation{Faculty of Mathematics and Physics, Charles University, Ke Karlovu 3, 121 16 Prague 2, Czech Republic}
 \affiliation{Institute of Experimental and Applied Physics, Czech Technical University in Prague,\\Husova 240/5, 110 00 Prague 1, Czech Republic}
@@ -93,8 +93,8 @@ Limits on them need the full transport of the neutrinos, with all three acting t
 We compute it for three families: the gauge bosons of $L_e - L_\mu$ and $L_e - L_\tau$, a dark gauge boson that reaches neutrinos through their mixing with a dark neutrino, and the scalar or vector of secret neutrino interactions.
 We fit the fluxes to IceCube's flavor composition and spectrum.
 For the $L_e - L_\mu$ and $L_e - L_\tau$ bosons, an earlier estimate that applied the potential at the detector along the whole trip misplaces the limits by up to 11.5 orders of magnitude in the coupling, in both directions.
-Only the cosmological bound on the neutrino lifetime surpasses our limits at 95\%~C.L.\ on the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and on the $L_e - L_\tau$ boson lighter than $10^{-22}$~eV.
-For a scalar coupled to $\nu_\tau$, with a mass from 1~keV to 4~MeV, our limits surpass laboratory bounds.
+Only the cosmological bound on the neutrino lifetime surpasses our limits at 95\%~C.L.\ on the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and on the $L_e - L_\tau$ boson lighter than $10^{-19}$~eV.
+For a scalar coupled to $\nu_\tau$ or equally to all flavors, from 1~keV to 1~MeV in mass, our limits surpass laboratory and astrophysical bounds, although nucleosynthesis excludes it in a standard cosmology.
 \end{abstract}
 
 \maketitle
@@ -155,8 +155,8 @@ Above $M \approx 10^{-24}$~eV, they change by up to 11.5 orders of magnitude, mo
 The flavor composition then stays close to the one expected without a new interaction.
 At lighter masses, our limits are the tighter ones, because that estimate leaves out decays and scatterings on the relic neutrinos.
 
-With present IceCube data, our limits on the coupling of the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and of the $L_e - L_\tau$ boson lighter than $10^{-22}$~eV are stronger than every existing bound except the cosmological one on the neutrino lifetime.
-For a scalar of secret interactions coupled to $\nu_\tau$, they are stronger than the laboratory bounds from 1~keV to 4~MeV and than the IceCube analysis of \Ref~\cite{Esteban:2021tub} below about 10~MeV.
+With present IceCube data, our limits on the coupling of the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and of the $L_e - L_\tau$ boson lighter than $10^{-19}$~eV are stronger than every existing bound except the cosmological one on the neutrino lifetime.
+For a scalar of secret interactions coupled to $\nu_\tau$ or equally to all flavors, they are stronger than the laboratory and astrophysical bounds from 1~keV to 1~MeV.
 In a standard cosmology, big-bang nucleosynthesis excludes such a scalar below 2.3~MeV.
 With eight future telescopes, the excluded couplings would typically fall by factors of 2 to 70, depending on the model.
 
@@ -318,7 +318,7 @@ When the mediator is lighter than the difference of two neutrino masses, the hea
 For vectors, the longitudinal mode makes these decay rates grow as $M$ decreases.
 
 The same decays act on the relic neutrinos in the early Universe.
-Those that decay before recombination leave a mark on the cosmic microwave background (CMB), which bounds their lifetime~\cite{Escudero:2019gfk}.
+Those that decay before recombination leave a mark on the cosmic microwave background (CMB), which bounds their lifetime~\cite{Chen:2022idm}.
 These decays are possible only if the mediator is lighter than the largest difference between two neutrino masses, $m_3 - m_1 \approx 0.05$~eV for a nearly massless $\nu_1$.
 Our decay rates grow with the coupling divided by the mediator mass, $g'/M$ for $L_e - L_\alpha$ and $g_D |U_{\alpha 4}|^2/M$ for the dark portal.
 The CMB bound then excludes values of this ratio above about $10^{-9}$~eV$^{-1}$ (see also \Ref~\cite{Dror:2020fbh}).
@@ -671,18 +671,25 @@ Forecast limits come from the events that future telescopes would detect for Ice
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{table*}[t!]
- \caption{\label{tab:data}\textbf{\textit{The data sets of the fits.}} IceCube's measurements give our present limits; the forecast gives the projected ones. The exposure is the live time of each detector; the future telescopes are taken at their full size. See Sec.~\ref{sec:data} for how each data set enters the likelihood.}
+ \caption{\label{tab:data}\textbf{\textit{The data sets of the fits.}} Each set of limits combines all of its data sets. The energies are those of the neutrinos, not reconstructed ones. See Sec.~\ref{sec:data} for details.}
  \begin{ruledtabular}
- \begin{tabular}{>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
- Measurement & Exposure & What enters the fit \\
+ \begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.325\textwidth}>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.095\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}}
+ Observable & Data & Energies & Exposure & In the fit \\
  \hline
- \multicolumn{3}{l}{\textit{Spectrum and flavor composition}} \\
- Flavor composition, from IceCube's medium-energy starting events~\cite{IceCube:2025ole} & 11.4~yr & Likelihood in $(f_{e,\oplus}, f_{\mu,\oplus})$, measured over 5~TeV--10~PeV for IceCube's broken power law, against the composition of our flux over the same energies, weighted by the starting events of each flavor \\
- Energy spectrum, from IceCube's contained cascades and through-going tracks, fitted jointly~\cite{IceCube:2025ewu} & Cascades, 10.5~yr; Northern-sky tracks, without the 59-string configuration & Normalizations of an $E^{-2}$ flux in the ten energy segments between 4.6~TeV and 10~PeV, against those of our extragalactic plus Galactic flux \\
- \multicolumn{3}{l}{\textit{Forecast}} \\
- IceCube, IceCube-Gen2~\cite{IceCube-Gen2:2020qha}, KM3NeT/ARCA~\cite{KM3Net:2016zxf}, Baikal-GVD~\cite{Baikal-GVD:2020irv}, P-ONE~\cite{P-ONE:2020ljt}, TRIDENT~\cite{TRIDENT:2022hql}, NEON~\cite{Zhang:2024slv}, and HUNT~\cite{Huang:2023mzt}, with the detector models of \Ref~\cite{Bustamante:2026inprep} & 10~yr each & Events expected without a new interaction: tracks in bins of declination and reconstructed energy; showers and double cascades in bins of reconstructed energy \\
+ \multicolumn{5}{l}{\textit{Present limits}} \\
+ Flavor composition & IceCube's medium-energy starting events (MESE)~\cite{IceCube:2025ole} & 5~TeV--10~PeV & 11.4~yr & IceCube's likelihood$^{\rm a}$ in $(f_{e,\oplus}, f_{\mu,\oplus})$ \\
+ Energy spectrum & IceCube combined cascades + through-going tracks~\cite{IceCube:2025ewu} & 4.6~TeV--10~PeV & 10.5~yr$^{\rm b}$ & Flux normalizations in ten energy segments$^{\rm c}$ \\
+ \noalign{\vspace{4pt}}
+ \multicolumn{5}{l}{\textit{Projected limits}} \\
+ Events: tracks, showers, double cascades & IceCube, IceCube-Gen2~\cite{IceCube-Gen2:2020qha}, KM3NeT/ARCA~\cite{KM3Net:2016zxf}, Baikal-GVD~\cite{Baikal-GVD:2020irv}, P-ONE~\cite{P-ONE:2020ljt}, TRIDENT~\cite{TRIDENT:2022hql}, NEON~\cite{Zhang:2024slv}, HUNT~\cite{Huang:2023mzt}$^{\rm d}$ & 99~GeV--30~PeV & 10~yr each, at full size & Events expected without a new interaction, in bins of reconstructed energy and, for tracks, declination \\
  \end{tabular}
  \end{ruledtabular}
+ \par\vspace{3pt}
+ {\footnotesize\raggedright
+ $^{\rm a}$Measured for IceCube's broken power law; we compare it with the composition of our flux over the same energies, weighted by the starting events of each flavor. \\
+ $^{\rm b}$Of cascades; the tracks are the Northern-sky sample without the 59-string configuration. \\
+ $^{\rm c}$Each the normalization of an $E^{-2}$ flux, compared with that of our extragalactic plus Galactic flux. \\
+ $^{\rm d}$From the detector models of \Ref~\cite{Bustamante:2026inprep}.\par}
 \end{table*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -859,28 +866,26 @@ For the forecasts, the data are the events expected at IceCube's fit without a n
 \section{Results}
 \label{sec:results}
 
-\subsubsection{Effect of each stage of propagation}
+\subsubsection{What each ingredient of the calculation does}
 Figure~\ref{fig:ingredients} shows how the flavor composition of the MESE events and the flux change as we add the ingredients of our calculation one at a time, for the examples of \figu{secondaries}.
 Without a new interaction, the oscillations average out on the way, so the composition at Earth is $f_{\alpha,\oplus} = \sum_{\beta, i} |U_{\alpha i}|^2 |U_{\beta i}|^2 f_{\beta,S}$, close to equal shares for pion-decay sources.
 The earlier estimate for $L_e - L_\alpha$~\cite{Agarwalla:2023sng} used the same expression, with $U$ replaced by the matrix that diagonalizes the Hamiltonian, \equ{hamiltonian}, with the potential at the detector.
 
-For $L_e - L_\mu$, that potential dominates the Hamiltonian, whose eigenstates are then the flavor states, so in that estimate the neutrinos keep their source composition, $(1/3, 2/3, 0)$, which IceCube strongly disfavors.
-In our calculation, the potential acts only after the oscillations have averaged out.
-Without decays, it turns each mass state into one flavor state; since the three mass states arrive in nearly equal numbers, the composition stays near the standard one.
-With decays, the flux arrives depleted and mostly as $\bar\nu_e$ (\figu{species}), a composition that IceCube also disfavors.
+For $L_e - L_\mu$, the potential at the detector dominates the Hamiltonian, so its eigenstates are the flavor states.
+In that estimate, the neutrinos then keep their source composition, $(1/3, 2/3, 0)$, which IceCube strongly disfavors.
+In our calculation, the potential exceeds the oscillation term only inside the Milky Way (\figu{potential}), by which point the oscillations have averaged out.
+There, without decays, it turns each mass state into one flavor state.
+Since the three mass states arrive in nearly equal numbers, the composition stays near the standard one.
+With decays, the flux arrives depleted and almost all as $\nu_e$ (point~3 in \figu{ingredients}), a composition that IceCube also disfavors.
 
 For the dark portal, which has no potential, decays leave the flux mostly in $\nu_1$, whose flavor content, $(|U_{e1}|^2, |U_{\mu 1}|^2, |U_{\tau 1}|^2) \approx (0.68, 0.11, 0.21)$, lies outside the region that IceCube allows.
 Scatterings on the relic neutrinos deepen the loss of flux.
 
 For secret interactions, absorption takes away flux mostly above about 100~TeV, where its secondaries return only part of it.
-Since 93\% of the MESE events that we expect without a new interaction come from lower energies, the composition barely moves.
+Without them, the flux from 100~TeV to 10~PeV would be two to three times lower.
+Since nearly all of the MESE events come from lower energies, the composition barely moves.
 The spectrum disfavors this example.
 Taking the relics at rest, as \Refs~\cite{Ng:2014pca, Ioka:2014kca, Bustamante:2020mep, Esteban:2021tub} did, barely changes this flux (dotted line): at this mass, the resonances fall on $\nu_2$ and $\nu_3$, which move slowly.
-
-Thus, the measurement that disfavors these examples differs: the flavor composition for $L_e - L_\mu$ and the dark portal, the spectrum for secret interactions.
-Leaving out an ingredient changes what IceCube would see.
-Without decays, the $L_e - L_\mu$ example would be allowed.
-Without the secondaries, the flux of secret interactions would be 2.4--3.3 times lower between 100~TeV and 10~PeV.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
@@ -897,7 +902,7 @@ Without the secondaries, the flux of secret interactions would be 2.4--3.3 times
  \centering
  \includegraphics[width=\textwidth]{figures/limits_le_lmu_le_ltau_fitted.pdf}
  % notebooks/paper_figures.ipynb, Sec. 1, from output/analysis/limits_20261127
- \caption{\textbf{\textit{Limits on the coupling of the $L_e - L_\mu$ and $L_e - L_\tau$ gauge bosons, versus their mass.}} The insets enlarge the MeV masses, where absorption on the relics shapes the limits. \tabl{bounds} lists the existing bounds and their confidence levels. The dashed line is the earlier estimate of \Ref~\cite{Agarwalla:2023sng}, which applied the potential at the detector along the whole trip. The CMB bound on the neutrino lifetime excludes the couplings above the dotted line if the relic neutrinos are present at recombination; the region beyond perturbative unitarity is hatched (Sec.~\ref{sec:models}). Below about $10^{-24}$~eV for $L_e - L_\mu$ and $10^{-22}$~eV for $L_e - L_\tau$, present limits reach lower couplings than the bounds in gray, though not than the CMB bound. See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Limits on the coupling of the $L_e - L_\mu$ and $L_e - L_\tau$ gauge bosons, versus their mass.}} The insets enlarge the MeV masses, where absorption on the relics shapes the limits. Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. The dashed line is the earlier estimate of \Ref~\cite{Agarwalla:2023sng}, which applied the potential at the detector along the whole trip. The CMB bound on the neutrino lifetime excludes the couplings above the dotted line if the relic neutrinos are present at recombination; the region beyond perturbative unitarity is hatched (Sec.~\ref{sec:models}). Below about $10^{-24}$~eV for $L_e - L_\mu$ and $10^{-19}$~eV for $L_e - L_\tau$, present limits reach lower couplings than the bounds in gray, though not than the CMB bound. See Sec.~\ref{sec:results} for details.}
  \label{fig:lelalpha}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -905,13 +910,13 @@ Without the secondaries, the flux of secret interactions would be 2.4--3.3 times
 \subsubsection{Which processes set the limits}
 \label{sec:setlimits}
 Figure~\ref{fig:regimes} sketches which process sets our limits at each mediator mass.
-At light masses, the decays of the heavier neutrinos set the edges of our regions for $L_e - L_\alpha$, for the dark portal, and for the vector of secret interactions coupled to one flavor.
-Mediators heavier than about 0.05~eV cannot be emitted in neutrino decays, so collisions with the relic neutrinos set the limits of every model there, the scalar of secret interactions included [\figu{processes}(b)--(e)].
-We tested which collisions matter at 1 and 100~eV, with present data, for $L_e - L_\mu$, for the dark portal coupled to $\nu_e$, and for the vector of secret interactions coupled to $\nu_\tau$ with Majorana neutrinos.
-Without the scatterings with large momentum transfer and pair production, $\Delta\chi^2$ stays below 0.7 at every coupling that we computed, up to $10^{-2}$, including those that our limits disfavor.
-So the potential, the scatterings with small momentum transfer, and the energy loss, which remain, set no limit at these masses.
-For the vector of secret interactions, the $s$ channel alone, away from its resonance, gives $\Delta\chi^2$ below 0.2, so the $t$ and $u$ channels and pair production set its limits.
-At MeV masses, resonant absorption carves the dips; between them, the scatterings with large momentum transfer and pair production set the limits.
+Below $m_3 - m_1 \approx 0.05$~eV, the decays of the heavier neutrinos set the limits of $L_e - L_\alpha$, of the dark portal, and of secret interactions.
+The exceptions are the vector and the Dirac scalar of secret interactions coupled equally to every flavor, which cause no decays.
+Heavier mediators cannot be emitted in these decays, so collisions with the relic neutrinos set their limits [\figu{processes}(b)--(e)].
+We checked at 1 and 100~eV, for one model of each family, that, of these collisions, only the scatterings with large momentum transfer and pair production, the hard collisions of \figu{regimes}, set limits.
+For the vector of secret interactions, the limits come from the $t$ and $u$ channels and pair production, not from the $s$ channel away from its resonance.
+At MeV masses, resonant absorption on the relics lowers the limits in narrow dips.
+Between the dips, the hard collisions set them.
 
 \subsubsection{\texorpdfstring{$L_e - L_\mu$ and $L_e - L_\tau$}{Le - Lmu and Le - Ltau}}
 \label{sec:lelalpha}
@@ -926,9 +931,9 @@ Between $10^{-26}$ and $10^{-24}$~eV, a second band remains allowed today, which
 At $10^{-26}$~eV, the decays there leave a $\nu_e$-rich composition that IceCube's flavor measurement allows.
 
 The existing bounds~\cite{Bauer:2018onh, Dror:2020fbh, Coloma:2020gfv, Garg:2026gwx, Cardenas:2026vop, Baryakhtar:2017ngi} are stronger than ours at most masses.
-From about $10^{-23}$ to $10^{-18}$~eV, the strongest of them is the limit from IceCube DeepCore~\cite{Garg:2026gwx}, where the potential changes the oscillations of atmospheric neutrinos.
+From about $10^{-24}$ to $10^{-19}$~eV, the strongest of them comes from big-bang nucleosynthesis and supernovae, which would emit the longitudinal mode of the boson~\cite{Dror:2020fbh}.
 There, our limits come from the decays alone, which need larger couplings at larger masses.
-Below about $10^{-24}$~eV for $L_e - L_\mu$, and $10^{-22}$~eV for $L_e - L_\tau$, our limits reach lower couplings than the existing bounds, though not than the CMB bound on the neutrino lifetime, which holds if the relic neutrinos are present at recombination.
+Below about $10^{-24}$~eV for $L_e - L_\mu$, and $10^{-19}$~eV for $L_e - L_\tau$, our limits reach lower couplings than the existing bounds, though not than the CMB bound on the neutrino lifetime, which holds if the relic neutrinos are present at recombination.
 
 Figure~\ref{fig:composition} shows the limits on $L_e - L_\mu$ with the source composition fitted, as in \figu{lelalpha}, and fixed to that of pion decay.
 For present data, the two nearly coincide, except at 1.3~MeV, where fitting the composition weakens the limit by about one order of magnitude.
@@ -952,7 +957,7 @@ Knowing the source composition would recover the stronger limits.
  \centering
  \includegraphics[width=\textwidth]{figures/limits_dark_portal_fitted.pdf}
  % notebooks/paper_figures.ipynb, Sec. 2, from output/analysis/limits_20261127
- \caption{\textbf{\textit{Limits on $g_D |U_{\alpha 4}|^2$, the strength of the dark-portal interaction on $\nu_\alpha$, versus the mediator mass.}} As in \figu{lelalpha}, the CMB bound on the neutrino lifetime excludes the couplings above the dotted line if the relic neutrinos are present at recombination. The hatched region, above $g_D |U_{\alpha 4}|^2/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of the mediator's longitudinal mode and, higher up, where perturbative unitarity fails; we make no claim there (Sec.~\ref{sec:data}). See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Limits on $g_D |U_{\alpha 4}|^2$, the strength of the dark-portal interaction on $\nu_\alpha$, versus the mediator mass.}} As in \figu{lelalpha}, the CMB bound on the neutrino lifetime excludes the couplings above the dotted line if the relic neutrinos are present at recombination. The hatched region, above $g_D |U_{\alpha 4}|^2/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of the mediator's longitudinal mode and, higher up, where perturbative unitarity fails; we make no claim there (Sec.~\ref{sec:data}). Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. See Sec.~\ref{sec:results} for details.}
  \label{fig:dp}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -961,15 +966,15 @@ Knowing the source composition would recover the stronger limits.
 Figure~\ref{fig:dp} shows the values of $g_D |U_{\alpha 4}|^2$, the strength of the dark-portal interaction on $\nu_\alpha$, that present data and the future telescopes disfavor at 95\%~C.L., for each flavor $\alpha$ that the mediator couples to, from $10^{-9}$ to $10^9$~eV.
 Below about $10^{-3}$~eV, the lower edges of the regions follow a fixed $g_D |U_{\alpha 4}|^2/M$, as for $L_e - L_\alpha$.
 There, the limits come from the neutrino decays, whose rate through the longitudinal mode depends on the same ratio.
-Above about 0.1~eV, the limits are nearly the same for the three flavors and change little with the mass, up to the MeV range, where resonant absorption on the relic neutrinos carves dips.
-Wherever a decay is open, the CMB bound on the neutrino lifetime~\cite{Escudero:2019gfk} is far stronger than our limits.
+Above about 0.1~eV, the limits are nearly the same for the three flavors and change little with the mass, up to the MeV range, where resonant absorption on the relics lowers them in dips.
+Wherever a decay is open, the CMB bound on the neutrino lifetime~\cite{Chen:2022idm} is far stronger than our limits.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/limits_secret_interactions_fitted.pdf}
  % notebooks/paper_figures.ipynb, Sec. 2b, from output/analysis/limits_20261127
- \caption{\textbf{\textit{Limits on secret neutrino interactions, versus the mass of the mediator.}} For the scalar, the hatched region is where the field that the relics source, which we do not model, changes the neutrino masses and mixing. For the vector, the hatched region, above $g/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of its longitudinal mode and, higher up, where perturbative unitarity fails (Sec.~\ref{sec:data}). \tabl{bounds} lists the existing bounds and their confidence levels. For a scalar coupled to $\nu_\tau$, present limits are stronger than these from about 1~keV to 4~MeV. See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Limits on secret neutrino interactions, versus the mass of the mediator.}} For the scalar, the hatched region is where the field that the relics source, which we do not model, changes the neutrino masses and mixing. For the vector, the hatched region, above $g/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of its longitudinal mode and, higher up, where perturbative unitarity fails (Sec.~\ref{sec:data}). Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. For a scalar coupled to $\nu_\tau$ or equally to all flavors, present limits are stronger than the laboratory and astrophysical bounds from 1~keV to 1~MeV, although big-bang nucleosynthesis excludes these masses in a standard cosmology. See Sec.~\ref{sec:results} for details.}
  \label{fig:si}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -977,15 +982,24 @@ Wherever a decay is open, the CMB bound on the neutrino lifetime~\cite{Escudero:
 \subsubsection{Secret interactions}
 Figure~\ref{fig:si} shows the couplings of secret interactions that present data and the future telescopes disfavor at 95\%~C.L., for a scalar or a vector mediator, with Majorana or Dirac neutrinos, coupled to one flavor or to all of them.
 For a vector coupled to one flavor, the edge follows a fixed $g/M$ from $10^{-30}$ up to about $10^{-3}$~eV, set by the decays through the longitudinal mode, whose coupling grows as $g\,m_\nu/M$.
-A scalar has no longitudinal mode, so its limit depends on $g$ alone, from $10^{-9}$ to about $10^{-3}$~eV; below $10^{-9}$~eV, we do not model the field that the relics source.
-For the vector, and for the scalar with Dirac neutrinos, a coupling equal for every flavor stays diagonal in the mass basis and causes no decays.
-The regions at light masses then shrink to the largest couplings.
-The Majorana scalar couples through $U^T U$, which is not diagonal, so its decays remain.
+For a scalar coupled to one flavor, the decays set the limit too, but their rate does not depend on $M$, since a scalar has no longitudinal mode.
+Its limit depends on $g$ alone from $10^{-9}$ to about $10^{-3}$~eV.
+Below $10^{-9}$~eV, we do not model the field that the relics source.
 
-At MeV masses, resonant absorption on the relic neutrinos carves dips, as for the dark portal.
-The existing bounds, drawn for the scalar with Majorana neutrinos~\cite{Blinov:2019gcj, Brdar:2020nbj, Berryman:2022hds}, are stronger than ours at every mass for the scalar coupled to $\nu_e$.
-For those coupled to $\nu_\mu$ and to all flavors, they are stronger except in some dips between 1 and 4~MeV.
-For $\nu_\tau$, our limits reach lower couplings from about 1~keV to 4~MeV, although big-bang nucleosynthesis excludes mediators below 2.3~MeV in a standard cosmology~\cite{Blinov:2019gcj} (1.3~MeV if strong neutrino self-interactions change the baryon density inferred from the CMB).
+For the vector, and for the scalar with Dirac neutrinos, a coupling equal for every flavor stays diagonal in the mass basis and causes no decays.
+These models then have no limit below about $10^{-3}$~eV (\figu{si}, bottom row).
+The Majorana scalar couples through $U^T U$, which is not diagonal, so its decays remain.
+Wherever decays set our limits, the CMB bound on the neutrino lifetime~\cite{Chen:2022idm} is stronger, by at least two orders of magnitude for the scalar and by up to four for the vector (for the scalar coupled to one flavor, it lies below the panels of \figu{si}).
+
+At MeV masses, resonant absorption on the relics produces dips, as for the dark portal.
+With Majorana neutrinos, the laboratory and astrophysical bounds (\tabl{bounds}) match or exceed ours at every mass above 1~keV for the scalar coupled to $\nu_e$.
+They exceed ours for the one coupled to $\nu_\mu$, except in some of the dips.
+For the scalar coupled to $\nu_\tau$ or equally to all flavors, our limits reach lower couplings from 1~keV to 1~MeV and in some of the dips up to 4.2~MeV.
+Above 1~MeV, between the dips, a fit to ultra-high-energy neutrino data and IceCube's starting tracks is stronger for $\nu_\tau$~\cite{He:2025bex}.
+
+In a standard cosmology, these scalars are excluded below 2.3~MeV by big-bang nucleosynthesis~\cite{Blinov:2019gcj} (1.3~MeV if strong neutrino self-interactions change the baryon density inferred from the CMB).
+Nucleosynthesis and the CMB together exclude vectors below 8.3~MeV~\cite{Sabti:2019mhn}.
+In that cosmology, our scalar limits go beyond every bound only in the dip at 4.2~MeV, for $\nu_\mu$, $\nu_\tau$, and all flavors.
 
 Between the dips, the limits at keV to MeV masses rest on our assumption that $\gamma \leq 3$, since the fit can offset the effect of the collisions with a steeper spectrum.
 We tested this in two cases by letting $\gamma$ reach 4 and $\gamma_{\rm low}$ reach 0.1.
@@ -993,7 +1007,7 @@ For the scalar coupled to $\nu_\tau$, with Majorana neutrinos, the limit weakens
 For $L_e - L_\tau$, of the eight masses between 56~keV and 13~MeV at which we set a limit, only the dips at 1.0 and 4.2~MeV keep it.
 We have not tested lighter mediators.
 
-\subsubsection{IceCube's MeV preference, or the discovery case}
+\subsubsection{IceCube's MeV preference}
 \label{sec:preference}
 Present data prefer mediators of 2.4 to 3.2~MeV, whose resonance on the relic $\nu_2$ lies near a deficit in IceCube's measured spectrum at about 300~TeV (Appendix~\ref{app:preference}).
 No preference reaches $3\sigma$ even at its best mass, so present data show no evidence of a new interaction.
@@ -1001,10 +1015,10 @@ The future telescopes would test this preference in every model: their projected
 
 \subsubsection{Future telescopes}
 Figures~\ref{fig:lelalpha}--\ref{fig:si} also show the median limits that eight future telescopes would set after ten years each, if there is no new interaction.
-The gain over present limits, as a median over the masses of each model, is 0.4 to 1.8 orders of magnitude, a factor of 2 to 70.
-Below 1~keV, where decays set most limits, it spans this whole range.
-Above 1~keV, where collisions set them, it is a factor of 2 to 4: away from the resonances, their rates grow as $g^4$, so better data lower the excluded coupling only slowly.
-At the resonances, the gain reaches 3.4 orders of magnitude.
+The gain over present limits, as a median over the masses of each model, is a factor of 2 to 70.
+Where collisions set the limits, above about 0.05~eV and away from the resonances, it is only a factor of 2 to 3.
+The rate of these collisions grows as $g^4$, so better data lower the disfavored coupling only slowly.
+At the resonances, it reaches three orders of magnitude.
 
 \subsubsection{Comparison with earlier work}
 For $L_e - L_\alpha$, \Refs~\cite{Bustamante:2018mzu, Agarwalla:2023sng} evaluated the potential at the detector and applied it along the whole trip.
@@ -1040,12 +1054,12 @@ We have fit the resulting fluxes to IceCube's flavor composition and spectrum.
 
 Present IceCube data do not significantly favor any of the new interactions.
 Their strongest preference, for a mediator with an MeV mass, is below $3\sigma$.
-\textbf{Today, IceCube's data limit the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and the $L_e - L_\tau$ boson lighter than $10^{-22}$~eV more strongly than any bound but the CMB bound on the neutrino lifetime, which assumes a standard cosmology.}
-A scalar coupled only to $\nu_\tau$ is also limited more strongly than in the laboratory, from 1~keV to 4~MeV.
-So are scalars coupled to $\nu_\mu$ or to all flavors, in some of the dips that absorption carves between 1 and 4~MeV.
+\textbf{Today, IceCube's data limit the $L_e - L_\mu$ boson lighter than $10^{-24}$~eV and the $L_e - L_\tau$ boson lighter than $10^{-19}$~eV more strongly than any bound but the CMB bound on the neutrino lifetime, which assumes a standard cosmology.}
+A scalar coupled only to $\nu_\tau$, or equally to all flavors, is also limited more strongly than by laboratory and astrophysical bounds, from 1~keV to 1~MeV.
+So is a scalar coupled to $\nu_\mu$, in some of the dips that absorption produces between 1 and 4.2~MeV.
 Below 2.3~MeV, big-bang nucleosynthesis excludes these scalars in a standard cosmology.
-Wherever else we can compare, existing bounds remain stronger.
-For the dark portal, the CMB bound on the neutrino lifetime is stronger where decays occur.
+Wherever else we can compare, existing bounds, cosmological ones included, remain stronger.
+For the dark portal and secret interactions, the CMB bound on the neutrino lifetime is stronger where decays occur.
 
 Our limits fix the mixing parameters at their best fit, place the relic neutrinos at their cosmological density everywhere, and assume a source flavor composition that does not vary with energy.
 Varying the mixing parameters barely changes the limits (Sec.~\ref{sec:data}).
@@ -1065,6 +1079,7 @@ The calculation is not tied to these three families: any new physics that change
 MB is supported by {\sc Villum Fonden} under project no.~29388.
 MP is supported by the Czech Science Foundation (GAČR), project no.~24-12702S.
 SD is supported by the U.S. Department of Energy Grant \mbox{DE-SC-0010113}.
+SKA acknowledges financial support from the Department of Atomic Energy (DAE), Government of India, under Project Identification no.~RIO~4004.
 This work used the Tycho supercomputer hosted at the SCIENCE High Performance Computing Center at the University of Copenhagen.
 During the preparation of this work, the authors used Claude for research assistance in code development, numerical auditing, figure preparation, and editorial revision.
 All scientific judgments, validation decisions, and responsibility for the manuscript remain with the authors.
@@ -1489,57 +1504,154 @@ Its mediator is also a gauge boson, whose limits at MeV masses come from resonan
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{table*}[t]
- \caption{\textbf{\textit{Existing bounds shown in gray in Figs.~\ref{fig:lelalpha}, \ref{fig:dp}, and~\ref{fig:si}.}} For secret interactions, the bounds are on a scalar mediator and Majorana neutrinos, on the coupling of each panel of \figu{si} unless the row names one. ``Not stated'' marks a confidence level that the source does not give. See Appendix~\ref{app:bounds} for how each bound was obtained.}
+ \caption{\textbf{\textit{Existing bounds shown in Figs.~\ref{fig:lelalpha}, \ref{fig:dp}, \ref{fig:si}, \ref{fig:bounds_lelalpha}, and~\ref{fig:bounds_si}.}} The CMB bound on the neutrino lifetime is dotted and the earlier estimate dashed; in Figs.~\ref{fig:lelalpha}, \ref{fig:dp}, and~\ref{fig:si}, the other bounds are in gray. For secret interactions, parentheses name the panels of \figu{si} where a bound applies. ``Not stated'' marks a source that gives no confidence level.}
  \label{tab:bounds}
  \begin{ruledtabular}
- \begin{tabular}{>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}}
+ \begin{tabular}{>{\raggedright\arraybackslash}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}}
  Bound & Source & Confidence level \\
  \hline
  \multicolumn{3}{l}{\textit{$L_e - L_\mu$ and $L_e - L_\tau$}} \\
  Oscillations, global fit & \cite{Coloma:2020gfv} & $2\sigma$ \\
- Atmospheric neutrinos in IceCube DeepCore & \cite{Garg:2026gwx, Cardenas:2026vop} & 90\% \\
+ Atmospheric neutrinos in IceCube DeepCore & \cite{Cardenas:2026vop} & 90\% \\
+ Atmospheric neutrinos in IceCube DeepCore, potential at the detector (not drawn) & \cite{Garg:2026gwx} & 90\% \\
  Fifth-force searches, equivalence-principle tests & Recast in \Ref~\cite{Coloma:2020gfv} & As in the recast searches \\
  Planetary precession & \cite{KumarPoddar:2020kdz} & Not stated \\
  Black-hole superradiance (mass ranges) & \cite{Baryakhtar:2017ngi} & --- \\
  Meson decays; $0\nu\beta\beta$ with emission of the mediator; BBN and supernovae; decay of solar neutrinos & \cite{Dror:2020fbh} & Not stated \\
  White-dwarf cooling; matter effects in Super-Kamiokande & \cite{Bauer:2018onh} & Not stated \\
+ Cooling of the Sun, red giants, and horizontal-branch stars & \cite{Li:2023vpv} & Energy-loss criterion \\
+ Scattering of solar neutrinos on electrons in Borexino & \cite{Coloma:2022umy} & 90\% \\
  Laboratory searches & DarkCast~\cite{Ilten:2018crw, Baruch:2022esd} & As in each search \\
- CMB, neutrino lifetime & \cite{Escudero:2019gfk}, with our decay rates & 95\% \\
+ CMB, neutrino lifetime & \cite{Chen:2022idm}, with our decay rates & 95\% \\
  High-energy flavor composition, earlier estimate & \cite{Agarwalla:2023sng} & 95\% \\
  \hline
  \multicolumn{3}{l}{\textit{Dark portal}} \\
- CMB, neutrino lifetime & \cite{Escudero:2019gfk}, with our decay rates & 95\% \\
+ CMB, neutrino lifetime & \cite{Chen:2022idm}, with our decay rates & 95\% \\
+ BBN and Planck, $M < 8.3$~MeV, in equilibrium & \cite{Sabti:2019mhn} & 95.4\% \\
  \hline
  \multicolumn{3}{l}{\textit{Secret interactions}} \\
- Laboratory & \cite{Blinov:2019gcj} & Not stated \\
- $Z$ invisible width; $\tau$ decays & \cite{Brdar:2020nbj} & $3\sigma$ \\
- BBN, excluding $M < 2.3$~MeV in a standard cosmology & \cite{Blinov:2019gcj} & 95\% \\
- $0\nu\beta\beta$ with emission of the mediator ($G_{ee}$) & \cite{Berryman:2022hds}, from \Ref~\cite{Brune:2018sab} & As in the source \\
- IceCube HESE, 7.5~yr ($G_{\tau\tau}$) & \cite{Esteban:2021tub} & As in the source \\
- SN 1987A, propagation and core (equal $G_{\alpha\alpha}$) & \cite{Shalgar:2019rqe, Kolb:1987qy} & As in the sources \\
- CMB; TXS 0506+056 (equal $G_{\alpha\alpha}$) & \cite{Archidiacono:2013dua, Kelly:2018tyg} & As in the sources \\
- IceCube HESE, 6~yr (equal $G_{\alpha\alpha}$) & \cite{Bustamante:2020mep} & As in the source \\
+ Laboratory (scalar, Majorana) & \cite{Blinov:2019gcj} & Not stated \\
+ $Z$ invisible width; $\tau$ decays (scalar, Majorana) & \cite{Brdar:2020nbj} & $3\sigma$ \\
+ $0\nu\beta\beta$ with emission of the mediator (scalar, Majorana, $\nu_e$) & \cite{Berryman:2022hds}, from \Ref~\cite{Brune:2018sab} & As in the source \\
+ $Z$ invisible width (vector, all flavors) & \cite{Laha:2013xua} & 90\% \\
+ SN 1987A, decays of the emitted mediators (scalar, Majorana) & \cite{Fiorillo:2022cdq, Akita:2023iwq} & 95\% \\
+ SN 1987A, propagation and core (scalar, Majorana, all flavors) & \cite{Shalgar:2019rqe, Kolb:1987qy} & As in the sources \\
+ IceCube HESE, 7.5~yr (scalar, Majorana, $\nu_\tau$) & \cite{Esteban:2021tub} & As in the source \\
+ Ultra-high-energy neutrinos and IceCube starting tracks (scalar, Majorana, $\nu_\tau$) & \cite{He:2025bex} & 95\% \\
+ IceCube point sources (scalar, Majorana, $\nu_\tau$) & \cite{Franklin:2024amy} & $2\sigma$ \\
+ IceCube HESE, 6~yr; TXS 0506+056 (scalar, Majorana, all flavors) & \cite{Bustamante:2020mep, Kelly:2018tyg} & As in the sources \\
+ BBN, $M < 2.3$~MeV, in equilibrium (scalar, Majorana) & \cite{Blinov:2019gcj} & 95\% \\
+ BBN and Planck, $M < 8.3$~MeV, in equilibrium (vector) & \cite{Sabti:2019mhn} & 95.4\% \\
+ Planck, $N_{\rm eff}$ (all flavors; scalar, Majorana, and vector) & \cite{Li:2023puz} & $2\sigma$ \\
+ Planck, eV-scale mediators (all flavors) & \cite{Sandner:2023ptm} & $3\sigma$ \\
+ Planck, free streaming (scalar, Majorana, all flavors) & \cite{Venzor:2022hql, Forastieri:2019cuf} & 95\% \\
+ CMB (scalar, Majorana, all flavors) & \cite{Archidiacono:2013dua} & As in the source \\
+ Planck, right-handed neutrinos, $M > 100$~MeV (scalar, Dirac) & \cite{Luo:2020fdt} & $2\sigma$ \\
+ CMB, neutrino lifetime & \cite{Chen:2022idm}, with our decay rates & 95\% \\
  \end{tabular}
  \end{ruledtabular}
 \end{table*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\tabl{bounds} lists the existing bounds of Figs.~\ref{fig:lelalpha}, \ref{fig:dp}, and~\ref{fig:si}, with their sources and confidence levels.
+\tabl{bounds} lists the existing bounds that we show in Figs.~\ref{fig:lelalpha}, \ref{fig:dp}, and~\ref{fig:si}, with their sources and confidence levels.
 We read most of them from the curves stored in the PDF files of their sources, with the axes calibrated on their tick marks.
-We trace the bound of \Ref~\cite{Garg:2026gwx} from the image of its figure instead, and take that of \Ref~\cite{Cardenas:2026vop} from its data release.
+We trace the bounds of \Refs~\cite{Fiorillo:2022cdq, Akita:2023iwq} from the images of their figures instead, and take that of \Ref~\cite{Cardenas:2026vop} from its data release.
+Only the cosmological bounds assume a standard cosmology.
 Each bound keeps the confidence level of its source.
-These levels differ from one bound to the next and are not always stated, so we show the bounds for orientation only and do not combine them with ours.
+These levels differ and are not always stated, so we show the bounds for orientation only and do not combine them with ours.
 
-We express every bound in terms of our couplings.
-For $L_e - L_\alpha$, the couplings of \Refs~\cite{Coloma:2020gfv, Dror:2020fbh, Bauer:2018onh, Garg:2026gwx, Cardenas:2026vop} equal our~$g'$.
-For secret interactions, those of \Refs~\cite{Blinov:2019gcj, Brdar:2020nbj} equal our $G_{\alpha\beta}$.
-The compilation of \Ref~\cite{Berryman:2022hds} does not state its normalization; its laboratory bounds on $G_{ee}$ and $G_{\mu\mu}$ coincide with those of \Ref~\cite{Blinov:2019gcj} to within 0.05 in $\log_{10} G_{\alpha\beta}$, so we take it to be the same.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t!]
+ \centering
+ \includegraphics[width=\textwidth]{figures/existing_bounds_lelalpha.pdf}
+ \caption{\textbf{\textit{Existing bounds on $L_e - L_\alpha$, one by one.}} The bounds of \figu{lelalpha}, each drawn on its own. Each excludes the couplings above its line, or inside its closed outline. Our limit is from present data, with the flavor composition at the sources fitted. \textit{Right:} masses above $10^{-5}$~eV, enlarged. See Appendix~\ref{app:bounds} and \tabl{bounds} for the sources.}
+ \label{fig:bounds_lelalpha}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-We compute two bounds ourselves.
-First, we obtain the laboratory bounds on $L_e - L_\alpha$ with DarkCast~\cite{Ilten:2018crw, Baruch:2022esd}, which recasts the limits of searches for dark photons, and of other laboratory measurements, into other models; its coupling equals our $g'$.
-Second, we derive a bound from the CMB limit on the lifetime of a neutrino that decays into a lighter one and a massless scalar, $\tau_i > 1.3 \times 10^9~{\rm s}\, (m_i / 0.05~{\rm eV})^3$ at 95\%~C.L., from the Planck 2018 data~\cite{Escudero:2019gfk}.
-We impose it on the vacuum decay rates of Appendix~\ref{app:decay} for the vectors of $L_e - L_\alpha$ and of the dark portal, at every mass that the decay allows; this extends the limit, derived for a massless scalar, to massive vectors.
-At each mediator mass, we take the most constraining neutrino state, then the weakest of these bounds over lightest neutrino masses from $10^{-6}$ to 0.1~eV.
+\subsubsection{$L_e - L_\alpha$}
+
+Figure~\ref{fig:bounds_lelalpha} shows each bound on $L_e - L_\alpha$ on its own, colored by kind.
+The laboratory bounds, from experiments on Earth, come from oscillation data~\cite{Coloma:2020gfv}, atmospheric neutrinos in DeepCore~\cite{Cardenas:2026vop}, Super-Kamiokande~\cite{Bauer:2018onh}, Borexino~\cite{Coloma:2022umy}, fifth-force searches and tests of the equivalence principle~\cite{Coloma:2020gfv}, and the searches that DarkCast recasts~\cite{Ilten:2018crw, Baruch:2022esd}.
+Those of \Ref~\cite{Dror:2020fbh} use the longitudinal mode of the boson, which meson decays, $0\nu\beta\beta$, big-bang nucleosynthesis, supernovae, and solar neutrinos would emit.
+The astrophysical bounds come from the cooling of the Sun, of horizontal-branch stars, and of red giants~\cite{Li:2023vpv}, from that of white dwarfs~\cite{Bauer:2018onh}, and from planetary precession~\cite{KumarPoddar:2020kdz}.
+
+For $L_e - L_\alpha$, the couplings of \Refs~\cite{Coloma:2020gfv, Dror:2020fbh, Bauer:2018onh, Garg:2026gwx, Cardenas:2026vop, Li:2023vpv, Coloma:2022umy} equal our~$g'$.
+We obtain the laboratory bounds with DarkCast~\cite{Ilten:2018crw, Baruch:2022esd}, which recasts the limits of searches for dark photons, and of other laboratory measurements, into other models; its coupling equals our $g'$.
+Above 1~GeV, the largest mass in our figures, these bounds continue up to 200~GeV.
+\Ref~\cite{Kaplan:2024ydw} bounds long-range forces between neutrinos with cosmic structures, but only for a scalar mediator, so it does not apply to this vector.
+We do not draw the DeepCore bound of \Ref~\cite{Garg:2026gwx}, which takes the potential at the detector.
+
+We also derive a bound from the CMB on the lifetime of a neutrino that decays into a lighter one and a massless boson.
+Such decays, with their inverse decays, damp the anisotropic stress of the neutrinos before recombination~\cite{Barenboim:2020vrr}.
+Planck 2018 data require, at 95\%~C.L., a rest-frame lifetime $\tau_{ij} > 1.2 \times 10^6~{\rm s}\, F(0.12\, m_i / 0.05~{\rm eV})\, \Phi(m_j / m_i)\, (m_i / 0.05~{\rm eV})^5$ for the channel $\nu_i \to \nu_j$, with $F$ and $\Phi$ given in Eqs.~(15) and~(17) of \Ref~\cite{Chen:2022idm}.
+This limit supersedes the stronger one of \Ref~\cite{Escudero:2019gfk}, which assumed a faster damping.
+It holds for a boson of any spin, so we impose it, channel by channel, on the vacuum decay rates of Appendix~\ref{app:decay} for the mediators of all three families, at every mass that the decay allows.
+This extends the limit from massless bosons to massive ones.
+At each mediator mass, we take the most constraining channel, then the weakest bound over lightest neutrino masses from $10^{-6}$ to 0.03~eV, the largest that the Planck limit on $\Sigma m_\nu$ allows (\tabl{params}).
+
+\subsubsection{Dark portal}
+
+Two bounds apply to the dark portal (\figu{dp}).
+The first is the CMB bound on the neutrino lifetime, which we compute from the decay rates of $Z_D$ as above.
+The second comes from big-bang nucleosynthesis and the CMB: a $Z_D$ lighter than 8.3~MeV that reaches equilibrium with the neutrinos before they decouple, at a temperature $T \approx 2$~MeV, adds too much radiation~\cite{Sabti:2019mhn}.
+Equilibrium needs a large enough coupling, which \Ref~\cite{Sabti:2019mhn} does not compute.
+We estimate it by requiring that inverse decays, $\nu\bar\nu \to Z_D$, or pair production, $\nu\bar\nu \to Z_D Z_D$, be faster than the expansion of the Universe at $T = 2$~MeV, and draw the bound above ten times that coupling.
+For a vector coupled equally to all flavors, \Ref~\cite{Huang:2017egl} finds that nucleosynthesis fails above couplings of the same order.
+
+The invisible width of the $Z$ boson bounds the coupling of a vector to neutrinos through $Z \to \nu\bar\nu Z_D$~\cite{Laha:2013xua}, but only above the couplings of \figu{dp}.
+Three other bounds do not apply to the dark portal as we define it.
+\Ref~\cite{Kolb:1987qy} assumes a coupling equal for all flavors and massless relic neutrinos.
+\Refs~\cite{Kelly:2020pcy, Bakhti:2017jhm} need the dark neutrino to be heavier than the decaying meson or Higgs boson, a mass that our model leaves free.
+\Ref~\cite{Sandner:2023ptm} assumes the same coupling for every mass state, while our coupling, through a single flavor, also links different mass states.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t!]
+ \centering
+ \includegraphics[width=\textwidth]{figures/existing_bounds_si.pdf}
+ \caption{\textbf{\textit{Existing bounds on secret interactions, one by one.}} The panels of \figu{si} that hold more than one bound, each bound drawn on its own. Each excludes the couplings above its line, or inside its closed outline. Where several lines of one kind run close together, one label names their kind; \tabl{bounds} lists their sources. Our limit is from present data, with the flavor composition at the sources fitted. See Appendix~\ref{app:bounds} for details.}
+ \label{fig:bounds_si}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Secret interactions}
+
+Figure~\ref{fig:bounds_si} shows, one by one, the bounds in the panels of \figu{si} that hold more than one.
+The other panels hold a single bound besides the CMB bound on the neutrino lifetime.
+The laboratory bounds come from meson, $\tau$, and $Z$ decays~\cite{Blinov:2019gcj, Brdar:2020nbj}, from $0\nu\beta\beta$ with emission of the mediator~\cite{Brune:2018sab}, and from the invisible width of the $Z$ boson~\cite{Laha:2013xua}.
+The last one holds for a vector coupled to all three flavors, so we draw it only for that coupling.
+EXO-200's later limit on $0\nu\beta\beta$ with emission of a massless mediator~\cite{Kharusi:2021jez} lies about two times below the one we draw, which changes nothing for $\nu_e$.
+
+The astrophysical bounds come from SN 1987A and from high-energy neutrinos.
+SN 1987A bounds the mediators that its core would emit and that would decay into neutrinos more energetic than those observed~\cite{Fiorillo:2022cdq, Akita:2023iwq}.
+It also bounds the scatterings of its neutrinos on the relic ones during their propagation~\cite{Kolb:1987qy, Shalgar:2019rqe}, and the interactions among neutrinos in its core~\cite{Shalgar:2019rqe}.
+High-energy neutrinos bound the coupling through their collisions with the relic neutrinos: IceCube's HESE events~\cite{Esteban:2021tub, Bustamante:2020mep}, ultra-high-energy data together with IceCube's starting tracks~\cite{He:2025bex}, point sources~\cite{Franklin:2024amy}, and TXS 0506+056~\cite{Kelly:2018tyg}.
+The bound from the neutrinos of NGC 1068~\cite{Hyde:2023eph} is weaker than ours, so we do not draw it.
+
+Big-bang nucleosynthesis excludes a scalar with Majorana neutrinos lighter than 2.3~MeV~\cite{Blinov:2019gcj} and, with the CMB, a vector lighter than 8.3~MeV~\cite{Sabti:2019mhn}, if they reach equilibrium with the neutrinos.
+We draw both above ten times the coupling that we estimate for the dark portal.
+Planck data exclude mediators produced from the neutrinos after they decouple, which add radiation~\cite{Li:2023puz}, eV-scale mediators that reach equilibrium near recombination~\cite{Sandner:2023ptm}, and a scalar lighter than about $10^{-3}$~eV that keeps the neutrinos from streaming freely~\cite{Venzor:2022hql, Forastieri:2019cuf}.
+We also show an earlier bound from the CMB~\cite{Archidiacono:2013dua}.
+
+For the scalar with Dirac neutrinos, Planck limits the radiation that the right-handed neutrinos created by the scalar would add.
+\Ref~\cite{Luo:2020fdt} computes this bound from 100~MeV up.
+A lighter scalar in equilibrium would create them too, so a standard cosmology likely excludes these couplings at lower masses as well.
+We found no calculation of this bound below 100~MeV.
+
+The couplings of \Refs~\cite{Blinov:2019gcj, Brdar:2020nbj, Esteban:2021tub, He:2025bex, Franklin:2024amy, Fiorillo:2022cdq, Akita:2023iwq, Laha:2013xua, Luo:2020fdt} equal our $G_{\alpha\beta}$.
+Those of \Refs~\cite{Li:2023puz, Hyde:2023eph} for the scalar are half of ours.
+\Ref~\cite{Sandner:2023ptm} normalizes its coupling differently for Majorana and Dirac neutrinos, which we convert to ours.
+\Ref~\cite{Venzor:2022hql} bounds an effective coupling, $g_{\rm eff} = 0.30\, G$ for Majorana neutrinos~\cite{Forastieri:2019cuf}.
+The compilation of \Ref~\cite{Berryman:2022hds} does not state its normalization; its laboratory bounds on $G_{ee}$ and $G_{\mu\mu}$ coincide with those of \Ref~\cite{Blinov:2019gcj} to within 0.05 in $\log_{10} G_{\alpha\beta}$, so we take its normalization to be the same as ours.
+
+We leave out five more bounds.
+A vector coupled to neutrinos alone would be emitted through its longitudinal mode in $W \to \ell \nu V$ decays, at a rate enhanced by $(m_W/M)^2$~\cite{Dror:2017nsg}.
+That bound assumes that the coupling holds up to the $W$ mass.
+At our limits, the coupling breaks perturbative unitarity below about 1~GeV.
+The bound of \Ref~\cite{Foroughi-Abari:2025mhj} on a scalar coupled to $\nu_\tau$ needs a heavy scalar triplet, which our model does not have.
+\Ref~\cite{Luo:2020sho} treats only contact interactions, valid for mediators far heavier than ours.
+\Refs~\cite{Noriega:2025ulc, Kaplan:2024ydw} bound couplings far below the axes of \figu{si}.
+Above 1~GeV, the $Z$-width bounds on the scalar continue up to 5 to 50~GeV, depending on the flavor~\cite{Brdar:2020nbj}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,75 @@
+# Li & Xu, arXiv:2304.12907 (Li:2023vpv), Fig. 4, Le - Lmu(tau) panel; curve: the WEAKER (upper) edge of the orange 'HB' band (path 156; the shaded region starts there); horizontal-branch core energy loss below 10 erg/g/s for T in [0.6, 1.2]e8 K, rho in [10^3.6, 10^4.2] g/cm^3
+# C.L.: not a statistical C.L. (energy-loss criterion; the band's weaker edge taken, conservative)
+# coupling convention: g_{Z'} with (kappa, kappa_n) = (1, 0) for L_e - L_mu(tau), Eq. (4.5): Z' couples to the electron with g_{Z'} and not to protons or neutrons = our g' (overall sign irrelevant, rates ~ g^2); loop-induced kinetic mixing neglected (it would move kappa to 0.992 / 0.987, Eq. (4.5) text); L_e - L_mu and L_e - L_tau treated as one model, so one curve serves both
+# excluded side: above the curve
+# method: vector paths extracted with PyMuPDF (page 13, Fig. 4 lower-right panel 'Le - Lmu(tau)'); axes calibrated on the drawn ticks (m_Z' 1e-4..1e6 eV at x = 331.12..498.12 pt, g 1e-16..1e-6 at y = 429.25..286.0 pt); clipped to the plotted frame; check: the solar curve gives 10^-10.41 = 3.9e-11 at m_Z' = 1e-2 eV, the value the text quotes for m_Z' < 10 keV
+# columns: log10(M/eV)  log10(g')
+-4.00026	-10.66867
+-3.70026	-10.66867
+-3.40025	-10.66867
+-3.10024	-10.66867
+-2.80024	-10.66867
+-2.50023	-10.66867
+-2.20023	-10.66867
+-1.90022	-10.66867
+-1.60021	-10.66866
+-1.30021	-10.66866
+-1.00020	-10.66867
+-0.90020	-10.66869
+-0.69520	-10.66884
+-0.49019	-10.66991
+-0.28519	-10.67696
+-0.08019	-10.71879
+0.12482	-10.86557
+0.32982	-10.93228
+0.53483	-11.04128
+0.73983	-11.28434
+0.94483	-11.65282
+1.14984	-12.05571
+1.35484	-12.46337
+1.55985	-12.86499
+1.76485	-13.23237
+1.96985	-13.51636
+2.17486	-13.72465
+2.37986	-13.89370
+2.58487	-14.04864
+2.78987	-14.21067
+2.99487	-14.38432
+3.19988	-14.56055
+3.49988	-13.99722
+3.54988	-13.95656
+3.59988	-13.91917
+3.64988	-13.88347
+3.69989	-13.84848
+3.74989	-13.81349
+3.79989	-13.77798
+3.84989	-13.74155
+3.89989	-13.70391
+3.94989	-13.66480
+3.99989	-13.62397
+4.04989	-13.58115
+4.09989	-13.53596
+4.14989	-13.48790
+4.19990	-13.43629
+4.24990	-13.38022
+4.29990	-13.31852
+4.34990	-13.24979
+4.39990	-13.17235
+4.44990	-13.08430
+4.49990	-12.98355
+4.54990	-12.86778
+4.59990	-12.73445
+4.64990	-12.58083
+4.69990	-12.40393
+4.74991	-12.20045
+4.79991	-11.96693
+4.84991	-11.69897
+4.89991	-11.39254
+4.94991	-11.04257
+4.99991	-10.64358
+5.04991	-10.18940
+5.09991	-9.67319
+5.14991	-9.08723
+5.19991	-8.42294
+5.24991	-7.67064
+5.29992	-6.81954

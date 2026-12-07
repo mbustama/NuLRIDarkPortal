@@ -1,0 +1,51 @@
+# He, Liu, Wang & Zhong, arXiv:2504.20163, Fig. 2, orange region 'UHE+ESTES' (lower edge), g_tautau, 95% (Bayesian), Sum m_nu = 0.1 eV
+# coupling: -(1/2) g nubar nu phi (Majorana) = our G; their gray 'IceCube HESE' copy of Esteban:2021tub matches ours within 0.04 dex
+# method: vector paths (PyMuPDF), axes calibrated on the PDF tick labels; frame 1..1000 MeV; excluded side: above; 1-1.42 MeV added 2026-12-07 from the region's path (page 5, drawing 1), frame edge at 1 MeV
+# columns: log10(M/eV)  log10(G), our coupling (scalar -kappa phi G nubar nu, kappa = 1/2 Majorana, 1 Dirac; vector -V G nubar gamma P_L nu)
+6.0000 -2.2507
+6.1406 -2.2507
+6.1530 -2.2380
+6.2170 -2.2090
+6.2560 -2.1800
+6.3080 -2.1520
+6.3590 -2.0940
+6.4110 -2.0090
+6.4490 -1.9230
+6.6170 -1.5790
+6.7720 -1.2070
+6.8360 -1.0350
+6.8750 -1.0070
+6.9260 -0.9210
+6.9650 -0.8630
+7.0040 -0.8350
+7.0550 -0.7780
+7.1070 -0.7200
+7.1580 -0.6920
+7.2100 -0.6630
+7.2490 -0.6340
+7.3130 -0.6340
+7.5710 -0.6340
+7.6350 -0.6340
+7.6740 -0.6630
+7.7250 -0.7200
+7.7770 -0.7490
+7.8160 -0.7780
+7.8540 -0.8060
+7.9060 -0.8350
+7.9450 -0.8630
+8.1120 -0.8630
+8.1640 -0.8350
+8.2150 -0.8060
+8.2670 -0.7490
+8.3180 -0.7200
+8.3700 -0.6920
+8.4220 -0.6630
+8.4730 -0.6060
+8.5250 -0.5770
+8.5760 -0.5480
+8.6150 -0.5200
+8.6660 -0.5200
+8.6920 -0.4910
+8.7570 -0.4910
+8.8730 -0.4630
+8.8980 -0.4340

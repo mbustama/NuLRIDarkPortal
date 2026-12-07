@@ -1,0 +1,61 @@
+# Li & Xu, arXiv:2304.12907 (Li:2023vpv), Fig. 4, Le - Lmu(tau) panel; curve: blue line 'solar' (path 142), lower edge of the shaded region; solar energy loss to Z' below 10% of the solar luminosity (Eq. 3.20 and text)
+# C.L.: not a statistical C.L. (energy-loss criterion)
+# coupling convention: g_{Z'} with (kappa, kappa_n) = (1, 0) for L_e - L_mu(tau), Eq. (4.5): Z' couples to the electron with g_{Z'} and not to protons or neutrons = our g' (overall sign irrelevant, rates ~ g^2); loop-induced kinetic mixing neglected (it would move kappa to 0.992 / 0.987, Eq. (4.5) text); L_e - L_mu and L_e - L_tau treated as one model, so one curve serves both
+# excluded side: above the curve
+# method: vector paths extracted with PyMuPDF (page 13, Fig. 4 lower-right panel 'Le - Lmu(tau)'); axes calibrated on the drawn ticks (m_Z' 1e-4..1e6 eV at x = 331.12..498.12 pt, g 1e-16..1e-6 at y = 429.25..286.0 pt); clipped to the plotted frame; check: the solar curve gives 10^-10.41 = 3.9e-11 at m_Z' = 1e-2 eV, the value the text quotes for m_Z' < 10 keV
+# columns: log10(M/eV)  log10(g')
+-4.00026	-10.41202
+-3.77026	-10.41202
+-3.54025	-10.41202
+-3.31025	-10.41202
+-3.08024	-10.41202
+-2.85024	-10.41202
+-2.62023	-10.41202
+-2.39023	-10.41206
+-2.16023	-10.41241
+-1.93022	-10.41530
+-1.70022	-10.43742
+-1.47021	-10.55688
+-1.24021	-10.83886
+-1.01020	-11.16866
+-0.78020	-11.47884
+-0.55020	-11.76838
+-0.32019	-12.04623
+-0.09019	-12.31847
+0.13982	-12.58379
+0.36982	-12.82996
+0.59983	-13.03918
+0.62983	-13.06337
+0.73833	-13.14716
+0.84683	-13.26171
+0.95533	-13.38755
+1.06384	-13.63676
+1.17234	-13.78100
+1.28084	-13.94895
+1.38934	-14.07499
+1.49784	-14.23333
+1.60635	-14.34295
+1.71485	-14.48088
+1.82335	-14.61383
+1.93185	-14.74355
+2.04035	-14.87656
+2.14886	-15.01670
+2.25736	-15.14887
+2.36586	-15.22915
+2.47436	-15.15571
+2.58286	-13.81285
+2.69137	-13.67092
+2.79987	-13.58217
+2.89987	-13.50952
+3.03987	-13.40380
+3.17988	-13.28202
+3.31988	-13.13613
+3.45988	-12.96011
+3.59988	-12.74893
+3.73989	-12.49387
+3.87989	-12.17373
+4.01989	-11.74821
+4.15990	-11.15876
+4.29990	-10.32963
+4.43990	-9.16226
+4.57990	-7.52444
