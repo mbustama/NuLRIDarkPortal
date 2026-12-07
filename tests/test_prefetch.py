@@ -111,3 +111,35 @@ def test_global_fit_with_parallel_runs(tmp_path, monkeypatch):
     r1 = scans.global_fit(cfg, None, workers=1, log=lambda *a: None)
     r2 = scans.global_fit(cfg, None, workers=2, log=lambda *a: None)
     assert r1["chi2"] == r2["chi2"] and r1["values"] == r2["values"] and r1["nfev"] == r2["nfev"]
+
+
+@pytest.mark.slow
+def test_plane_with_parallel_runs(monkeypatch):
+    """A plane of the exact profile, one point per chain: the same points with its points one after
+    another and each evaluation's runs in two worker processes (NULRI_SCAN_RUNNERS=1, scans._PointRunners; the centred
+    models get the executor too) as with one point per worker, to 1e-3 in chi^2; and a repair pass runs in that mode."""
+    monkeypatch.delenv("NULRI_FLUX_CACHE", raising=False)
+    from analysis import scans
+    from test_exact_profile import _raw as exact_raw
+    raw = exact_raw()
+    raw["exact_profile"] = dict(raw.get("exact_profile") or {}, chain_length=1)
+    cfg = config_mod.from_dict(raw)
+    best = {p.name: p.start for p in cfg.parameters}
+    xs, ys = np.array([1e-13, 1e-12]), np.array([1e-31, 1e-30])
+    centre = (1.0 / 3.0, 2.0 / 3.0)
+
+    def run(flag, passes):
+        monkeypatch.setenv("NULRI_SCAN_RUNNERS", flag)
+        return scans.plane(cfg, "m_Zd_eV", "g_D_eps_trace", xs, ys, best, centre, workers=2, max_passes=passes,
+                           log=lambda *a: None)
+
+    a, b = run("0", 0), run("1", 0)
+    assert len(a.points) == len(b.points) == 4
+    for p, q in zip(a.points, b.points):
+        # equal to ~5e-9 in chi^2 (Tycho 1195124), not bit for bit: the profiler's state carried between points differs
+        # between the two orders; limits need ~1e-2 (his 2026-12-07)
+        assert p["index"] == q["index"] and abs(p["chi2"] - q["chi2"]) < 1e-3
+        assert all(np.isclose(p["values"][k], q["values"][k], rtol=1e-3, atol=1e-9) for k in p["values"])
+    c = run("1", 1)
+    assert c.passes == 1
+    assert all(q["chi2"] <= p["chi2"] for p, q in zip(b.points, c.points))

@@ -265,6 +265,9 @@ class ExactProfiler:
             solver.setdefault(section, {})[key] = sin2_to_deg(c) if n in ALIASES else c
             templates.append(self._fd_template(n, c, central))
         m = self.cfg.model(solver=solver, templates=templates)
+        # the exact model's executor (scans._PointRunners, 2026-12-07): a centred model's runs in parallel too; each
+        # run is sent with its full solver configuration (FlavorModel._run_cfg), the centre's included
+        m.executor = getattr(self.exact_model, "executor", None)
         if reuse is not None:
             # the same base configuration: a run's cache key is the same in both models
             for name in ("_cache", "_sky_cache", "_gal_cache"):
@@ -738,6 +741,10 @@ class ExactProfiler:
         evaluation order (cached, or computed now)."""
         v = {**values, **held}
         out = []
+        if getattr(model, "executor", None) is not None:
+            # in parallel on the workers (scans._PointRunners; 2026-12-07 profile: the global fit's anchor, 9 runs of
+            # ~150 s one after another, took a chain's first 22 min)
+            model.prefetch([(x, t) for x, t in model._evaluation_values(v) if not t])
         for x, templated in model._evaluation_values(v):
             if templated:
                 continue

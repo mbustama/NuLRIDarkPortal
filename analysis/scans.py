@@ -297,6 +297,54 @@ class _Runners:
         self.pool.join()
 
 
+class _PointRunners(_Runners):
+    """A scan's points (chains and repair tasks) one after another in this process, each evaluation's solver runs --
+    every index node of both pieces and the template runs, ~15 per exact-profile centre -- in parallel on the workers
+    (FlavorModel.prefetch: the runs bit for bit those of a worker's calls one by one). Switched on by
+    NULRI_SCAN_RUNNERS=1 (2026-12-07): in the December forecast reruns the last points of a plane, each needing ~200
+    runs of ~150 s, ran one per worker while the other 15 workers of the task waited (7.6-10.6 h per point)."""
+
+    def __enter__(self):
+        super().__enter__()
+        # a run asked for alone is computed here while the workers wait: its numba kernels on every thread of the
+        # allocation (2026-12-07 profile: the Milky Way crossing, prange over its lines of sight, ~130 s of a run on
+        # one thread). The run itself pins numba to its n_cores = 1 (dark_portal_solver); here that pin is raised to
+        # NULRI_SOLO_THREADS (default: numba's pool, NUMBA_NUM_THREADS). Not through n_cores, which would also start
+        # dp_spatial's forked pool for the Earth chords in this threaded process; src/ is untouched (its digest is
+        # in every checkpoint's identity). The workers' runs keep one thread.
+        import dp_core
+        import numba
+        self._pin = dp_core.set_numba_threads
+        solo = int(os.environ.get("NULRI_SOLO_THREADS", numba.config.NUMBA_NUM_THREADS))
+        pin = self._pin
+        dp_core.set_numba_threads = lambda n: pin(max(int(n), solo))
+        pin(solo)
+        _W["exact"] = None
+        if self.cfg.exact is not None:
+            from .exact_profile import ExactProfiler, ExactSettings
+            _W["exact"] = ExactProfiler(self.cfg, objective=_W["objective"],
+                                        settings=ExactSettings.from_dict(self.cfg.exact))
+        return self
+
+    def __exit__(self, *exc):
+        import dp_core
+        dp_core.set_numba_threads = self._pin
+        prof = _W.get("exact")
+        if prof is not None:
+            prof.use(prof.exact_model)
+        super().__exit__(*exc)
+        _W["exact"] = None
+
+    @staticmethod
+    def imap(f, tasks: Iterable):
+        return map(f, tasks)
+
+
+def _point_runners() -> bool:
+    """Whether scans run their points in this process with parallel solver runs (_PointRunners)."""
+    return os.environ.get("NULRI_SCAN_RUNNERS", "0") == "1"
+
+
 def _run_start(task) -> dict:
     """One start of the global fit (no polish)."""
     start, settings = task
@@ -552,7 +600,9 @@ def _scan(cfg: AnalysisConfig, names: List[str], grids: List[np.ndarray], best: 
             todo.append(([(ix, held_of(ix)) for ix in rest], best_start, settings, sink))
     # the repair passes use every worker too (2026-10-20: sized by the chains left, a resumed plane with all its points
     # done ran its repair passes, ~90 core-hours, in this one process)
-    with _Pool(cfg, data_centre, workers if max_passes > 0 else min(workers, max(1, len(todo)))) as pool:
+    serial = _point_runners() and workers > 1
+    with (_PointRunners(cfg, data_centre, workers) if serial else
+          _Pool(cfg, data_centre, workers if max_passes > 0 else min(workers, max(1, len(todo))))) as pool:
         n_done = len(done)
         for recs in pool.imap(_run_chain, todo):
             for r in recs:
