@@ -6,7 +6,7 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[linenumbers, aps, prd, twocolumn, superscriptaddress, floatfix, longbibliography, nofootinbib, bibnotes]{revtex4-2}
+\documentclass[linenumbers, aps, prd, preprintnumbers, twocolumn, superscriptaddress, floatfix, longbibliography, nofootinbib, bibnotes]{revtex4-2}
 
 \pdfoutput=1
 \usepackage{amsmath}
@@ -64,7 +64,9 @@
 \usepackage{array}
 \begin{document}
 
-\title{New interactions of high-energy cosmic neutrinos, from the Hubble scale to Earth\,\href{\repourl}{\faGithub}}
+\preprint{IOP/BBSR/2026-14}
+
+\title{New interactions of high-energy cosmic neutrinos: From the Hubble scale to Earth\,\href{\repourl}{\faGithub}}
 
 \author{Mauricio Bustamante\,\orcidlink{0000-0001-6923-0865}}
 \email{mbustamante@nbi.ku.dk}
@@ -87,15 +89,17 @@
 \date{\today}
 
 \begin{abstract}
-Mediators of new neutrino interactions could act on high-energy astrophysical neutrinos along their trip to Earth, through the potential of ordinary matter, neutrino decays, and collisions with relic neutrinos.
+High-energy astrophysical neutrinos cross cosmological distances to reach Earth.
+On this trip, mediators of new neutrino interactions could act on them through the potential of ordinary matter, neutrino decays, and collisions with relic neutrinos.
 Their effect on the flux at Earth depends on where along the trip they act, and through which process.
 Limits on them need the full transport of the neutrinos, with all three acting together.
-We compute it for three families: the gauge bosons of $L_e - L_\mu$ and $L_e - L_\tau$, a dark gauge boson that reaches neutrinos through their mixing with a dark neutrino, and the scalar or vector of secret neutrino interactions.
+We compute it, including the neutrinos that decays and collisions return at lower energies, for three families: the gauge bosons of $L_e - L_\mu$ and $L_e - L_\tau$, a dark gauge boson that reaches neutrinos through their mixing with a dark neutrino, and the scalar or vector of secret neutrino interactions.
 We fit the fluxes to IceCube's flavor composition and spectrum.
 For the $L_e - L_\mu$ and $L_e - L_\tau$ bosons, an earlier estimate that applied the potential at the detector along the whole trip misplaces the limits by up to 10 orders of magnitude in the coupling, in both directions.
 That estimate found that IceCube could limit these bosons more strongly than existing bounds.
 With the full transport, our 95\%~C.L.\ limits from present IceCube data are weaker than existing bounds at every mass.
 Limits from future neutrino telescopes would also be weaker than existing bounds, unless the flavor composition at the sources is known.
+Across the three families, these telescopes would strengthen our limits by factors of about 2 to 70.
 For a scalar mediator with Majorana neutrinos, coupled to $\nu_\tau$ or equally to all flavors, our limits surpass laboratory and astrophysical bounds from 1~keV to about 1~MeV in mass.
 In a standard cosmology, nucleosynthesis excludes these masses.
 Our limits then go beyond every existing bound only in a dip at a few MeV, where resonant absorption on the relic neutrinos strengthens them.
@@ -124,7 +128,7 @@ Effects that build up over cosmological distances at high energies lie beyond th
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/trip_illustration.pdf}
- \caption{\textbf{\textit{The trip of high-energy astrophysical neutrinos, and what happens along it.}} An artist's rendition, not to scale; each panel zooms in on the next. The panels follow the stages of our calculation: the Universe [\equ{transport}], the Milky Way [\equ{galactic}], and, from the Sun on, the coherent evolution of the flavor [\equ{coherent}]. Which processes act depends on the model and on the mass of the mediator (Sec.~\ref{sec:models}). See Sec.~\ref{sec:trip} for details.}
+ \caption{\textbf{\textit{The trip of high-energy astrophysical neutrinos, and what happens along it.}} An artist's rendition, not to scale. The panels follow the stages of our calculation: the Universe [\equ{transport}], the Milky Way [\equ{galactic}], and, from the Sun on, the coherent evolution of the flavor [\equ{coherent}]. Which processes act depends on the model and on the mass of the mediator (Sec.~\ref{sec:models}). How strongly they act depends on the coupling. Our calculation includes the potentials only for $L_e - L_\alpha$. See Sec.~\ref{sec:trip} for details.}
  \label{fig:schematic}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -200,11 +204,11 @@ Figure~\ref{fig:processes} shows every process that our calculation includes, bu
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/feynman_vertices.pdf}
- \caption{\textbf{\textit{How the mediator of each model couples to neutrinos.}} Each vertex carries the coupling of Eqs.~(\ref{equ:lag_le}) and (\ref{equ:g_dp})--(\ref{equ:lag_v}), written under it. Unlike in \figu{processes}, the lines carry no fermion-flow arrows. For Majorana neutrinos, a scalar vertex joins two neutrinos, so the scalar's absorption in \figu{processes}(b) starts from a relic neutrino, not an antineutrino. See Appendix~\ref{app:vertices} for details.}
+ \caption{\textbf{\textit{How the mediator of each model couples to neutrinos.}} Each vertex carries the coupling of Eqs.~(\ref{equ:lag_le}) and (\ref{equ:g_dp})--(\ref{equ:lag_v}), written under it. The vectors couple to left-handed neutrinos. In $L_e - L_\alpha$, $\alpha$ is $\mu$ or $\tau$. Unlike in \figu{processes}, the lines carry no fermion-flow arrows. For Majorana neutrinos, a scalar vertex joins two neutrinos, so in the fermion-flow convention of \figu{processes} the scalar's absorption in (b) starts from a relic neutrino, not an antineutrino. Both helicities of a relic at rest contribute to it. See Appendix~\ref{app:vertices} for details.}
  \label{fig:vertices}
  \vspace{0.8em}
  \includegraphics[width=\textwidth]{figures/feynman_processes.pdf}
- \caption{\textbf{\textit{The processes of the trip.}} Every process that our calculation includes, built from the vertices of \figu{vertices}. The vector mediator $X$ is $Z'$ for $L_e - L_\alpha$, $Z_D$ for the dark portal, and $V$ for secret interactions; the scalar $\phi$ is that of secret interactions, drawn for Majorana neutrinos. Gray lines are relic neutrinos. Pair production, (e), proceeds also through the diagram with the two mediators exchanged. Only the potential, (a), needs ordinary matter; the collisions, (b)--(e), need the relic neutrinos; the decays, (f) and (g), need neither. See Sec.~\ref{sec:models} for details.}
+ \caption{\textbf{\textit{The processes of the trip.}} Every process that our calculation includes, (a)--(g), built from the vertices of \figu{vertices}. The vector mediator $X$ is $Z'$ for $L_e - L_\alpha$, $Z_D$ for the dark portal, and $V$ for secret interactions; the scalar $\phi$ is that of secret interactions, drawn for Majorana neutrinos. For Dirac neutrinos, its diagrams follow from the vertex of \figu{vertices}, which changes chirality. Gray lines are relic neutrinos. Pair production, (e), proceeds also through the diagram with the two mediators exchanged. The rates of the collisions include the interferences among the $s$, $t$, and $u$ channels (Appendix~\ref{app:si}). Only the potential, (a), needs ordinary matter; the collisions, (b)--(e), need the relic neutrinos; the decays, (f) and (g), need neither. Panel (h) is not a process: it is the coupling $Y_{ij}$ of the longitudinal mode of a vector [\equ{goldstone}], which enters the processes above whenever the vector is longitudinal. See Sec.~\ref{sec:models} for details.}
  \label{fig:processes}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -519,7 +523,7 @@ Absorption, the decays of Majorana neutrinos that flip their helicity, and the d
  \centering
  \includegraphics[width=\textwidth]{figures/secondary_spectra.pdf}
  % notebooks/paper_figures.ipynb, Sec. 11 (analysis/secondary_spectra.py)
- \caption{\textbf{\textit{Energy spectra of the neutrinos that each process returns, for one example of each family.}} For secret interactions, the relic is at rest and the incident energy is 10~PeV. The area under each curve is the number of neutrinos per process. Arrows: scatterings on the relics, which return one neutrino at $x = 1$. In the decays, the mediators take the rest of the energy. Decays and absorption shift the flux to lower energies; decays also produce antineutrinos. See Sec.~\ref{sec:trip} for details.}
+ \caption{\textbf{\textit{Energy spectra of the neutrinos that each process returns, for one example of each family.}} For secret interactions, the relic is at rest and the incident energy is 10~PeV. The area under each curve is the number of neutrinos that one decay or collision of that kind returns, not weighted by its rate. Arrows: scatterings on the relics, which return one neutrino at $x = 1$. In the decays, the mediators take the rest of the energy. Decays and absorption shift the flux to lower energies. With Majorana neutrinos, as in all three examples, decays also produce antineutrinos. See Sec.~\ref{sec:trip} for details.}
  \label{fig:secondaries}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -529,7 +533,7 @@ Absorption, the decays of Majorana neutrinos that flip their helicity, and the d
  \centering
  \includegraphics[width=\textwidth]{figures/mean_free_paths.pdf}
  % notebooks/paper_figures.ipynb, Sec. 12 (analysis/mean_free_paths.py)
- \caption{\textbf{\textit{Mean free paths of high-energy neutrinos at $z = 0$, for the examples of \figu{secondaries}.}} For $L_e - L_\mu$, the scatterings are those of the mediator's longitudinal mode. The arrows are schematic, from the narrow-width approximation to the $s$ channel. Every decay acts within a Hubble length at the energies shown, except that of $\nu_2$ in the dark portal above about 1.5~PeV. The collisions of secret interactions act within it above about 60~TeV. See Sec.~\ref{sec:trip} for details.}
+ \caption{\textbf{\textit{Mean free paths and decay lengths of high-energy neutrinos at $z = 0$, for the examples of \figu{secondaries}.}} For $L_e - L_\mu$, the scatterings are those of the mediator's longitudinal mode. The arrows are schematic, from the narrow-width approximation to the $s$ channel. Every decay acts within a Hubble length at the energies shown, except that of $\nu_2$ in the dark portal above about 1.5~PeV. The collisions of secret interactions act within it above about 60~TeV. See Sec.~\ref{sec:trip} for details.}
  \label{fig:mfp}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -898,7 +902,7 @@ To set upper limits, we follow \Ref~\cite{Cowan:2010js} and test each coupling w
 At each mass, the upper limit is the coupling where $q = 3.84$, the one-parameter 95\%~C.L.\ threshold from Wilks' theorem~\cite{Wilks:1938dza}.
 As $q$ is one-sided, this gives an upper limit at 97.5\%~C.L., so the 95\% that we quote is conservative~\cite{Cowan:2010js}.
 Appendix~\ref{app:coverage} tests this threshold with pseudo-experiments.
-To test for a new interaction, we use the discovery test statistic~\cite{Cowan:2010js}, $q_0 = \Delta\chi^2(M, 0)$, with significance $Z \simeq \sqrt{q_0}$ (Appendix~\ref{app:preference}).
+To test for a new interaction, we use the discovery test statistic~\cite{Cowan:2010js}, $q_0 = \Delta\chi^2(M, 0)$, with local significance $Z \simeq \sqrt{q_0}$ (Appendix~\ref{app:preference}).
 
 We do not use the region beyond perturbative unitarity (Sec.~\ref{sec:models}).
 For the vector mediators of the dark portal and of secret interactions, we also leave out the band from $g_D |U_{\alpha 4}|^2/M$ or $g/M = 10^{-2}$~eV$^{-1}$, respectively, up to that region, where the scatterings of the longitudinal mode, which we do not include (\tabl{terms}), would remove a growing part of the flux.
@@ -1093,6 +1097,12 @@ We have computed their full transport along this trip, with the potential of ord
 We have fit the resulting fluxes to IceCube's flavor composition and spectrum.
 \textbf{Limits from high-energy neutrinos need this full transport: a simplified trip can misplace them by a factor of up to $10^{10}$ in the coupling.}
 
+For $L_e - L_\alpha$, an earlier estimate took the potential everywhere to be the one at the detector~\cite{Agarwalla:2023sng}.
+Above $M \approx 10^{-24}$~eV, its limits are up to 10 orders of magnitude stronger than ours, mostly because the potential is strongest near the Sun and the Earth, where the oscillations have already averaged out.
+Below this mass, they are weaker than ours, since that estimate leaves out the decays and the scatterings on the relics.
+Fitting actual IceCube data instead of a projected measurement accounts for only 1.1 to 1.6 of these orders of magnitude.
+Together, decays and scatterings deplete the flux more than decays alone: scatterings return neutrinos to the heavier states, which then decay again.
+
 Present IceCube data do not significantly favor any of the new interactions.
 Their strongest preference, for a mediator with an MeV mass, is below $3\sigma$.
 \textbf{Today, existing bounds on the $L_e - L_\mu$ and $L_e - L_\tau$ bosons are stronger than the limits from high-energy astrophysical neutrinos at every mass, contrary to earlier claims~\cite{Bustamante:2018mzu, Agarwalla:2023sng}.}
@@ -1104,8 +1114,10 @@ Below 2.3~MeV, big-bang nucleosynthesis excludes these scalars in a standard cos
 Wherever else we can compare, existing bounds, cosmological ones included, remain stronger.
 For the dark portal and secret interactions, the CMB bound on the neutrino lifetime is stronger where decays occur.
 
-Our limits fix the mixing parameters at their best fit, place the relic neutrinos at their cosmological density everywhere, and assume a source flavor composition that does not vary with energy.
+Our limits take the neutrino masses in normal ordering, fix the mixing parameters at their best fit, place the relic neutrinos at their cosmological density everywhere, and assume a source flavor composition that does not vary with energy.
 Varying the mixing parameters barely changes the limits (Sec.~\ref{sec:data}).
+In inverted ordering, the limits that decays set would be one to two orders of magnitude stronger.
+Some of those that resonant absorption sets would weaken or vanish (Sec.~\ref{sec:mass_ordering}).
 Relics clustered in the Milky Way would add collisions only along the last tens of kiloparsecs of a trip of gigaparsecs.
 With a source composition that changes with energy, part of the flavor changes that our limits rest on could come from the sources instead.
 
@@ -1116,6 +1128,7 @@ Techniques under study would separate the flavors better, by measuring the delay
 They could tighten the limits set by the flavor composition, as for our examples of $L_e - L_\mu$ and the dark portal.
 
 The calculation is not tied to these three families: any new physics that changes how neutrinos propagate, through a potential, decays, or collisions, can be tested along the whole trip in the same way.
+With the more precise measurements of future telescopes, smaller changes along the trip will become measurable, so the full transport will matter even more.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1669,7 +1682,7 @@ Three other bounds do not apply to the dark portal as we define it.
 \Ref~\cite{Sandner:2023ptm} assumes the same coupling for every mass state, while our coupling, through a single flavor, also links different mass states.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{figure*}[t!]
+\begin{figure*}[p]
  \centering
  \includegraphics[width=\textwidth]{figures/existing_bounds_si.pdf}
  \caption{\textbf{\textit{Existing bounds on secret interactions, one by one.}} The panels of Figs.~\ref{fig:si} and~\ref{fig:si_vector} that hold more than one bound, each bound drawn on its own. Each excludes the couplings above its line, or inside its closed outline. Where several lines of one kind run close together, one label names their kind; \tabl{bounds} lists their sources. Our limit is from present data, with the flavor composition at the sources fitted. See Appendix~\ref{app:bounds} for details.}

@@ -217,7 +217,7 @@ def figure(path=CACHE):
         ax.yaxis.set_minor_locator(FixedLocator(10.0 ** np.arange(-8, 16)))
         ax.yaxis.set_minor_formatter(NullFormatter())
         ax.tick_params(labelsize=18)
-    ylab = axes[0].set_ylabel(r"Mean free path at $z = 0$, $c/\Gamma$ [Mpc]", fontsize=22)
+    ylab = axes[0].set_ylabel("Mean free path or decay length\n" r"at $z = 0$, $c/\Gamma$ [Mpc]", fontsize=22)   # decays named by their term (2026-12-09)
     xlab = common_xlabel(fig, axes, r"Neutrino energy, $E$ [GeV]")
     # the y label starts level with the baseline of the x label, so that it does not reach below it (his request,
     # 2026-12-05); it keeps its distance from the tick labels
