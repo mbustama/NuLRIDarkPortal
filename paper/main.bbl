@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{154}%
+\begin{thebibliography}{157}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -1466,6 +1466,47 @@
   {volume} {113}},\ \bibinfo {pages} {043022} (\bibinfo {year} {2026})},\
   \Eprint {https://arxiv.org/abs/2504.20163} {arXiv:2504.20163 [hep-ph]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Testagrossa}\ \emph {et~al.}(2024)\citenamefont
+  {Testagrossa}, \citenamefont {Fiorillo},\ and\ \citenamefont
+  {Bustamante}}]{Testagrossa:2023ukh}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Testagrossa}}, \bibinfo {author} {\bibfnamefont {D.~F.~G.}\ \bibnamefont
+  {Fiorillo}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Two-detector flavor
+  sensitivity to ultrahigh-energy cosmic neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.110.083026} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {110}},\ \bibinfo
+  {pages} {083026} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2310.12215} {arXiv:2310.12215 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Coleman}\ \emph {et~al.}(2024)\citenamefont
+  {Coleman}, \citenamefont {Ericsson}, \citenamefont {Glaser},\ and\
+  \citenamefont {Bustamante}}]{Coleman:2024scd}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Coleman}}, \bibinfo {author} {\bibfnamefont {O.}~\bibnamefont {Ericsson}},
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Glaser}},\ and\ \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Bustamante}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Flavor composition of ultrahigh-energy cosmic neutrinos:
+  measurement forecasts for in-ice radio-based EeV neutrino telescopes}},\
+  }\href {https://doi.org/10.1103/PhysRevD.110.023044} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {110}},\
+  \bibinfo {pages} {023044} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2402.02432} {arXiv:2402.02432 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Burgos-Mond{\'e}jar}\ \emph
+  {et~al.}(2026)\citenamefont {Burgos-Mond{\'e}jar}, \citenamefont {Thompson},\
+  and\ \citenamefont {Arg{\"u}elles}}]{Burgos-Mondejar:2026ikk}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Burgos-Mond{\'e}jar}}, \bibinfo {author} {\bibfnamefont {W.~G.}\
+  \bibnamefont {Thompson}},\ and\ \bibinfo {author} {\bibfnamefont {C.~A.}\
+  \bibnamefont {Arg{\"u}elles}},\ }\bibfield  {title} {\bibinfo {title}
+  {{Three-technology ultra-high-energy neutrino flavor measurement}},\
+  }\href@noop {} {\  (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2608.22556} {arXiv:2608.22556 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Li}\ \emph {et~al.}(2019)\citenamefont {Li},
   \citenamefont {Bustamante},\ and\ \citenamefont {Beacom}}]{Li:2016kra}%
   \BibitemOpen
