@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{151}%
+\begin{thebibliography}{154}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -1313,6 +1313,18 @@
    (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
   {https://arxiv.org/abs/2611.34797} {arXiv:2611.34797 [astro-ph.HE]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}\ and\ \citenamefont
+  {Ahlers}(2019)}]{Bustamante:2019sdb}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Ahlers}},\ }\bibfield  {title} {\bibinfo {title} {{Inferring the flavor of
+  high-energy astrophysical neutrinos at their sources}},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.122.241101} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {122}},\
+  \bibinfo {pages} {241101} (\bibinfo {year} {2019})},\ \Eprint
+  {https://arxiv.org/abs/1901.10087} {arXiv:1901.10087 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont
   {Bustamante}(2026{\natexlab{c}})}]{NuNewInteractionsCosmicRepo}%
   \BibitemOpen
@@ -1454,21 +1466,6 @@
   {volume} {113}},\ \bibinfo {pages} {043022} (\bibinfo {year} {2026})},\
   \Eprint {https://arxiv.org/abs/2504.20163} {arXiv:2504.20163 [hep-ph]}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Sabti}\ \emph {et~al.}(2020)\citenamefont {Sabti},
-  \citenamefont {Alvey}, \citenamefont {Escudero}, \citenamefont {Fairbairn},\
-  and\ \citenamefont {Blas}}]{Sabti:2019mhn}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
-  {Sabti}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Alvey}},
-  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Escudero}}, \bibinfo
-  {author} {\bibfnamefont {M.}~\bibnamefont {Fairbairn}},\ and\ \bibinfo
-  {author} {\bibfnamefont {D.}~\bibnamefont {Blas}},\ }\bibfield  {title}
-  {\bibinfo {title} {{Refined bounds on MeV-scale thermal dark sectors from BBN
-  and the CMB}},\ }\href {https://doi.org/10.1088/1475-7516/2020/01/004}
-  {\bibfield  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo
-  {volume} {01}}\bibfield  {number} {\bibinfo  {number} { (2020)},\ \bibinfo
-  {pages} {004}},\ }\Eprint {https://arxiv.org/abs/1910.01649}
-  {arXiv:1910.01649 [hep-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Li}\ \emph {et~al.}(2019)\citenamefont {Li},
   \citenamefont {Bustamante},\ and\ \citenamefont {Beacom}}]{Li:2016kra}%
   \BibitemOpen
@@ -1692,6 +1689,21 @@
   {\bibinfo  {number} { (2022)},\ \bibinfo {pages} {124}},\ }\Eprint
   {https://arxiv.org/abs/2206.08563} {arXiv:2206.08563 [hep-ph]} \BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Sabti}\ \emph {et~al.}(2020)\citenamefont {Sabti},
+  \citenamefont {Alvey}, \citenamefont {Escudero}, \citenamefont {Fairbairn},\
+  and\ \citenamefont {Blas}}]{Sabti:2019mhn}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Sabti}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Alvey}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Escudero}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Fairbairn}},\ and\ \bibinfo
+  {author} {\bibfnamefont {D.}~\bibnamefont {Blas}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Refined bounds on MeV-scale thermal dark sectors from BBN
+  and the CMB}},\ }\href {https://doi.org/10.1088/1475-7516/2020/01/004}
+  {\bibfield  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo
+  {volume} {01}}\bibfield  {number} {\bibinfo  {number} { (2020)},\ \bibinfo
+  {pages} {004}},\ }\Eprint {https://arxiv.org/abs/1910.01649}
+  {arXiv:1910.01649 [hep-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Brune}\ and\ \citenamefont
   {P{\"a}s}(2019)}]{Brune:2018sab}%
   \BibitemOpen
@@ -1906,6 +1918,31 @@
   {volume} {104}},\ \bibinfo {pages} {112002} (\bibinfo {year} {2021})},\
   \Eprint {https://arxiv.org/abs/2109.01327} {arXiv:2109.01327 [hep-ex]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mass{\'o}}\ and\ \citenamefont
+  {Toldr{\`a}}(1994)}]{Masso:1994ww}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Mass{\'o}}}\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Toldr{\`a}}},\ }\bibfield  {title} {\bibinfo {title} {{Large constraints on
+  neutrino-neutrino interactions from primordial nucleosynthesis}},\ }\href
+  {https://doi.org/10.1016/0370-2693(94)91018-9} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume} {333}},\
+  \bibinfo {pages} {132} (\bibinfo {year} {1994})},\ \Eprint
+  {https://arxiv.org/abs/hep-ph/9404339} {arXiv:hep-ph/9404339} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Babu}\ \emph {et~al.}(2020)\citenamefont {Babu},
+  \citenamefont {Chauhan},\ and\ \citenamefont {Bhupal~Dev}}]{Babu:2019iml}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~S.}\ \bibnamefont
+  {Babu}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Chauhan}},\ and\
+  \bibinfo {author} {\bibfnamefont {P.~S.}\ \bibnamefont {Bhupal~Dev}},\
+  }\bibfield  {title} {\bibinfo {title} {{Neutrino nonstandard interactions via
+  light scalars in the Earth, Sun, supernovae, and the early Universe}},\
+  }\href {https://doi.org/10.1103/PhysRevD.101.095029} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {101}},\
+  \bibinfo {pages} {095029} (\bibinfo {year} {2020})},\ \Eprint
+  {https://arxiv.org/abs/1912.13488} {arXiv:1912.13488 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Dror}\ \emph {et~al.}(2017)\citenamefont {Dror},
   \citenamefont {Lasenby},\ and\ \citenamefont {Pospelov}}]{Dror:2017nsg}%
   \BibitemOpen
