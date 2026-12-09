@@ -708,7 +708,7 @@ Forecast limits come from the events that future telescopes would detect for Ice
  $^{\rm a}$Measured for IceCube's broken power law; we compare it with the composition of our flux over the same energies, weighted by the starting events of each flavor. \\
  $^{\rm b}$Of cascades; the tracks are the Northern-sky sample without the 59-string configuration. \\
  $^{\rm c}$Each is the normalization of an $E^{-2}$ flux, compared with that of our extragalactic plus Galactic flux. \\
- $^{\rm d}$From the detector models of \Ref~\cite{Bustamante:2026inprep}.\par}
+ $^{\rm d}$From the detector models of \Ref~\cite{Bustamante:2026kbl}.\par}
 \end{table*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -737,7 +737,7 @@ where $T$ is the exposure time, $\Phi_\alpha$ is the flux of flavor $\alpha$ at 
 The flux depends on direction, through the crossing of the Earth and the Milky Way, so we compute it in 20 bands of declination of equal solid angle.
 
 \smallskip
-\textit{Future telescopes.}---We use the detector models of \Ref~\cite{Bustamante:2026inprep}, built from IceCube's public detector responses and from the published performance of each telescope, at its own site and size.
+\textit{Future telescopes.}---We use the detector models of \Ref~\cite{Bustamante:2026kbl}, built from IceCube's public detector responses and from the published performance of each telescope, at its own site and size.
 Each model gives the events from a source at a given declination, accounting for the absorption in the Earth and for the rotation of the Earth over a day.
 We sum them over our declination bands, weighted by their solid angle.
 We bin the tracks in declination and reconstructed energy, and the showers and double cascades in reconstructed energy only.
@@ -751,7 +751,7 @@ We use the flux computed at the South Pole for every telescope (Appendix~\ref{ap
 
 \smallskip
 \textit{IceCube's events.}---To show how each new interaction would change the events that IceCube detects, we compute \equ{events} for two of its samples, the MESE events and the through-going muon tracks.
-We use its public releases: the MESE effective areas per flavor, with IceCube's energy resolution~\cite{Bustamante:2026inprep}, and, for 11.6~yr of tracks from IceTracks-DR2~\cite{IceCube:IceTracksDR2}, their effective areas and the spread of reconstructed energy and direction.
+We use its public releases: the MESE effective areas per flavor, with IceCube's energy resolution~\cite{Bustamante:2026kbl}, and, for 11.6~yr of tracks from IceTracks-DR2~\cite{IceCube:IceTracksDR2}, their effective areas and the spread of reconstructed energy and direction.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
@@ -796,7 +796,7 @@ For the future telescopes, the effect would be smaller still: by the time they t
 The spectrum and flavor measurements already account for their backgrounds, so we model backgrounds only for the event samples.
 We do not let a new interaction act on atmospheric neutrinos.
 
-For the future telescopes, the backgrounds and their uncertainties are those of the detector models~\cite{Bustamante:2026inprep}.
+For the future telescopes, the backgrounds and their uncertainties are those of the detector models~\cite{Bustamante:2026kbl}.
 For the atmospheric neutrinos, these models follow IceCube's joint analysis of tracks and cascades~\cite{IceCube:2025ewu}.
 \tabl{nuisances} lists their parameters and priors.
 
@@ -1464,23 +1464,23 @@ For Dirac neutrinos, the vector acts only on the left-chiral part of the relics:
  Atmospheric $\mu$, normalization, each its own & All telescopes & $1 \pm 0.524$ & \cite{IceCube:2025ewu} \\
  \noalign{\vskip 4pt}
  \multicolumn{4}{l}{\textit{Detector models}} \\
- IceTracks-DR2's tracks, normalization & IceCube, P-ONE, IceCube-Gen2 & $1 \pm 0.11$ & \cite{Bustamante:2026inprep} \\
- IceTracks-DR2's tracks, energy scale & IceCube, P-ONE, NEON, HUNT, IceCube-Gen2 & $1 \pm 0.05$ & \cite{Bustamante:2026inprep} \\
- MESE events, normalization & IceCube & $1 \pm 0.13$ & \cite{Bustamante:2026inprep} \\
- IceCube's shower energy scale, each its own & IceCube, IceCube-Gen2 & Uniform, 0.9--1.1 & \cite{Bustamante:2026inprep} \\
- IceCube-Gen2's new strings, shower efficiency & IceCube-Gen2 & $1 \pm 0.11$ & \cite{Bustamante:2026inprep} \\
- KM3NeT/ARCA's efficiency & KM3NeT/ARCA & $1 \pm 0.10$ & \cite{Bustamante:2026inprep} \\
- KM3NeT/ARCA's energy scale & KM3NeT/ARCA & $1 \pm 0.10$ & \cite{Bustamante:2026inprep} \\
- Efficiency, each its own & P-ONE, TRIDENT, NEON, HUNT & $1 \pm 0.10$ & \cite{Bustamante:2026inprep} \\
- Energy scale, each its own & P-ONE, TRIDENT, NEON, HUNT & $1 \pm 0.10$ & \cite{Bustamante:2026inprep} \\
- Baikal-GVD's shower efficiency & Baikal-GVD & $1 \pm 0.224$ & \cite{Bustamante:2026inprep} \\
- Baikal-GVD's shower energy scale, $\Delta\log_{10}E$ & Baikal-GVD & $0 \pm 0.05$ & \cite{Bustamante:2026inprep} \\
- Baikal-GVD's track efficiency & Baikal-GVD & $1 \pm 0.35$ & \cite{Bustamante:2026inprep} \\
- Baikal-GVD's track energy scale & Baikal-GVD & $1 \pm 0.05$ & \cite{Bustamante:2026inprep} \\
- Deposited-energy model, shower energy scale & All but IceCube & $1 \pm 0.10$ & \cite{Bustamante:2026inprep} \\
- NC deposited energy, relative to $\nu_e$ CC & All but IceCube & $1 \pm 0.05$ & \cite{Bustamante:2026inprep} \\
- $\nu_\tau$ CC deposited energy, relative to $\nu_e$ CC & All but IceCube & $1 \pm 0.05$ & \cite{Bustamante:2026inprep} \\
- Misidentified topologies, rate & All telescopes & $1 \pm 0.50$ & \cite{Bustamante:2026inprep} \\
+ IceTracks-DR2's tracks, normalization & IceCube, P-ONE, IceCube-Gen2 & $1 \pm 0.11$ & \cite{Bustamante:2026kbl} \\
+ IceTracks-DR2's tracks, energy scale & IceCube, P-ONE, NEON, HUNT, IceCube-Gen2 & $1 \pm 0.05$ & \cite{Bustamante:2026kbl} \\
+ MESE events, normalization & IceCube & $1 \pm 0.13$ & \cite{Bustamante:2026kbl} \\
+ IceCube's shower energy scale, each its own & IceCube, IceCube-Gen2 & Uniform, 0.9--1.1 & \cite{Bustamante:2026kbl} \\
+ IceCube-Gen2's new strings, shower efficiency & IceCube-Gen2 & $1 \pm 0.11$ & \cite{Bustamante:2026kbl} \\
+ KM3NeT/ARCA's efficiency & KM3NeT/ARCA & $1 \pm 0.10$ & \cite{Bustamante:2026kbl} \\
+ KM3NeT/ARCA's energy scale & KM3NeT/ARCA & $1 \pm 0.10$ & \cite{Bustamante:2026kbl} \\
+ Efficiency, each its own & P-ONE, TRIDENT, NEON, HUNT & $1 \pm 0.10$ & \cite{Bustamante:2026kbl} \\
+ Energy scale, each its own & P-ONE, TRIDENT, NEON, HUNT & $1 \pm 0.10$ & \cite{Bustamante:2026kbl} \\
+ Baikal-GVD's shower efficiency & Baikal-GVD & $1 \pm 0.224$ & \cite{Bustamante:2026kbl} \\
+ Baikal-GVD's shower energy scale, $\Delta\log_{10}E$ & Baikal-GVD & $0 \pm 0.05$ & \cite{Bustamante:2026kbl} \\
+ Baikal-GVD's track efficiency & Baikal-GVD & $1 \pm 0.35$ & \cite{Bustamante:2026kbl} \\
+ Baikal-GVD's track energy scale & Baikal-GVD & $1 \pm 0.05$ & \cite{Bustamante:2026kbl} \\
+ Deposited-energy model, shower energy scale & All but IceCube & $1 \pm 0.10$ & \cite{Bustamante:2026kbl} \\
+ NC deposited energy, relative to $\nu_e$ CC & All but IceCube & $1 \pm 0.05$ & \cite{Bustamante:2026kbl} \\
+ $\nu_\tau$ CC deposited energy, relative to $\nu_e$ CC & All but IceCube & $1 \pm 0.05$ & \cite{Bustamante:2026kbl} \\
+ Misidentified topologies, rate & All telescopes & $1 \pm 0.50$ & \cite{Bustamante:2026kbl} \\
  \end{tabular}
  \end{ruledtabular}
 \end{table*}
