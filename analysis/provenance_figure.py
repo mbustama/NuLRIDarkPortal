@@ -88,7 +88,9 @@ def figure():
             path_effects=_white_edge())
     ax.text(X_LABELS, -26.3, "Earlier method, our data", color=BLUE, fontsize=FS_LABEL, ha="left", va="bottom",
             path_effects=_white_edge())
-    label_along(ax, -18.0, float(np.interp(-18.0, fx, fg)), 1.0, "This work", RED, -13)
+    # along the line's own slope there (2026-12-09: with the decays near the Sun the line bends; it had slope 1)
+    label_along(ax, -18.0, float(np.interp(-18.0, fx, fg)), float(np.interp(-17.5, fx, fg) - np.interp(-18.5, fx, fg)),
+                "This work", RED, -13)
     label_along(ax, -21.0, float(np.interp(-21.0, nd[:, 0], nd[:, 1])), 1.0, "Without decays or collisions", TEAL,
                 -12, fontsize=FS_NOTE + 1)
 

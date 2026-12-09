@@ -17,6 +17,7 @@ Written per plane, under --out with the plane's relative path:
                            plane's configuration where analysis.exclusion has one as a line (log10 g >= log10 m + c);
                            plus the blocks read (finished or partial, with their point counts)
   python tools/export_limits.py <results root> --out <dir>
+  python tools/export_limits.py <export root> --refresh     (after records were merged into the export itself)
 """
 import argparse
 import glob
@@ -37,7 +38,8 @@ BLOCK = re.compile(r"^(b\d+|m[0-9eE.+-]+)$")
 # records written next to a plane by later passes, which analysis.exclusion.field merges into the plane when it reads
 # it (refinements, rechecks, reruns): copied beside the joined plane so its reading includes them
 EXTRA_RECORDS = ("recheck", "refine_recheck", "rerun_rs", "reeval_events", "rho_fix", "refine_ridges",
-                 "refine_ridges_between", "refine_edges", "refine_edges_between", "refine_grid", "refine_grid_between")
+                 "refine_ridges_between", "refine_edges", "refine_edges_between", "refine_grid", "refine_grid_between",
+                 "rerun_sd")   # the Sun- and Earth-decay reruns (2026-12-09; tools/merge_sun_decays.py)
 
 
 def planes(root):
@@ -157,8 +159,22 @@ def export(key, dirs, out_root, chi2_sm=None, not_modelled=None):
             if stem in EXTRA_RECORDS:
                 shutil.copy(f, os.path.join(odir, f"{stem}.{tag}_{rest}"))
                 extra.append(os.path.basename(f))
-    lx, G, F, _, _ = ex.field(path)
     full = {round(float(np.log10(m)), 6): bool(np.isfinite(chi[i]).all()) for i, m in enumerate(xs)}
+    cols = columns(path, full, round(float(np.log10(ys[0])), 4))
+    res = {"plane": key, "x": names[0], "y": names[1], "confidence": "95% C.L., per-mass Delta chi^2 >= 3.84",
+           "reading": "analysis.exclusion.field (PCHIP in log10 g, specks out, upper limits only)",
+           "chi2_no_effect": sm, "chi2_fit_json_at_smallest_coupling": sms,
+           "complete": all(b["finished"] for b in blocks), "blocks": blocks, "later_records": extra,
+           "not_modelled": boundary(cfg) if not_modelled is None else not_modelled, "columns": cols}
+    json.dump(res, open(os.path.join(out_root, key, "limits.json"), "w"), indent=1)
+    return res
+
+
+def columns(path, full, ymin):
+    """limits.json's per-mass columns of the plane summary at `path`, read as the figures read it (analysis.exclusion.field,
+    with the records beside it). full: {log10 m: whether every coupling of that mass was computed}; ymin: log10 of the
+    smallest coupling computed."""
+    lx, G, F, _, _ = ex.field(path)
     cols = []
     for k, l in enumerate(lx):
         f = F[:, k]
@@ -177,22 +193,46 @@ def export(key, dirs, out_root, chi2_sm=None, not_modelled=None):
         cols.append({"log10_m": round(float(l), 6), "read": True, "excluded_log10_g": runs,
                      "lowest_excluded_log10_g": runs[0][0] if runs else None,
                      # excluded down to the smallest coupling computed: the limit lies below the grid
-                     "limit_below_grid": bool(runs) and runs[0][0] <= round(float(np.log10(ys[0])), 4) + 1e-6,
+                     "limit_below_grid": bool(runs) and runs[0][0] <= ymin + 1e-6,
                      "all_couplings_computed": full.get(round(float(l), 6))})
-    res = {"plane": key, "x": names[0], "y": names[1], "confidence": "95% C.L., per-mass Delta chi^2 >= 3.84",
-           "reading": "analysis.exclusion.field (PCHIP in log10 g, specks out, upper limits only)",
-           "chi2_no_effect": sm, "chi2_fit_json_at_smallest_coupling": sms,
-           "complete": all(b["finished"] for b in blocks), "blocks": blocks, "later_records": extra,
-           "not_modelled": boundary(cfg) if not_modelled is None else not_modelled, "columns": cols}
-    json.dump(res, open(os.path.join(out_root, key, "limits.json"), "w"), indent=1)
-    return res
+    return cols
+
+
+def refresh(plane_dir):
+    """Rewrites the columns of an exported plane's limits.json (plane_dir/limits.json, its summary in plane_dir/data/)
+    after records were added beside its summary in the export itself (2026-12-09: the Sun- and Earth-decay reruns,
+    rerun_sd.*.jsonl, tools/merge_sun_decays.py), and lists those records under later_records. The rest of limits.json
+    (no-effect chi^2, blocks, not-modelled lines) is kept."""
+    lim_path = os.path.join(plane_dir, "limits.json")
+    lim = json.load(open(lim_path))
+    path = glob.glob(os.path.join(plane_dir, "data", "plane_*.json"))[0]
+    s = json.load(open(path))
+    full = {round(float(np.log10(m)), 6): all(v is not None for v in s["chi2"][i]) for i, m in enumerate(s["grids"][0])}
+    lim["columns"] = columns(path, full, round(float(np.log10(s["grids"][1][0])), 4))
+    added = sorted(os.path.basename(f) for f in glob.glob(os.path.join(plane_dir, "data", "rerun_sd.*.jsonl")))
+    lim["later_records"] = list(lim.get("later_records") or []) + [f for f in added
+                                                                   if f not in (lim.get("later_records") or [])]
+    json.dump(lim, open(lim_path, "w"), indent=1)
+    return lim
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("root")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
+    ap.add_argument("--refresh", action="store_true",
+                    help="rewrite, in place, the columns of the exported planes under root that hold rerun_sd records")
     a = ap.parse_args(argv)
+    if a.refresh:
+        for lim in sorted(glob.glob(f"{a.root}/**/limits.json", recursive=True)):
+            d = os.path.dirname(lim)
+            if glob.glob(os.path.join(d, "data", "rerun_sd.*.jsonl")):
+                r = refresh(d)
+                nx = sum(1 for c in r["columns"] if c.get("excluded_log10_g"))
+                print(f"{os.path.relpath(d, a.root)}: refreshed, {nx}/{len(r['columns'])} columns exclude", flush=True)
+        return 0
+    if not a.out:
+        ap.error("--out is required unless --refresh")
     found = planes(a.root)
     index = []
     for key, dirs in found.items():
