@@ -5,7 +5,10 @@ grid (couplings 0.5 dex apart; from 0.5 dex below the lower of that and the edge
 (exact_profile.chain_length 1: every worker busy). Two mass columns per config (the runner needs nx >= 2: the column and the next grid
 mass), at most 8 couplings (16 points, one worker each); the campaign's settings otherwise.
 
-  python tools/mk_sun_decay_configs.py <limits export root> <scan json>   -> analysis/configs/campaign_sd/*.json
+  python tools/mk_sun_decay_configs.py <limits export root> <scan json> [out folder]   -> analysis/configs/<out>/*.json
+
+2026-12-08: the heavy mediators (0.01 eV-1 keV, decays inside the Earth; out folder campaign_sdh, scan
+scratch_earthdec/scan_lattice.json, the same rules).
 """
 import copy
 import json
@@ -22,7 +25,7 @@ from analysis import exclusion as ex  # noqa: E402
 PLANES = [("now_ic26", "now_icecube"), ("proj_future", "proj_future_planA")]
 MODELS = [("le_lmu", "L_e-L_mu"), ("le_ltau", "L_e-L_tau")]
 CFG = os.path.join(REPO, "analysis", "configs", "campaign_final_sm")
-OUT = os.path.join(REPO, "analysis", "configs", "campaign_sd")
+OUT = os.path.join(REPO, "analysis", "configs", "campaign_sd")   # the default out folder
 MAX_NY = 8
 
 
@@ -38,7 +41,9 @@ def _set_conversion():
     return mod.SETS
 
 
-def main(root, scan_path):
+def main(root, scan_path, out_name="campaign_sd"):
+    global OUT
+    OUT = os.path.join(REPO, "analysis", "configs", out_name)
     SETS = _set_conversion()
     scan = json.load(open(scan_path))
     E = np.array(scan["E"])
@@ -112,7 +117,7 @@ def main(root, scan_path):
                         d["_comment"] = (f"Rerun with the decays from the Sun on (2026-12-06) from campaign_final_sm/"
                                          f"{cdir}/{base}: masses 1e{lm:g}, 1e{lm + 1:g} eV, couplings "
                                          f"1e{yy[0]:.1f}..1e{yy[-1]:.1f}.")
-                        d["output_dir"] = f"output/analysis/campaign_sd/{edir}/{name}"
+                        d["output_dir"] = f"output/analysis/{out_name}/{edir}/{name}"
                         json.dump(d, open(os.path.join(OUT, f"{edir}__{name}.json"), "w"), indent=1)
                         names.append(f"{edir}__{name}")
     open(os.path.join(OUT, "list.txt"), "w").write("\n".join(names) + "\n")
@@ -127,4 +132,4 @@ def _covers(path, lm):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], sys.argv[2]))
+    sys.exit(main(*sys.argv[1:4]))

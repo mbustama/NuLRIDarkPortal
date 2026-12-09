@@ -105,11 +105,19 @@ def _species_matrices(U_pmns, M_sq, u_arr, U_LRI_struct, V_SM_struct, anti: bool
 LOCAL_DECAYS = True
 
 
+#: the decays from the Sun on act up to this mediator mass (2026-12-08). Inside the Earth the potential is the local
+#: contact term g^2 n_e / M^2 at any mass, and at our limits above m_3 - m_1 it opens decays that vacuum forbids (decay
+#: depth over a chord ~3e9 at 0.1 eV, ~1 at 100 eV, <= 0.05 at 1 keV, <= 1e-6 at 10 keV; the size check in
+#: docs/dev/SUN_EARTH_DECAYS_2026-12-06.md). Until then the cap was 1 keV (SI_COSMOLOGY_MIN_M_EV), on the wrong
+#: premise that heavier mediators have no potential near the Sun and the Earth.
+LOCAL_DECAYS_MAX_M_EV = 1e4
+
+
 def _local_decays_on(local_decays, neutrino_decay, absorption_model, m_Zd) -> bool:
     """Whether the handover may carry the decays from the Sun on: the switch, decays on, the Lagrangian coupling, and
-    a mediator below 1 keV (the potentials of the Sun and the Earth; heavier mediators have none at these ranges)."""
+    a mediator below LOCAL_DECAYS_MAX_M_EV."""
     on = LOCAL_DECAYS if local_decays is None else bool(local_decays)
-    return bool(on and neutrino_decay and absorption_model == "lagrangian" and float(m_Zd) < SI_COSMOLOGY_MIN_M_EV)
+    return bool(on and neutrino_decay and absorption_model == "lagrangian" and float(m_Zd) < LOCAL_DECAYS_MAX_M_EV)
 
 
 def propagate_spectrum(E_bins: np.ndarray, z_bins: np.ndarray, rho_src: np.ndarray,

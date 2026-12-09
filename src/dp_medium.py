@@ -413,6 +413,10 @@ def _window_y(muh, Dl, mb, Ms):
     sq = np.sqrt(disc)
     yhi = (bq + sq) / (2.0 * muh)
     ylo = 2.0 * Ms / (bq + sq)
+    if ylo >= 1.0:
+        # empty: the window would start at z <= 0 (2026-12-08: a mediator of 100 eV-100 keV, Ms >> Dl, muh, rounds
+        # bq + sq to 2 Ms and ylo to exactly 1; the division below then stopped the compiled code)
+        return 0.0, 0.0, 1.0
     zl = mb / (muh * (1.0 - ylo)) if mb > 0.0 else 0.0
     if yhi > 1.0:
         yhi = 1.0

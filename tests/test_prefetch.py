@@ -181,3 +181,46 @@ def test_plane_parts(monkeypatch, tmp_path):
     assert len(r.points) == 4
     marks = [json.loads(l) for l in open(merged) if '"repair_checked"' in l]
     assert {tuple(m["index"]) for m in marks} == {(1, 1)}
+
+
+@pytest.mark.slow
+def test_plane_research(monkeypatch, tmp_path):
+    """NULRI_SCAN_RESEARCH (analysis/scans.py _run_research; 2026-12-08): after the repair passes a chosen point is
+    profiled again from a scan of the lightest mass; a lower fit is written as a record of its own and wins, the point
+    is marked once, a rerun does not search it again, and the other point is untouched."""
+    monkeypatch.delenv("NULRI_FLUX_CACHE", raising=False)
+    monkeypatch.setenv("NULRI_SCAN_RUNNERS", "1")
+    from analysis import scans
+    from test_exact_profile import _raw as exact_raw
+    raw = exact_raw()
+    raw["parameters"]["m_lightest_eV"] = {"start": 0.05, "bounds": [1e-6, 0.1]}
+    raw["exact_profile"] = dict(raw.get("exact_profile") or {}, chain_length=1)
+    cfg = config_mod.from_dict(raw)
+    best = {p.name: p.start for p in cfg.parameters}
+    xs, ys = np.array([1e-13]), np.array([1e-31, 1e-30])
+    centre = (1.0 / 3.0, 2.0 / 3.0)
+    ck = tmp_path / "plane.jsonl"
+    first = scans.plane(cfg, "m_Zd_eV", "g_D_eps_trace", xs, ys, best, centre, workers=2, max_passes=0,
+                        checkpoint=str(ck), log=lambda *a: None)
+    plain = {tuple(p["index"]): p["chi2"] for p in first.points}
+    # the point's recorded fit made worse on purpose (its chi^2 raised by 10): the research must replace it
+    lines = [json.loads(l) for l in open(ck) if l.strip()]
+    for r in lines:
+        if r.get("index") == [0, 1] and "chi2" in r:
+            r["chi2"] += 10.0
+    ck.write_text("".join(json.dumps(r) + "\n" for r in lines))
+    monkeypatch.setenv("NULRI_SCAN_RESEARCH", "0,1")
+    r = scans.plane(cfg, "m_Zd_eV", "g_D_eps_trace", xs, ys, best, centre, workers=2, max_passes=0,
+                    checkpoint=str(ck), log=lambda *a: None)
+    recs = [json.loads(l) for l in open(ck) if l.strip()]
+    found = [x for x in recs if x.get("research")]
+    marks = [x for x in recs if x.get("research_checked")]
+    assert [tuple(m["index"]) for m in marks] == [(0, 1)]
+    assert len(found) == 1 and tuple(found[0]["index"]) == (0, 1) and found[0]["scan_runs"] > 0
+    got = {tuple(p["index"]): p["chi2"] for p in r.points}
+    assert got[(0, 1)] == found[0]["chi2"] and got[(0, 1)] <= plain[(0, 1)] + 1e-2
+    assert got[(0, 0)] == plain[(0, 0)]
+    n = len(recs)
+    scans.plane(cfg, "m_Zd_eV", "g_D_eps_trace", xs, ys, best, centre, workers=2, max_passes=0,
+                checkpoint=str(ck), log=lambda *a: None)
+    assert len([l for l in open(ck) if l.strip()]) == n

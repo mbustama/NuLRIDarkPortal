@@ -259,6 +259,38 @@ def _run_repair_tagged(task):
     return task[0], _run_repair(task)
 
 
+# the lightest mass's grid of the research step (eV): the MeV planes' ml_scan (configs/campaign_final)
+ML_RESEARCH = [1e-6] + [float(x) for x in np.logspace(-4.0, -1.0, 10)]
+
+
+def _run_research(task):
+    """(index, improved record or None): the exact profile at one point searched again over the lightest mass
+    (2026-12-08, his go): the exact chi^2 at every mass of ML_RESEARCH, then the profile from each local minimum of
+    that scan within ml_margin of its lowest (ExactProfiler.profile_global with ml_scan). For points whose fit
+    stopped at its centre cap still descending in the lightest mass (December forecast planes: three refits of 24
+    centres each took one point from 5.48 to 3.76, the lightest mass from 0.022 to 0.012 eV)."""
+    import dataclasses
+    index, held, own_values, own_chi2, settings = task
+    prof = _W.get("exact")
+    if prof is None:
+        raise ValueError("the lightest mass's research needs the exact profile (exact_profile in the configuration)")
+    if "m_lightest_eV" not in prof.eta:
+        return index, None
+    prof.set_lightest_cap(prof.lightest_cap(held))
+    prof.curvs = []                  # a fresh profile: no other point's certificates
+    saved = prof.settings
+    prof.settings = dataclasses.replace(saved, ml_scan=list(ML_RESEARCH))
+    try:
+        r = _fit_held(held, [own_values], settings)
+    finally:
+        prof.settings = saved
+    if r.chi2 < own_chi2 - REPAIR_TOL:
+        rec = _record(index, held, r)
+        rec["research"] = True
+        return index, rec
+    return index, None
+
+
 def _init_runner(raw: dict, path: str):
     """A worker that computes solver runs for another process's model (FlavorModel.prefetch): the model alone, without
     the likelihood or its Asimov data."""
@@ -345,6 +377,13 @@ def _scan_only():
     spec = os.environ.get("NULRI_SCAN_ONLY", "").strip()
     if not spec:
         return None
+    return {tuple(int(x) for x in part.split(",")) for part in spec.split(";") if part.strip()}
+
+
+def _scan_research():
+    """The points to search again over the lightest mass after the repair passes (NULRI_SCAN_RESEARCH="i,j;k,l";
+    _run_research), as a set of index tuples, or an empty set."""
+    spec = os.environ.get("NULRI_SCAN_RESEARCH", "").strip()
     return {tuple(int(x) for x in part.split(",")) for part in spec.split(";") if part.strip()}
 
 
@@ -448,8 +487,9 @@ def _best_by_index(records: Iterable[dict]) -> Dict[tuple, dict]:
 # ----------------------------------------------------------------------------------------
 # Global fit
 # ----------------------------------------------------------------------------------------
-def _exact_global_fit(cfg: AnalysisConfig, data_centre, checkpoint: Optional[str], log) -> dict:
-    """global_fit for the exact profile (its docstring)."""
+def _exact_global_fit(cfg: AnalysisConfig, data_centre, checkpoint: Optional[str], log, workers: int = 1) -> dict:
+    """global_fit for the exact profile (its docstring). With workers > 1, each evaluation's solver runs in parallel
+    on them (_PointRunners; 2026-12-08: the fit ran its runs one after another on one core of 32, 20+ min a plane)."""
     t0 = time.perf_counter()
     ident = cfg.identity(data_centre)
     done = [r for r in (_read_jsonl(checkpoint, ident, log) if checkpoint else []) if r.get("final")]
@@ -461,9 +501,13 @@ def _exact_global_fit(cfg: AnalysisConfig, data_centre, checkpoint: Optional[str
         raise ValueError("the exact profile's global fit holds a plane's parameters: the configuration needs a plane")
     s = cfg.planes[0]
     held = {s.x: float(cfg.parameter(s.x).start), s.y: float(s.y_grid[0])}
-    prof = ExactProfiler(cfg, data_centre=data_centre, settings=ExactSettings.from_dict(cfg.exact))
-    r = prof.profile_global(held, {p.name: p.start for p in cfg.parameters if p.name not in held},
-                            log=lambda m: log(m))
+    start = {p.name: p.start for p in cfg.parameters if p.name not in held}
+    if workers > 1:
+        with _PointRunners(cfg, data_centre, workers):
+            r = _W["exact"].profile_global(held, start, log=lambda m: log(m))
+    else:
+        prof = ExactProfiler(cfg, data_centre=data_centre, settings=ExactSettings.from_dict(cfg.exact))
+        r = prof.profile_global(held, start, log=lambda m: log(m))
     log(f"  exact profile at {held}: chi2 = {r.chi2:.6g}, {r.message} ({r.solver_runs} solver runs, {r.seconds:.0f} s)")
     out = dict(values=r.values, chi2=r.chi2, nfev=r.nfev, seconds=time.perf_counter() - t0,
                starts=[dict(chi2=x["chi2"], values={}) for x in r.starts], id=ident)
@@ -484,7 +528,7 @@ def global_fit(cfg: AnalysisConfig, data_centre=None, workers: int = 1, checkpoi
     first plane's smallest coupling (no new physics) and the mass's start: the chains' start and the no-new-physics
     reference."""
     if cfg.exact is not None:
-        return _exact_global_fit(cfg, data_centre, checkpoint, log)
+        return _exact_global_fit(cfg, data_centre, checkpoint, log, workers)
     t0 = time.perf_counter()
     pset = cfg.parameter_set()
     rng = np.random.default_rng(cfg.fit.seed)
@@ -615,8 +659,10 @@ def _scan(cfg: AnalysisConfig, names: List[str], grids: List[np.ndarray], best: 
     # the repair passes use every worker too (2026-10-20: sized by the chains left, a resumed plane with all its points
     # done ran its repair passes, ~90 core-hours, in this one process)
     serial = _point_runners() and workers > 1
+    research = _scan_research()
     with (_PointRunners(cfg, data_centre, workers) if serial else
-          _Pool(cfg, data_centre, workers if max_passes > 0 else min(workers, max(1, len(todo))))) as pool:
+          _Pool(cfg, data_centre, workers if max_passes > 0 or research
+                else min(workers, max(1, len(todo))))) as pool:
         n_done = len(done)
         for recs in pool.imap(_run_chain, todo):
             for r in recs:
@@ -697,6 +743,25 @@ def _scan(cfg: AnalysisConfig, names: List[str], grids: List[np.ndarray], best: 
                 + (f" ({len(tasks) - len(todo_k)} checked before a restart)" if len(todo_k) < len(tasks) else ""))
             if not changed:
                 break
+        # the lightest mass searched again at chosen points (NULRI_SCAN_RESEARCH, _run_research; 2026-12-08): once
+        # per point, marked {"research_checked": true} like the repair passes; an improved fit is a record of its own
+        # ("research": true) that wins as the lowest (_best_by_index)
+        if research:
+            searched = {tuple(r["index"]) for r in records if r.get("research_checked")}
+            rtasks = [(ix, held_of(ix), done[ix]["values"], done[ix]["chi2"], settings) for ix in indices
+                      if ix in research and ix in done and ix not in searched and not done[ix].get("not_allowed")]
+            n_better = 0
+            for ix_done, r in pool.imap(_run_research, rtasks):
+                recs = []
+                if r is not None:
+                    r["id"] = ident
+                    recs.append(r)
+                    done[ix_done] = r
+                    result.nfev += r["nfev"]
+                    n_better += 1
+                if checkpoint:
+                    _append_jsonl(checkpoint, recs + [dict(index=list(ix_done), research_checked=True, id=ident)])
+            log(f"  lightest-mass research: {n_better} of {len(rtasks)} points improved")
     result.points = [done[ix] for ix in indices if ix in done]     # a part (NULRI_SCAN_ONLY) leaves others open
     result.seconds = time.perf_counter() - t0
     return result
