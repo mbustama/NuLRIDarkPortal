@@ -374,11 +374,19 @@ _reg("venzor_planck", "Planck (light scalar)", "Venzor:2022hql", ["si_scalar_maj
 _reg("luo_planck_dirac", "Planck (right-handed neutrinos)", "Luo:2020fdt",
      [f"si_scalar_dirac_{f}" for f in _SI], "luo_2011.13059_fig6_dirac_planck_annihilation.txt",
      verify="from 100 MeV (their axis) up; below, text only (his choice 2026-12-07)")
-# Z -> nu nubar V (Laha:2013xua): g < 0.03 for V coupled to all three flavors (their margin is met only with three
-# flavors; one flavor ~0.05, not drawn); shown by the source for 0.05-5 MeV
+# Z -> nu nubar V (Laha:2013xua, Sec. II.1): g < 0.03 (one-sided 90%) for V coupled to the neutrinos, "almost independent
+# of the mass of the V-boson" (only a weak logarithmic dependence on m_V); they show 0.05-5 MeV. We draw it at every mass
+# up to 100 MeV (his request 2026-12-08): below 0.05 MeV the logarithm grows, so 0.03 is conservative there; at 100 MeV
+# log(m_Z/m_V) is 0.7 of its value at 5 MeV. For V coupled to one flavor the rate comes from one of the three flavors,
+# so we draw g < 0.03 sqrt(3) (our rescaling, conservative if their 0.03 already refers to one flavor).
+SI_ZINV_BAND_EV = (1e-31, 1e8)
 BOUNDS["laha_zinv_si"] = dict(label="$Z$ invisible width", texkey="Laha:2013xua", models=["si_vector_majorana_universal",
-                              "si_vector_dirac_universal"], file=None, kind="value_band", value=0.03, band=(5e4, 5e6),
-                              draw=True, region="above", verify="one-sided 90%")
+                              "si_vector_dirac_universal"], file=None, kind="value_band", value=0.03, band=SI_ZINV_BAND_EV,
+                              draw=True, region="above", verify="one-sided 90%; drawn up to 100 MeV (weak log m_V dependence)")
+BOUNDS["laha_zinv_si_one"] = dict(label="$Z$ invisible width", texkey="Laha:2013xua",
+                                  models=[f"si_vector_{n}_{f}" for n in ("majorana", "dirac") for f in ("e", "mu", "tau")],
+                                  file=None, kind="value_band", value=0.03 * 3 ** 0.5, band=SI_ZINV_BAND_EV, draw=True,
+                                  region="above", verify="one-sided 90%; one flavor: our sqrt(3) rescaling of their value")
 # BBN (+ Planck) mass bounds on a mediator in equilibrium with the neutrinos before T ~ 2 MeV, drawn above 10x our
 # equilibrium coupling (zd_equilibrium_coupling): vectors (Sabti:2019mhn, 8.3 MeV); scalars with Majorana neutrinos are
 # the blinov_bbn_* entries (2.3 MeV, his choice 2026-11-22; drawn this way since 2026-12-07); Dirac scalars: text only.
