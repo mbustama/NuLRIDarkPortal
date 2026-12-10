@@ -744,7 +744,8 @@ Each telescope detects three kinds of events, which come from different flavors~
 We take the response of each telescope to each kind of event from \Ref~\cite{Bustamante:2026kbl}.
 For IceCube, these are its public responses, for the through-going tracks of its release IceTracks-DR2~\cite{IceCube:IceTracksDR2} and for the MESE showers and double cascades~\cite{IceCube:2025ole}.
 For the other telescopes, they are IceCube's responses moved to the site of each telescope and scaled to its size.
-Moving a response follows each direction across the local sky over a day, so that the absorption in the Earth depends on the local zenith angle.
+At the South Pole, neutrinos from a given declination always arrive at the same zenith angle, which sets how much of the Earth they cross.
+At any other site, that zenith angle changes over the day as the Earth turns, so the telescope's response to neutrinos from a given declination is IceCube's, averaged over the day.
 Scaling multiplies the shower rates by the ratio of instrumented volumes and the track rates by the ratio of effective areas.
 Wherever a collaboration has published part of a response, such as an effective area, a resolution, a selection, or a background, that part replaces IceCube's.
 P-ONE, NEON, and HUNT, with no published shower selection, use that of KM3NeT/ARCA.
@@ -761,7 +762,7 @@ where $T$ is the exposure time, $\Phi_\alpha$ is the flux of flavor $\alpha$ at 
 The flux depends on direction, through the crossing of the Earth and the Milky Way, so we compute it in 20 bands of declination of equal solid angle.
 
 \smallskip
-\textit{Forecasts.}---The responses of Sec.~\ref{sec:telescopes} give the events from a source at a given declination.
+\textit{Forecasts.}---The responses of Sec.~\ref{sec:telescopes} give the events of neutrinos from a given declination.
 We sum them over our declination bands, weighted by their solid angle.
 We bin the tracks in declination and reconstructed energy, and the showers and double cascades in reconstructed energy only.
 With $n_k$ the events expected in bin $k$ without a new interaction, the likelihood is Poisson,
