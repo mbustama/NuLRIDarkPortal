@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{157}%
+\begin{thebibliography}{159}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -395,6 +395,14 @@
   {pages} {123014} (\bibinfo {year} {2021})},\ \Eprint
   {https://arxiv.org/abs/2107.13568} {arXiv:2107.13568 [hep-ph]} \BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont
+  {Bustamante}(2026{\natexlab{a}})}]{NuNewInteractionsCosmicRepo}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\href@noop {} {\bibinfo {title}
+  {{nu-new-interactions-cosmic}}},\ \bibinfo {howpublished}
+  {\url{https://github.com/mbustama/nu-new-interactions-cosmic}} (\bibinfo
+  {year} {2026}{\natexlab{a}})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bertuzzo}\ \emph {et~al.}(2019)\citenamefont
   {Bertuzzo}, \citenamefont {Jana}, \citenamefont {Machado},\ and\
   \citenamefont {Zukanovich~Funchal}}]{Bertuzzo:2018ftf}%
@@ -974,6 +982,28 @@
   {07}}\bibfield  {number} {\bibinfo  {number} { (2026)},\ \bibinfo {pages}
   {064}},\ }\Eprint {https://arxiv.org/abs/2512.00165} {arXiv:2512.00165
   [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Esteban}\ \emph {et~al.}(2024)\citenamefont
+  {Esteban}, \citenamefont {Gonz{\'a}lez-Garc{\'\i}a}, \citenamefont {Maltoni},
+  \citenamefont {Mart{\'\i}nez-Soler}, \citenamefont {Pinheiro},\ and\
+  \citenamefont {Schwetz}}]{Esteban:2024eli}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Esteban}}, \bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
+  {Gonz{\'a}lez-Garc{\'\i}a}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Maltoni}}, \bibinfo {author} {\bibfnamefont
+  {I.}~\bibnamefont {Mart{\'\i}nez-Soler}}, \bibinfo {author} {\bibfnamefont
+  {J.~P.}\ \bibnamefont {Pinheiro}},\ and\ \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Schwetz}},\ }\bibfield  {title} {\bibinfo {title}
+  {{NuFit-6.0: updated global analysis of three-flavor neutrino
+  oscillations}},\ }\href {https://doi.org/10.1007/JHEP12(2024)216} {\bibfield
+  {journal} {\bibinfo  {journal} {JHEP}\ }\textbf {\bibinfo {volume}
+  {12}}\bibfield  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages}
+  {216}},\ }\Eprint {https://arxiv.org/abs/2410.05380} {arXiv:2410.05380
+  [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{NuF()}]{NuFIT61}%
+  \BibitemOpen
+  \href@noop {} {\bibinfo {title} {{NuFIT 6.1}}},\ \bibinfo {howpublished}
+  {\url{http://www.nu-fit.org}}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Chen}\ \emph {et~al.}(2022)\citenamefont {Chen},
   \citenamefont {Oldengott}, \citenamefont {Pierobon},\ and\ \citenamefont
   {Wong}}]{Chen:2022idm}%
@@ -1093,28 +1123,6 @@
   {Astrophys. J. Lett.}\ }\textbf {\bibinfo {volume} {683}},\ \bibinfo {pages}
   {L5} (\bibinfo {year} {2008})},\ \Eprint {https://arxiv.org/abs/0804.4008}
   {arXiv:0804.4008 [astro-ph]} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Esteban}\ \emph {et~al.}(2024)\citenamefont
-  {Esteban}, \citenamefont {Gonz{\'a}lez-Garc{\'\i}a}, \citenamefont {Maltoni},
-  \citenamefont {Mart{\'\i}nez-Soler}, \citenamefont {Pinheiro},\ and\
-  \citenamefont {Schwetz}}]{Esteban:2024eli}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
-  {Esteban}}, \bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
-  {Gonz{\'a}lez-Garc{\'\i}a}}, \bibinfo {author} {\bibfnamefont
-  {M.}~\bibnamefont {Maltoni}}, \bibinfo {author} {\bibfnamefont
-  {I.}~\bibnamefont {Mart{\'\i}nez-Soler}}, \bibinfo {author} {\bibfnamefont
-  {J.~P.}\ \bibnamefont {Pinheiro}},\ and\ \bibinfo {author} {\bibfnamefont
-  {T.}~\bibnamefont {Schwetz}},\ }\bibfield  {title} {\bibinfo {title}
-  {{NuFit-6.0: updated global analysis of three-flavor neutrino
-  oscillations}},\ }\href {https://doi.org/10.1007/JHEP12(2024)216} {\bibfield
-  {journal} {\bibinfo  {journal} {JHEP}\ }\textbf {\bibinfo {volume}
-  {12}}\bibfield  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages}
-  {216}},\ }\Eprint {https://arxiv.org/abs/2410.05380} {arXiv:2410.05380
-  [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{NuF()}]{NuFIT61}%
-  \BibitemOpen
-  \href@noop {} {\bibinfo {title} {{NuFIT 6.1}}},\ \bibinfo {howpublished}
-  {\url{http://www.nu-fit.org}}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Abdul~Karim}\ \emph {et~al.}(2025)\citenamefont
   {Abdul~Karim} \emph {et~al.}}]{DESI:2025zgx}%
   \BibitemOpen
@@ -1141,6 +1149,22 @@
   \bibinfo {pages} {161302} (\bibinfo {year} {2015})},\ \Eprint
   {https://arxiv.org/abs/1506.02645} {arXiv:1506.02645 [astro-ph.HE]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Song}\ \emph {et~al.}(2021)\citenamefont {Song},
+  \citenamefont {Li}, \citenamefont {Arg{\"u}elles}, \citenamefont
+  {Bustamante},\ and\ \citenamefont {Vincent}}]{Song:2020nfh}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Song}}, \bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont {Li}},
+  \bibinfo {author} {\bibfnamefont {C.~A.}\ \bibnamefont {Arg{\"u}elles}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bustamante}},\ and\
+  \bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont {Vincent}},\
+  }\bibfield  {title} {\bibinfo {title} {{The future of high-energy
+  astrophysical neutrino flavor measurements}},\ }\href
+  {https://doi.org/10.1088/1475-7516/2021/04/054} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {04}}\bibfield
+  {number} {\bibinfo  {number} { (2021)},\ \bibinfo {pages} {054}},\ }\Eprint
+  {https://arxiv.org/abs/2012.12893} {arXiv:2012.12893 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Aghanim}\ \emph {et~al.}(2020)\citenamefont {Aghanim}
   \emph {et~al.}}]{Planck:2018vyg}%
   \BibitemOpen
@@ -1177,6 +1201,16 @@
   {pages} {16} (\bibinfo {year} {2023})},\ \Eprint
   {https://arxiv.org/abs/2211.15607} {arXiv:2211.15607 [astro-ph.HE]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}(2024)}]{Bustamante:2023iyn}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{The Milky Way shines
+  in high-energy neutrinos}},\ }\href
+  {https://doi.org/10.1038/s42254-023-00679-9} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Rev. Phys.}\ }\textbf {\bibinfo {volume} {6}},\ \bibinfo
+  {pages} {8} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2312.08102} {arXiv:2312.08102 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Abbasi}\ \emph {et~al.}(2023)\citenamefont {Abbasi}
   \emph {et~al.}}]{IceCube:2023ame}%
   \BibitemOpen
@@ -1187,6 +1221,35 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo
   {volume} {380}},\ \bibinfo {pages} {1338} (\bibinfo {year} {2023})},\ \Eprint
   {https://arxiv.org/abs/2307.04427} {arXiv:2307.04427 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abbasi}\ \emph
+  {et~al.}(2026{\natexlab{d}})\citenamefont {Abbasi} \emph
+  {et~al.}}]{IceCube:2026plr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Abbasi}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
+  {title} {\bibinfo {title} {{High-energy neutrino emission from the Milky
+  Way}},\ }\href@noop {} {\  (\bibinfo {year} {2026}{\natexlab{d}})},\ \Eprint
+  {https://arxiv.org/abs/2607.25966} {arXiv:2607.25966 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abbasi}\ \emph
+  {et~al.}(2026{\natexlab{e}})\citenamefont {Abbasi} \emph
+  {et~al.}}]{IceCube:2026hqk}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Abbasi}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
+  {title} {\bibinfo {title} {{Measurement of the neutrino spectrum along the
+  Galactic Plane with IceCube}},\ }\href@noop {} {\  (\bibinfo {year}
+  {2026}{\natexlab{e}})},\ \Eprint {https://arxiv.org/abs/2611.12220}
+  {arXiv:2611.12220 [astro-ph.HE]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Bustamante}(2026{\natexlab{b}})}]{Bustamante:2026kbl}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Measuring the flavor
+  composition of high-energy astrophysical neutrino sources}},\ }\href@noop {}
+  {\  (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
+  {https://arxiv.org/abs/2612.02406} {arXiv:2612.02406 [astro-ph.HE]}
   \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Dziewo{\'n}ski}\ and\ \citenamefont
   {Anderson}(1981)}]{Dziewonski:1981xy}%
@@ -1291,15 +1354,6 @@
   {journal} {\bibinfo  {journal} {PoS}\ }\textbf {\bibinfo {volume}
   {ICRC2023}},\ \bibinfo {pages} {1080} (\bibinfo {year} {2023})}\BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont
-  {Bustamante}(2026{\natexlab{a}})}]{Bustamante:2026kbl}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Measuring the flavor
-  composition of high-energy astrophysical neutrino sources}},\ }\href@noop {}
-  {\  (\bibinfo {year} {2026}{\natexlab{a}})},\ \Eprint
-  {https://arxiv.org/abs/2612.02406} {arXiv:2612.02406 [astro-ph.HE]}
-  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {{IceCube
   Collaboration}}(2026)}]{IceCube:IceTracksDR2}%
   \BibitemOpen
@@ -1308,23 +1362,13 @@
   {title} {{IceCube second track data release IceTracks-DR2: data from
   2008--2022 for neutrino source searches}}},\ \bibinfo {howpublished} {Harvard
   Dataverse, version 3.1} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Abbasi}\ \emph
-  {et~al.}(2026{\natexlab{d}})\citenamefont {Abbasi} \emph
-  {et~al.}}]{IceCube:2026plr}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
-  {Abbasi}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
-  {title} {\bibinfo {title} {{High-energy neutrino emission from the Milky
-  Way}},\ }\href@noop {} {\  (\bibinfo {year} {2026}{\natexlab{d}})},\ \Eprint
-  {https://arxiv.org/abs/2607.25966} {arXiv:2607.25966 [astro-ph.HE]}
-  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont
-  {Bustamante}(2026{\natexlab{b}})}]{Bustamante:2026knw}%
+  {Bustamante}(2026{\natexlab{c}})}]{Bustamante:2026knw}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
   {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Measuring the flavor
   composition of high-energy neutrinos from the Milky Way}},\ }\href@noop {} {\
-   (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
+   (\bibinfo {year} {2026}{\natexlab{c}})},\ \Eprint
   {https://arxiv.org/abs/2611.34797} {arXiv:2611.34797 [astro-ph.HE]}
   \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bustamante}\ and\ \citenamefont
@@ -1339,14 +1383,6 @@
   \bibinfo {pages} {241101} (\bibinfo {year} {2019})},\ \Eprint
   {https://arxiv.org/abs/1901.10087} {arXiv:1901.10087 [astro-ph.HE]}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont
-  {Bustamante}(2026{\natexlab{c}})}]{NuNewInteractionsCosmicRepo}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Bustamante}},\ }\href@noop {} {\bibinfo {title}
-  {{nu-new-interactions-cosmic}}},\ \bibinfo {howpublished}
-  {\url{https://github.com/mbustama/nu-new-interactions-cosmic}} (\bibinfo
-  {year} {2026}{\natexlab{c}})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bustamante}\ \emph
   {et~al.}(2026{\natexlab{a}})\citenamefont {Bustamante}, \citenamefont {Liu},\
   and\ \citenamefont {Barenboim}}]{Bustamante:2026aur}%
@@ -1373,22 +1409,6 @@
   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {114}},\ \bibinfo
   {pages} {055057} (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
   {https://arxiv.org/abs/2604.14409} {arXiv:2604.14409 [hep-ph]} \BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Song}\ \emph {et~al.}(2021)\citenamefont {Song},
-  \citenamefont {Li}, \citenamefont {Arg{\"u}elles}, \citenamefont
-  {Bustamante},\ and\ \citenamefont {Vincent}}]{Song:2020nfh}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
-  {Song}}, \bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont {Li}},
-  \bibinfo {author} {\bibfnamefont {C.~A.}\ \bibnamefont {Arg{\"u}elles}},
-  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bustamante}},\ and\
-  \bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont {Vincent}},\
-  }\bibfield  {title} {\bibinfo {title} {{The future of high-energy
-  astrophysical neutrino flavor measurements}},\ }\href
-  {https://doi.org/10.1088/1475-7516/2021/04/054} {\bibfield  {journal}
-  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {04}}\bibfield
-  {number} {\bibinfo  {number} { (2021)},\ \bibinfo {pages} {054}},\ }\Eprint
-  {https://arxiv.org/abs/2012.12893} {arXiv:2012.12893 [hep-ph]} \BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Fedynitch}\ \emph {et~al.}(2015)\citenamefont
   {Fedynitch}, \citenamefont {Engel}, \citenamefont {Gaisser}, \citenamefont
