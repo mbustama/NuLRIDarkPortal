@@ -30,8 +30,9 @@ FEATHER = 0.18                               # each cropped part fades out over 
 FPS = 30
 
 #: The reel's scenes and their lengths (s).
-SPEC = [("hook", 5.0), ("universe", 12.0), ("matter", 11.0), ("earth", 9.0), ("limits", 10.0), ("stops", 6.0),
-        ("end", 6.0)]
+#: The trip (universe, matter, icecube) keeps most of the time (his: "The cool part of this is the transport").
+SPEC = [("hook", 4.5), ("universe", 12.0), ("matter", 9.0), ("icecube", 9.5), ("earth", 7.5), ("limits", 8.5),
+        ("stops", 5.0), ("end", 5.0)]
 SCENES = [(k, float(a), float(a + n)) for (k, n), a in zip(SPEC, np.cumsum([0.0] + [n for _, n in SPEC])[:-1])]
 DURATION = SCENES[-1][2]
 HOOK = ["Do neutrinos have interactions", "beyond the weak one?"]          # his choice, 2026-12-10
@@ -41,15 +42,17 @@ CAPTIONS = {
     "universe": [(0.2, 4.3, ["On the way, they cross relic neutrinos", "left over from the early Universe."]),
                  (4.5, 8.2, ["With secret interactions, a relic", "neutrino can absorb a high-energy one."]),
                  (8.4, 11.8, ["With the other two, heavier", "neutrinos decay into lighter ones."])],
-    "matter": [(0.3, 5.6, [r"Only $L_e - L_\mu$ feels the matter of the", "Milky Way, the Sun, and the Earth."]),
-               (5.8, 10.8, ["Its potential sets the flavor", "of the neutrinos."])],
-    "earth": [(0.3, 4.3, ["The flavor composition disfavors", r"$L_e - L_\mu$ and the dark portal."]),
-              (4.6, 8.8, ["The spectrum disfavors", "secret interactions."])],
-    "limits": [(0.3, 4.4, ["With the full transport, the limits are", "up to 10 orders of magnitude weaker",
+    "matter": [(0.3, 4.4, [r"Only $L_e - L_\mu$ feels the matter of the", "Milky Way, the Sun, and the Earth."]),
+               (4.6, 8.8, ["Its potential sets the flavor", "of the neutrinos."])],
+    "icecube": [(0.3, 4.4, ["They cross the Earth on their way", "to IceCube, at the South Pole."]),
+                (4.8, 9.3, ["IceCube measures their flavors", "and energies."])],
+    "earth": [(0.2, 3.6, ["The flavor composition disfavors", r"$L_e - L_\mu$ and the dark portal."]),
+              (3.9, 7.3, ["The spectrum disfavors", "secret interactions."])],
+    "limits": [(0.2, 3.7, ["With the full transport, the limits are", "up to 10 orders of magnitude weaker",
                            "than earlier ones."]),
-               (4.7, 9.8, ["Future telescopes could strengthen", "the limits by factors of 2 to 70."])],
-    "stops": [(0.2, 2.8, ["Each mediator acts at different", "stops of the trip."]),
-              (3.0, 5.8, ["Modeling the full transport", "in detail is essential."])],
+               (4.0, 8.3, ["Future telescopes could strengthen", "the limits by factors of 2 to 70."])],
+    "stops": [(0.2, 2.3, ["Each mediator acts at different", "stops of the trip."]),
+              (2.5, 4.8, ["Modeling the full transport", "in detail is essential."])],
 }
 #: Each number in the reel's captions, and what the paper as submitted (make_video.verify's main.tex) must say.
 TEX_SOURCES = [("up to 10 orders of magnitude", "up to 10 orders of magnitude weaker than previous ones"),
@@ -144,10 +147,11 @@ def universe_9x16(fig, center, w, alpha):
 # ------------------------------------------------------------------------------------------------ the scenes
 # Crops in fractions of the full frame (x0, y0, w, h); placements in the reel's inches (9 x 16, from the lower left).
 WORLD = (0.0, 0.22, 0.64, 0.74)              # the worlds, left of the panel
+WORLD_TALL = (0.0, 0.10, 0.64, 0.86)         # the same, down to IceCube's deepest sensors
 PANEL_BARS = (0.655, 0.385, 0.325, 0.475)     # the panel: title and the three bars (down to the L_e - L_mu bar)
 PANEL_LE = (0.655, 0.287, 0.325, 0.208)       # the panel: the L_e - L_mu bar and its potential's scale
 PANEL_WHERE = (0.655, 0.249, 0.325, 0.036)    # the panel: where the neutrino is
-PANEL_LEGEND = (0.655, 0.155, 0.325, 0.08)    # the panel: the flavors' legend and what the bar's length means
+PANEL_LEGEND = (0.655, 0.199, 0.325, 0.046)   # the panel: the flavors' legend
 TRIANGLE = (0.262, 0.14, 0.476, 0.83)         # the flavor triangle and its title
 TRI_LEGEND = (0.03, 0.752, 0.26, 0.092)       # IceCube's measurement, 68% and 95% C.L.
 SPECTRUM = (0.09, 0.13, 0.76, 0.84)          # the spectrum and its title
@@ -169,38 +173,45 @@ def stop_panel(k):
 
 
 def scene_hook(fig, top, t):
-    universe_9x16(fig, mv.S_U + np.array([1.0, -3.5]), 9.5 - 0.5 * t / 5.0, 1.0)
-    caption(top, HOOK, mv.ramp(t, 0.3, 1.0) * (1 - mv.ramp(t, 4.5, 5.0)), size=34, y=7.4, dy=0.72)
+    universe_9x16(fig, mv.S_U + np.array([1.0, -3.5]), 9.5 - 0.5 * t / 4.5, 1.0)
+    caption(top, HOOK, mv.ramp(t, 0.3, 1.0) * (1 - mv.ramp(t, 4.0, 4.5)), size=34, y=7.4, dy=0.72)
 
 
 def scene_universe(fig, top, t):
     img = full_frame(15.5 + t * (40.0 - 15.5) / 12.0)       # the source, the relics, the absorption, a decay
-    yb = place(top, img, WORLD, RW / 2, 12.75, 9.0)
-    yb = place(top, img, PANEL_BARS, RW / 2, yb - 0.05, 5.4)
-    place(top, img, PANEL_LEGEND, RW / 2, yb, 5.4)
+    yb = place(top, img, WORLD, RW / 2, 12.75, 8.4)
+    yb = place(top, img, PANEL_BARS, RW / 2, yb - 0.05, 4.8)
+    place(top, img, PANEL_LEGEND, RW / 2, yb, 4.8)
 
 
 def scene_matter(fig, top, t):
-    img = full_frame(45.8 + t * (66.3 - 45.8) / 11.0)       # the Milky Way's potential, then the Sun's
-    yb = place(top, img, WORLD, RW / 2, 12.75, 9.0)
-    yb = place(top, img, PANEL_LE, RW / 2, yb - 0.1, 7.0)
-    place(top, img, PANEL_WHERE, RW / 2, yb, 7.0)
+    img = full_frame(45.8 + t * (62.3 - 45.8) / 9.0)        # the Milky Way's potential, then the Sun's
+    yb = place(top, img, WORLD, RW / 2, 12.75, 8.4)
+    yb = place(top, img, PANEL_LE, RW / 2, yb - 0.05, 6.4)
+    place(top, img, PANEL_WHERE, RW / 2, yb, 6.4)
+
+
+def scene_icecube(fig, top, t):
+    img = full_frame(62.3 + t * (75.0 - 62.3) / 9.5)        # into the Earth, along its chord, into IceCube: a track
+    yb = place(top, img, WORLD_TALL, RW / 2, 12.75, 8.4)
+    yb = place(top, img, PANEL_LE, RW / 2, yb - 0.05, 6.0)
+    place(top, img, PANEL_WHERE, RW / 2, yb, 6.0)
 
 
 def scene_earth(fig, top, t):
-    x = mv.ramp(t, 4.2, 4.8)                               # the triangle, then the spectrum
+    x = mv.ramp(t, 3.5, 4.1)                               # the triangle, then the spectrum
     if x < 1:
-        img = mv_img(76.0 + min(t, 4.8) * 5.5 / 4.8)
+        img = mv_img(76.0 + min(t, 4.1) * 5.0 / 4.1)
         yb = place(top, img, TRIANGLE, RW / 2, 12.6, 8.4, 1 - x)
         place(top, img, TRI_LEGEND, RW / 2, yb, 4.6, 1 - x)
     if x > 0:
-        place(top, mv_img(82.4 + max(t - 4.2, 0.0) * 6.0 / 4.8), SPECTRUM, RW / 2, 12.6, 9.0, x)
+        place(top, mv_img(82.4 + max(t - 3.5, 0.0) * 6.0 / 4.0), SPECTRUM, RW / 2, 12.6, 9.0, x)
 
 
 def scene_limits(fig, top, t):
     # L_e - L_mu: today and the earlier estimate, then the forecast; then the dark portal and secret interactions
-    parts = [(0, 0.0, 6.0, lambda s: 90.6 + s * 3.8 / 4.4 if s < 4.4 else 103.6 + (s - 4.4) * 2.0 / 1.6),
-             (1, 6.0, 8.0, lambda s: 106.0 + s * 0.6), (2, 8.0, 10.2, lambda s: 106.0 + s * 0.6)]
+    parts = [(0, 0.0, 5.2, lambda s: 90.6 + s * 3.8 / 3.8 if s < 3.8 else 103.6 + (s - 3.8) * 2.0 / 1.4),
+             (1, 5.2, 6.9, lambda s: 106.0 + s * 0.6), (2, 6.9, 8.7, lambda s: 106.0 + s * 0.6)]
     img = None
     for k, a, b, tf in parts:
         al = mv.window(t, a, b, 0.3) if k else 1.0 - mv.ramp(t, b - 0.3, b)
@@ -213,7 +224,7 @@ def scene_limits(fig, top, t):
 
 
 def scene_stops(fig, top, t):
-    img = mv_img(109.0 + t)
+    img = mv_img(109.0 + 1.2 * t)
     for k in range(4):
         place(top, img, stop_panel(k), RW / 4 + (k % 2) * RW / 2, 12.55 - (k // 2) * 4.85, 4.35)
 
@@ -242,7 +253,8 @@ def mv_img(tf):
     return _IMG[key]
 
 
-DRAW = {"hook": scene_hook, "universe": scene_universe, "matter": scene_matter, "earth": scene_earth,
+DRAW = {"hook": scene_hook, "universe": scene_universe, "matter": scene_matter, "icecube": scene_icecube,
+        "earth": scene_earth,
         "limits": scene_limits, "stops": scene_stops, "end": scene_end}
 
 
@@ -270,8 +282,8 @@ def draw(T):
 
 # ------------------------------------------------------------------------------------------------ rendering
 
-STILLS = {"hook": [3.0], "universe": [2.0, 6.0, 10.0], "matter": [2.5, 8.5], "earth": [2.5, 7.0],
-          "limits": [2.5, 5.5, 7.0, 9.0], "stops": [4.5], "end": [3.0]}
+STILLS = {"hook": [3.0], "universe": [2.0, 6.0, 10.0], "matter": [2.5, 7.8], "icecube": [1.6, 3.5, 7.5],
+          "earth": [2.0, 6.0], "limits": [2.5, 4.6, 6.0, 7.8], "stops": [4.2], "end": [3.0]}
 
 
 def render_frames(path, k0, k1):

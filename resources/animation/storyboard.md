@@ -232,7 +232,7 @@ checked by phrase against `paper/arXiv_v1/main.tex` (`make_video.CHECKS`, run by
   `tycho_render.sh` takes the arXiv number as its second argument.
 
 
-## 11. Vertical reel for Instagram (2026-12-10; `make_reel.py`, stills drawn, not rendered)
+## 11. Vertical reel for Instagram (2026-12-10; `make_reel.py`; rendered, `build/reel.mp4`, 1:01)
 
 As NuFlavorGalacticPlane's reel (its `resources/video/make_reel.py` and README): 1080 x 1920, 30 fps, under a minute,
 silent (music, if any, added in the app); everything said on screen, since reels play muted; the hook question
@@ -244,13 +244,21 @@ shortened.
 
 | # | Time | Scene | From the full video | Captions |
 |---|------|-------|---------------------|----------|
-| 1 | 0:00-0:05 | Hook | The Universe's art around the source, drawn for 9:16 | "Do neutrinos have interactions beyond the weak one?" (his choice) |
-| 2 | 0:05-0:17 | The Universe | 15.5-40 s: the source, the relics, the absorption, a decay; the panel's bars and legend below | "On the way, they cross relic neutrinos / left over from the early Universe." / "With secret interactions, a relic / neutrino can absorb a high-energy one." / "With the other two, heavier / neutrinos decay into lighter ones." |
-| 3 | 0:17-0:28 | Matter | 45.8-66.3 s: the Milky Way's tint, then near the Sun; the $L_e - L_\mu$ bar, its potential's scale and where the neutrino is, below | "Only $L_e - L_\mu$ feels the matter of the / Milky Way, the Sun, and the Earth." / "Its potential sets the flavor / of the neutrinos." |
-| 4 | 0:28-0:37 | At Earth | 76-88.4 s: the triangle (IceCube's legend below), then the spectrum | "The flavor composition disfavors / $L_e - L_\mu$ and the dark portal." / "The spectrum disfavors / secret interactions." |
-| 5 | 0:37-0:47 | Limits | 89-108 s: the three panels one after another ($L_e - L_\mu$ with the earlier estimate, then its forecast; the dark portal; secret interactions), the legend below; stacked they would be too small on a phone | "With the full transport, the limits are / up to 10 orders of magnitude weaker / than earlier ones." / "Future telescopes could strengthen / the limits by factors of 2 to 70." |
-| 6 | 0:47-0:53 | Stops | 109-115 s: the four stops, 2 x 2 | "Each mediator acts at different / stops of the trip." / "Modeling the full transport / in detail is essential." |
-| 7 | 0:53-0:59 | End | The title card: title, authors, arXiv number, "Full animation on YouTube" | - |
+| 1 | 0:00-0:04.5 | Hook | The Universe's art around the source, drawn for 9:16 | "Do neutrinos have interactions beyond the weak one?" (his choice) |
+| 2 | 0:04.5-0:16.5 | The Universe | 15.5-40 s: the source, the relics, the absorption, a decay; the panel's bars and flavors below | "On the way, they cross relic neutrinos / left over from the early Universe." / "With secret interactions, a relic / neutrino can absorb a high-energy one." / "With the other two, heavier / neutrinos decay into lighter ones." |
+| 3 | 0:16.5-0:25.5 | Matter | 45.8-62.3 s: the Milky Way's tint, then near the Sun; the $L_e - L_\mu$ bar, its potential's scale and where the neutrino is, below | "Only $L_e - L_\mu$ feels the matter of the / Milky Way, the Sun, and the Earth." / "Its potential sets the flavor / of the neutrinos." |
+| 4 | 0:25.5-0:35 | The Earth and IceCube | 62.3-75 s: the zoom into the Earth, its chord, the roll into IceCube and the track (a taller crop, down to the deepest sensors); the $L_e - L_\mu$ bar and its scale below | "They cross the Earth on their way / to IceCube, at the South Pole." / "IceCube measures their flavors / and energies." |
+| 5 | 0:35-0:42.5 | At Earth | 76-88.4 s: the triangle (IceCube's legend below), then the spectrum | "The flavor composition disfavors / $L_e - L_\mu$ and the dark portal." / "The spectrum disfavors / secret interactions." |
+| 6 | 0:42.5-0:51 | Limits | 89-108 s: the three panels one after another ($L_e - L_\mu$ with the earlier estimate, then its forecast; the dark portal; secret interactions), the legend below; stacked they would be too small on a phone | "With the full transport, the limits are / up to 10 orders of magnitude weaker / than earlier ones." / "Future telescopes could strengthen / the limits by factors of 2 to 70." |
+| 7 | 0:51-0:56 | Stops | 109-115 s: the four stops, 2 x 2 | "Each mediator acts at different / stops of the trip." / "Modeling the full transport / in detail is essential." |
+| 8 | 0:56-1:01 | End | The title card: title, authors, arXiv number, "Full animation on YouTube" | - |
 
 Then, as NuFlavorGalacticPlane's `resources/paper/webpage_blurb/instagram.md`: a post caption without links (they are
 not clickable on Instagram), ending "Full animation and paper: link in bio."
+
+The trip keeps half of the reel (30 of 61 s), with the Earth and IceCube as a scene of their own (his: "The cool part
+of this is the transport, and you are cutting that short a bit short by not showing the Earth or IceCube"). Rendered
+on Tycho, job 1275505 (16 CPUs, 64 GB requested, 8 min 49 s, peak 29.0 GB): `build/reel.mp4`, 1:01, 1080 x 1920, 30 fps,
+H.264, 6.6 MB (md5 0d4d28eb...); not tracked by git, as NuFlavorGalacticPlane's reel. Its end card takes the arXiv
+number with `sbatch --mem=64G --time=01:00:00 tycho_render.sh reel <number>`.
+

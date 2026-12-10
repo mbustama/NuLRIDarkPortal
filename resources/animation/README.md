@@ -11,7 +11,8 @@ job 1275137 (node801, 16 CPUs, 48 GB requested, 8 min 20 s, peak 31.1 GB): `buil
 30 fps, H.264, 17.0 MB (md5 086a571d...), copied to the laptop and checked on frames. The arXiv number is still to
 add (`sbatch --mem=48G tycho_render.sh video <number>`). Silent, no narration (his choices). Committed and merged into
 dev and main on his word ("Bring the animations to dev, then merge to main"). The vertical reel for Instagram
-(`make_reel.py`, storyboard Sec. 11) is in progress: stills drawn on the laptop, not yet shown to him or rendered.
+(`make_reel.py`, storyboard Sec. 11): `build/reel.mp4`, 1:01, 1080 x 1920, 6.6 MB (Tycho job 1275505, 8 min 49 s),
+not tracked; the arXiv number still to add (`tycho_render.sh reel <number>`).
 
 The animation reads the main checkout's `paper/main.tex` and `output/analysis/` (read-only); it runs neither the
 solver nor the fits.
@@ -55,6 +56,9 @@ python make_video.py --storyboard
   app); hook "Do neutrinos have interactions beyond the weak one?" (his choice of three); stills before any render
   (his "Draw stills"). The three limit panels come one after another, not stacked as drafted: stacked in one
   column they would be about 3 cm wide on a phone. Then: "Bring the animations to dev, then merge to main".
+  Then (his): "The cool part of this is the transport, and you are cutting that short a bit short by not showing the
+  Earth or IceCube": the Earth and IceCube added as a scene of their own; the trip now 30 of the reel's 61 s. Then
+  "Render the reel".
 - 2026-12-10 evening (Mauricio, eight changes): (1) the source "around redshift $z = 2$ (gigaparsecs away)" (5.3 Gpc
   comoving, 3.2 Gpc light-travel, with the paper's $H_0 = 67.4$, $\Omega_m = 0.315$); (2) captions higher, clear of a
   player's controls (centered at 10% of the height; the spectrum, triangle and limit panels moved up to make room);
