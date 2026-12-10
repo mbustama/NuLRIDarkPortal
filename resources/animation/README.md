@@ -67,6 +67,13 @@ python make_video.py --storyboard
   the tall frame with the video's own code (storyboard Sec. 11). Then "Render the reel".
 - 2026-12-10 night (Mauricio): "I will also need a YouTube thumbnail, ask the sibling sessions about it". Asked
   NuFlavorGalacticPlane's and NuFlavorSingleSource's sessions; their recipe followed (storyboard Sec. 12). Draft only.
+- 2026-12-10 night (Mauricio, shown the draft with the Earth cut open): "The thumbnail should show neutrinos
+  propagating in deep space": the neutrino leaving the source through the relic neutrinos (storyboard Sec. 12).
+- 2026-12-10 night (Mauricio): "That thumbnail is a bit boring": five neutrinos fanning out from the source through
+  bright relic neutrinos, one absorbed (flash, mediator, two lower-energy neutrinos), as the video draws them.
+- 2026-12-10 night (Mauricio): the reel's last scene carries the title, the authors and the arXiv number (asked
+  "The last scene" over the first or both): the end card is held to the last frame; `make_reel.py` refuses to render
+  the reel without `--arxiv`, so it is rendered once the number exists.
 - 2026-12-10 evening (Mauricio, eight changes): (1) the source "around redshift $z = 2$ (gigaparsecs away)" (5.3 Gpc
   comoving, 3.2 Gpc light-travel, with the paper's $H_0 = 67.4$, $\Omega_m = 0.315$); (2) captions higher, clear of a
   player's controls (centered at 10% of the height; the spectrum, triangle and limit panels moved up to make room);

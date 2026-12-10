@@ -1671,10 +1671,48 @@ def frame(t, dpi=100):
 #: label on it; the paper's title on the right in large type (theirs 55-61 pt on a 16 x 9 inch frame), its lines fitted
 #: between title_x of the width; the arXiv number under it at 0.58 of the title's size, 1.3 line pitches below; a dark
 #: band behind the text, fading in across shade[0]-shade[1] of the width up to shade[2] opacity; no authors. The
-#: moment: the neutrino crossing the Earth, cut open on PREM's layers, in the tint of the potential (t, the video's
-#: time; the Earth's center at earth_x of the width, the view w km wide).
-THUMB = {"t": 65.6, "earth_x": 0.235, "w": 30000.0, "title_x": (0.485, 0.975), "pitch": 1.4, "arxiv": 0.58,
-         "shade": (0.40, 0.46, 0.92)}
+#: picture (his: "The thumbnail should show neutrinos propagating in deep space", then "a bit boring" for a single
+#: neutrino): drawn with the video's own pieces, in the Universe's art: neutrinos fanning out from the source through
+#: the relic neutrinos (shown bright), one of them absorbed on a relic: the flash, the mediator, and its two neutrinos
+#: of lower energy (the video's 25.5-29 s). The source at source_xy of the frame; the view w units wide; fan: each
+#: neutrino's angle from the trip's line (degrees) and its length (units); the absorbed one is fan[absorbed].
+THUMB = {"source_xy": (0.115, 0.74), "w": 15.0, "title_x": (0.485, 0.975), "pitch": 1.4, "arxiv": 0.58,
+         "shade": (0.40, 0.46, 0.92), "daughters": 1.5,
+         "fan": [(-17.0, 5.0), (-7.0, 3.9), (3.0, 5.6), (12.0, 4.6), (21.0, 4.0)], "absorbed": 1}
+
+
+def thumb_picture(fig):
+    """The thumbnail's picture: the source, neutrinos fanning out through the relic neutrinos, one absorbed."""
+    w = THUMB["w"]
+    h = w * ASPECT
+    sx, sy = THUMB["source_xy"]
+    cam = Cam(S_U[0] + (0.5 - sx) * w, S_U[1] - (sy - 0.5) * h, w)
+    ax, T = world_axes(fig, cam)
+    raster(ax, T, "universe", cam, 1.0)
+    inview = (abs(_RELICS[:, 0] - cam.cx) < cam.w * 0.55) & (abs(_RELICS[:, 1] - cam.cy) < cam.h * 0.55)
+    ax.scatter(*_RELICS[inview].T, s=90, color=RELIC, alpha=0.10, lw=0, zorder=4)
+    ax.scatter(*_RELICS[inview].T, s=16, color=RELIC, alpha=0.85, lw=0, zorder=5)
+    base = np.degrees(np.arctan2(D[1], D[0]))
+    for k, (dang, L) in enumerate(THUMB["fan"]):
+        a = np.radians(base + dang)
+        d = np.array([np.cos(a), np.sin(a)])
+        h_ = S_U + L * d
+        x, y = ti.wave(S_U[0], S_U[1], h_[0], h_[1], 0.06, 0.32, 0.32 + 0.25 * L / 27.0, n=int(80 * L))
+        glow(ax, T, x, y, 1.0, lw=2.6)
+        if k != THUMB["absorbed"]:
+            head_dot(ax, T, h_, 1.0, 1.3)
+            continue
+        # the absorption on a relic: the flash, the mediator, and its two neutrinos of lower energy
+        ti.burst(ax, h_[0], h_[1], 0.32, "#fff2b3", z=15)
+        nrm = np.array([-d[1], d[0]])
+        m_end = h_ + 0.8 * d + 0.25 * nrm
+        ax.plot(*wiggle(h_, m_end, 0.05, 6), color=MEDIATOR, lw=2.6, zorder=14, transform=T)
+        for ang in (0.34, -0.30):
+            dd = np.array([d[0] * np.cos(ang) - d[1] * np.sin(ang), d[0] * np.sin(ang) + d[1] * np.cos(ang)])
+            p1 = m_end + THUMB["daughters"] * dd
+            xs, ys = ti.wave(m_end[0], m_end[1], p1[0], p1[1], 0.04, 0.45, 0.55, n=200)
+            glow(ax, T, xs, ys, 1.0, lw=2.0, color=SECONDARY, glow_color=SECONDARY, z=8)
+            head_dot(ax, T, p1, 0.8, 0.8)
 THUMB_LINES = ["New interactions of", "high-energy cosmic", "neutrinos: From the", "Hubble scale to Earth"]
 
 
@@ -1682,10 +1720,9 @@ def thumbnail(path):
     global NO_LABELS
     assert " ".join(THUMB_LINES) == " ".join(TITLE), "THUMB_LINES must join to the paper's title"
     fig = plt.figure(figsize=(16.0, 9.0), dpi=80, facecolor=BG)
-    w = THUMB["w"]
     NO_LABELS = True
     try:
-        draw_earth_world(fig, THUMB["t"], Cam((0.5 - THUMB["earth_x"]) * w, 0.0, w), 1.0)
+        thumb_picture(fig)
     finally:
         NO_LABELS = False
     x0, x1, amax = THUMB["shade"]
