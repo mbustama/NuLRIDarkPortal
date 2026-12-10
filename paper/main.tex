@@ -637,7 +637,7 @@ At the detector, the potential that the earlier estimate~\cite{Agarwalla:2023sng
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/species_along_trip.pdf}
- \caption{\textbf{\textit{Where along the trip each family of mediators acts.}} The flux of each species, neutrinos and antineutrinos of each flavor, along the trip from sources in a shell at $z = 1.8$--$2.2$ (gray) to the detector, at an observed energy of 500~TeV, divided by the total once the sources stop emitting. The columns follow the panels of \figu{schematic}: the Universe; one line of sight across the Milky Way; one path past the Sun, perpendicular to the direction to it; and one chord through the Earth, at $\cos\theta_z = -0.64$. Secret interactions and the dark portal deplete the flux in the Universe. For $L_e - L_\mu$, the potential that sets the flavor is that of the Milky Way with $g' = 10^{-21}$ and that of the Sun with $g' = 10^{-24}$. Inside the Earth, nothing changes at this energy.}
+ \caption{\textbf{\textit{Where along the trip each family of mediators acts.}} The flux of each species, neutrinos and antineutrinos of each flavor, along the trip from sources in a shell at $z = 1.8$--$2.2$ (gray) to the detector, at an observed energy of 500~TeV, divided by the total once the sources stop emitting. The columns follow the panels of \figu{schematic}: the Universe; one line of sight across the Milky Way; one path past the Sun, perpendicular to the direction to it; and one chord through the Earth, at $\cos\theta_z = -0.64$. Secret interactions and the dark portal deplete the flux in the Universe. For $L_e - L_\mu$, the potential that sets the flavor is that of the Milky Way with $g' = 10^{-21}$ and that of the Sun with $g' = 10^{-24}$. Inside the Earth, nothing changes at this energy. Standard absorption in the Earth is left out here, since it enters through the detector responses (Sec.~\ref{sec:data}).}
  \label{fig:species}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -652,7 +652,7 @@ The potential of the Milky Way then turns these into $\nu_\mu$ and $\bar\nu_e$ a
  \centering
  \includegraphics[width=\textwidth]{figures/spectra_at_stops.pdf}
  % notebooks/paper_figures.ipynb, Sec. 8b (analysis/stops_spectra_figure.py; output/analysis/stops_spectra_figure.npz)
- \caption{\textbf{\textit{Energy spectrum of each flavor at the end of each stage of the trip, for the cases of \figu{species}.}} Neutrinos plus antineutrinos, from the sources of \figu{ingredients}. The stages are those of \figu{species}. Secret interactions and the dark portal change the spectra only in the Universe. For $L_e - L_\mu$ with $g' = 10^{-21}$, the potential of the Milky Way sets the flavor and opens decays that remove $\nu_\mu$ at low energies. With $g' = 10^{-24}$, the potential of the Sun sets the flavor. See Sec.~\ref{sec:trip} for details.}
+ \caption{\textbf{\textit{Energy spectrum of each flavor at the end of each stage of the trip, for the cases of \figu{species}.}} The sources are those of \figu{ingredients} and the stages those of \figu{species}. Secret interactions and the dark portal change the spectra only in the Universe. For $L_e - L_\mu$ with $g' = 10^{-21}$, the potential of the Milky Way sets the flavor and opens decays that remove $\nu_\mu$ at low energies. With $g' = 10^{-24}$, the potential of the Sun sets the flavor. Standard absorption in the Earth is left out here, since it enters through the detector responses (Sec.~\ref{sec:data}). See Sec.~\ref{sec:trip} for details.}
  \label{fig:stops}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -667,7 +667,7 @@ After the stage where each case acts, the spectra change by at most about 0.1\% 
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/three_classes.pdf}
- \caption{\textbf{\textit{What each ingredient of our calculation does to the flavor composition and the flux at Earth.}} The examples of \figu{secondaries}, each disfavored at 95\%~C.L.\ by IceCube's flavor composition and spectrum. Each numbered point, and the line of its color below, adds one ingredient to those before it. \textit{Top:} the flavor composition of \equ{f_bar}, against IceCube's measurement with MESE events~\cite{IceCube:2025ole}. Points that would overlap are drawn side by side. \textit{Bottom:} the flux of all flavors; intermediate steps are dashed. Only extragalactic sources are included, with the flavor composition of pion decay and the spectrum of \equ{bpl} for $\gamma = 2.74$ and $\gamma_{\rm low} = 1.31$; the lightest neutrino has a mass of $10^{-6}$~eV. Each family is disfavored by a different measurement: the flavor composition for $L_e - L_\mu$ and the dark portal, the spectrum for secret interactions. See Sec.~\ref{sec:effects} for details.}
+ \caption{\textbf{\textit{What each ingredient of our calculation does to the flavor composition and the flux at Earth.}} The examples of \figu{secondaries}, each disfavored at 95\%~C.L.\ by our joint fit to IceCube's flavor composition and spectrum. Each numbered point, and the line of its color below, adds one ingredient to those before it. \textit{Top:} the flavor composition of \equ{f_bar}, against IceCube's measurement with MESE events~\cite{IceCube:2025ole}. Points that would overlap are drawn side by side. \textit{Bottom:} the flux of all flavors; intermediate steps are dashed. The gray dotted line takes the relics to be at rest, as \Refs~\cite{Bustamante:2020mep, Esteban:2021tub} did. Only extragalactic sources are included, with the flavor composition of pion decay and the spectrum of \equ{bpl} for $\gamma = 2.74$ and $\gamma_{\rm low} = 1.31$; the neutrino masses are in normal ordering, with the lightest at $10^{-6}$~eV. In that fit, the flavor composition disfavors $L_e - L_\mu$ and the dark portal. The spectrum disfavors secret interactions. See Sec.~\ref{sec:effects} for details.}
  \label{fig:ingredients}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -706,19 +706,19 @@ Taking the relics at rest, as \Refs~\cite{Ng:2014pca, Ioka:2014kca, Bustamante:2
 Present limits come from IceCube's measured flavor composition and energy spectrum.
 Forecast limits come from the events that future telescopes would detect for IceCube's measured flux, without a new interaction.
 
-IceCube measured the flavor fractions at Earth, $(f_e, f_\mu, f_\tau)_\oplus$, with its MESE events and released their likelihood~\cite{IceCube:2025ole}.
-In IceCube's fit, the flux of every flavor has the same energy spectrum, a broken power law fitted together with the fractions, so the fractions are the same at every energy.
-Therefore, we evaluate the likelihood at the constant fractions $\bar f_{\alpha,\oplus}$ of \equ{f_bar}.
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
  \centering
  \includegraphics[width=\textwidth]{figures/event_rates.pdf}
  % notebooks/paper_figures.ipynb, Sec. 13 (analysis/event_rates_figure.py; output/analysis/event_rates)
- \caption{\textbf{\textit{IceCube's event rates with and without a new interaction, for the examples of \figu{secondaries}.}} Sources and backgrounds are at the best fit without one. Insets enlarge the boxes; double cascades are omitted. See Sec.~\ref{sec:data} for details.}
+ \caption{\textbf{\textit{IceCube's events with and without a new interaction, for the examples of \figu{secondaries}.}} Sources and backgrounds are at the best fit without one. Insets enlarge the boxes; double cascades are omitted. See Sec.~\ref{sec:data} for details.}
  \label{fig:events}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+IceCube measured the flavor fractions at Earth, $(f_e, f_\mu, f_\tau)_\oplus$, with its MESE events and released their likelihood~\cite{IceCube:2025ole}.
+In IceCube's fit, the flux of every flavor has the same energy spectrum, a broken power law fitted together with the fractions, so the fractions are the same at every energy.
+Therefore, we evaluate the likelihood at the constant fractions $\bar f_{\alpha,\oplus}$ of \equ{f_bar}.
 
 IceCube measured the energy spectrum with a combined fit of its contained cascades and through-going tracks~\cite{IceCube:2025ewu}.
 Besides fitting \equ{bpl}, it divided the energy range into 13 segments and fit, in each segment, the normalization of a flux $\propto E^{-2}$.
@@ -882,7 +882,7 @@ For the forecasts, the data are the events expected at IceCube's fit without a n
  \centering
  \includegraphics[width=\textwidth]{figures/limits_schematic.pdf}
  % notebooks/paper_figures.ipynb, Sec. 2c (a sketch; no data)
- \caption{\textbf{\textit{Which process sets our limits at each mediator mass, in a sketch.}} The mass axis is not to scale, and the curve shows features common to our models rather than any one limit. The scalar of secret interactions, which has no longitudinal mode, lacks the slope at low masses, where its limit depends on the coupling alone. See Sec.~\ref{sec:setlimits} for details.}
+ \caption{\textbf{\textit{Which process sets our limits at each mediator mass, in a sketch.}} The mass axis is not to scale, and the curve shows features common to our models rather than any one limit. The scalar of secret interactions, which has no longitudinal mode, lacks the slope at low masses, where its limit depends on the coupling alone. Above $m_3 - m_1$, neutrinos cannot decay in vacuum. For $L_e - L_\alpha$, the potential inside the Earth opens decays that strengthen the limits up to eV masses. Between the dips, hard collisions set the limits. See Sec.~\ref{sec:setlimits} for details.}
  \label{fig:regimes}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -892,7 +892,7 @@ For the forecasts, the data are the events expected at IceCube's fit without a n
  \centering
  \includegraphics[width=\textwidth]{figures/limits_le_lmu_le_ltau_fitted.pdf}
  % notebooks/paper_figures.ipynb, Sec. 1, from output/analysis/limits_20261127
- \caption{\textbf{\textit{Limits on the coupling of the $L_e - L_\mu$ and $L_e - L_\tau$ gauge bosons, versus their mass.}} The insets enlarge the MeV masses, where absorption on the relics shapes the limits. Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. The dashed line is the earlier estimate of \Ref~\cite{Agarwalla:2023sng} (Sec.~\ref{sec:earlier}). The CMB bound on the neutrino lifetime excludes the couplings above the dotted line if the relic neutrinos are present at recombination; the region beyond perturbative unitarity is hatched (Sec.~\ref{sec:models}). Below about $10^{-24}$~eV for $L_e - L_\mu$ and $10^{-19}$~eV for $L_e - L_\tau$, present limits reach lower couplings than the bounds in gray, but not lower than the CMB bound. See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Limits on the coupling of the $L_e - L_\mu$ and $L_e - L_\tau$ gauge bosons, versus their mass.}} The insets enlarge the MeV masses, where absorption on the relics shapes the limits. Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. The dashed line is the earlier estimate of \Ref~\cite{Agarwalla:2023sng}, which assumed a projected IceCube flavor measurement, pion-decay sources, and the detector's potential along the whole trip (Sec.~\ref{sec:earlier}). The CMB bound on the neutrino lifetime excludes the couplings above the dotted line if the relic neutrinos are present at recombination; the region beyond perturbative unitarity, where we make no claim, is hatched (Sec.~\ref{sec:models}). Below about $10^{-24}$~eV for $L_e - L_\mu$ and $10^{-19}$~eV for $L_e - L_\tau$, present limits are below the gray bounds, but not below the CMB bound. See Sec.~\ref{sec:results} for details.}
  \label{fig:lelalpha}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -959,7 +959,7 @@ With the whole trip computed, no such range of masses remains (Sec.~\ref{sec:ear
  \centering
  \includegraphics[width=\textwidth]{figures/limits_dark_portal_fitted.pdf}
  % notebooks/paper_figures.ipynb, Sec. 2, from output/analysis/limits_20261127
- \caption{\textbf{\textit{Limits on $g_D |U_{\alpha 4}|^2$, the strength of the dark-portal interaction on $\nu_\alpha$, versus the mediator mass.}} As in \figu{lelalpha}, the CMB bound on the neutrino lifetime excludes the couplings above the dotted line if the relic neutrinos are present at recombination. The hatched region, above $g_D |U_{\alpha 4}|^2/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of the mediator's longitudinal mode and, higher up, where perturbative unitarity fails; we make no claim there (Sec.~\ref{sec:data}). Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Limits on $g_D |U_{\alpha 4}|^2$, the strength of the dark-portal interaction on $\nu_\alpha$, versus the mediator mass.}} We set the mixing of $Z_D$ with the $Z$ to zero (Sec.~\ref{sec:models}). The CMB bound on the neutrino lifetime excludes the couplings above the dotted line, as in \figu{lelalpha}. The hatched region, above $g_D |U_{\alpha 4}|^2/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of the mediator's longitudinal mode and, higher up, where perturbative unitarity fails; we make no claim there (Sec.~\ref{sec:data}). Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. See Sec.~\ref{sec:results} for details.}
  \label{fig:dp}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -980,7 +980,7 @@ Their energies are more than $10^{10}$ times smaller than those of high-energy a
  \centering
  \includegraphics[width=\textwidth]{figures/limits_secret_interactions_scalar_fitted.pdf}
  % notebooks/paper_figures.ipynb, Sec. 2b, from output/analysis/limits_20261127
- \caption{\textbf{\textit{Limits on secret neutrino interactions (S$\nu$I) with a scalar mediator, versus its mass.}} The hatched region is where the field that the relics source, which we do not model, changes the neutrino masses and mixing. Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. For a coupling to one flavor, the CMB bound on the neutrino lifetime lies below the couplings shown. See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Limits on secret neutrino interactions (S$\nu$I) with a scalar mediator, versus its mass.}} In the hatched region, the field that the relics source shifts the squared neutrino masses by more than $10^{-3}\,\Delta m^2_{21}$. We do not model this field, so we make no claim there (Sec.~\ref{sec:data}). Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. For a coupling to one flavor, the CMB bound on the neutrino lifetime lies below the couplings shown. For a coupling to all flavors with Majorana neutrinos, it is the dotted line, as in \figu{lelalpha}. With Dirac neutrinos and a coupling to all flavors, the scalar causes no decays, so we find no limit at light masses. See Sec.~\ref{sec:results} for details.}
  \label{fig:si}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -988,7 +988,7 @@ Their energies are more than $10^{10}$ times smaller than those of high-energy a
  \centering
  \includegraphics[width=\textwidth]{figures/limits_secret_interactions_vector_fitted.pdf}
  % notebooks/paper_figures.ipynb, Sec. 2b, from output/analysis/limits_20261127
- \caption{\textbf{\textit{Limits on secret neutrino interactions (S$\nu$I) with a vector mediator, versus its mass.}} The hatched region, above $g/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of its longitudinal mode and, higher up, where perturbative unitarity fails (Sec.~\ref{sec:data}). Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. See Sec.~\ref{sec:results} for details.}
+ \caption{\textbf{\textit{Limits on secret neutrino interactions (S$\nu$I) with a vector mediator, versus its mass.}} The hatched region, above $g/M = 10^{-2}$~eV$^{-1}$, is where we leave out the scatterings of its longitudinal mode and, higher up, where perturbative unitarity fails; we make no claim there (Sec.~\ref{sec:data}). The dotted lines are the CMB bound on the neutrino lifetime, as in \figu{lelalpha}. Coupled to all flavors, the vector causes no decays, so we find no limit at light masses. Each existing bound is at the confidence level of its source, listed in \tabl{bounds}. See Sec.~\ref{sec:results} for details.}
  \label{fig:si_vector}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1001,7 +1001,7 @@ A scalar has no longitudinal mode, so the decays it causes when coupled to one f
 For the vector mediator, and for the scalar mediator with Dirac neutrinos, the mass states couple through $U^\dagger G U$ (Appendix~\ref{app:vertices}).
 A flavor-universal coupling, $G = g\,\mathbf{1}$, stays $g\,\mathbf{1}$ in the mass basis, since $U$ is unitary, so it causes no decays.
 As a result, these models have no limit at light masses.
-With Majorana neutrinos, the scalar mediator couples instead through $U^T G U = g\,U^T U$, which is not diagonal for a complex $U$, so neutrinos still decay.
+With Majorana neutrinos, the scalar mediator couples instead through $U^T G U = g\,U^T U$, which is not diagonal for a complex $U$, so neutrinos still decay. These decays and their limits depend on the CP-violation phase, fixed at its best fit (\tabl{params}).
 
 As for $L_e - L_\alpha$ and the dark portal, an existing bound is stronger than our limits at almost every mass.
 One exception is the scalar mediator with Majorana neutrinos coupled to $\nu_\tau$, for which laboratory bounds are weakest~\cite{Blinov:2019gcj}, or to all flavors.
@@ -1292,7 +1292,7 @@ Figure~\ref{fig:helicity} shows the flux relative to that without a new interact
 The lightest relic is then relativistic.
 The helicity of a Dirac relic nearly removes the scalar's resonance on it and deepens the vector's.
 Majorana relics have both helicities in equal numbers, so their helicity changes nothing.
-For a heavier lightest neutrino, with every relic slow, the helicity barely changes the flux.
+For a heavier lightest neutrino, with every relic slow, the helicity barely changes the flux. Reference~\cite{Petropavlova:2025baq} found, for neutrinos from individual sources, that the helicity of Dirac relics suppresses the scalar's resonance less as the relic mass grows.
 
 \section{Decays in a medium}
 \label{app:decay}

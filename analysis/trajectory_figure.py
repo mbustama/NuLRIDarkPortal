@@ -38,7 +38,7 @@ N_CORES = 4
 #: not the 495 TeV nearest it on a grid that ended at 30 PeV).
 GRID = {"E_min_eV": 1e13, "E_max_eV": 1e13 * 50.0 ** (119.0 / 58.0), "n_E_bins": 120, "n_z_bins": 80}
 
-ROWS = [("si", r"Secret interactions: scalar on $\nu_\tau$, $M = 10$ MeV, $g = 0.18$"),
+ROWS = [("si", r"Secret interactions: scalar on $\nu_\tau$, Majorana $\nu$, $M = 10$ MeV, $g = 0.18$"),
         ("dp", r"Dark portal: coupled to $\nu_\tau$, $M = 10^{-3}$ eV, $g_D |U_{\tau 4}|^2 = 5.6 \times 10^{-7}$"),
         ("le_20", r"Lepton-number $L_e - L_\mu$: $M = 10^{-20}$ eV (range 132 AU), $g' = 10^{-21}$"),
         # the same mass with a weaker coupling, where the Sun's potential sets the flavor (his request, 2026-11-28)
