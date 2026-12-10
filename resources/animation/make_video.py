@@ -800,9 +800,27 @@ def head_dot(ax, T, p, alpha, size=1.0, t=None):
     ax.scatter([p[0]], [p[1]], s=34 * size, color="white", alpha=alpha, lw=0, zorder=13, transform=T)
 
 
+#: Labels changed, by their text: {"shift": (dx, dy) added to the label's place, "text": new text, "until": the
+#: video's time by which it has faded out (with NOW set)}. Empty in the video; make_reel.py moves the ones its narrower
+#: frame would cut.
+LABEL_MOVE = {}
+NOW = None                                     # the video's time of the frame being drawn (set by make_reel.py)
+#: Whether a label's halo fades with it (make_reel.py); the video's labels keep the fixed one.
+HALO_FADES = False
+#: No labels at all (the thumbnail: no lone label on the picture, his rule for NuFlavorGalacticPlane's).
+NO_LABELS = False
+
+
 def label(ax, T, text, xy, xytext, alpha=1.0, fs=22, ha="center", color=WHITE, z=30, italic=False, halo=True):
     """A label at xytext with a leader that ends on its object, xy (no leader if xy is None)."""
-    if alpha <= 0.01:
+    if text in LABEL_MOVE:
+        m = LABEL_MOVE[text]
+        dx, dy = m.get("shift", (0.0, 0.0))
+        xytext = (xytext[0] + dx, xytext[1] + dy)
+        if "until" in m and NOW is not None:
+            alpha *= 1.0 - ramp(NOW, m["until"] - 0.4, m["until"])
+        text = m.get("text", text)
+    if alpha <= 0.01 or NO_LABELS:
         return
     kw = dict(arrowprops=dict(arrowstyle="-", lw=1.1, color=color, alpha=0.85 * alpha, shrinkA=3, shrinkB=0)) \
         if xy is not None else {}
@@ -810,7 +828,8 @@ def label(ax, T, text, xy, xytext, alpha=1.0, fs=22, ha="center", color=WHITE, z
                     color=color, alpha=alpha, zorder=z, xycoords=T, textcoords=T, style="italic" if italic else "normal",
                     **kw)
     if halo:
-        a.set_path_effects(HALO)
+        a.set_path_effects([patheffects.withStroke(linewidth=4, foreground=BG, alpha=0.85 * alpha)] if HALO_FADES
+                           else HALO)
 
 
 def wiggle(p0, p1, amp, n_waves, n=300):
@@ -1192,6 +1211,17 @@ def triangle(fig, t, a0):
     side), IceCube's MESE measurement at 68% and 95% C.L., one point per example and one without a new interaction."""
     fig.text(0.5, 0.935, "Flavor composition at Earth", ha="center", va="center", fontsize=32, color=WHITE, alpha=a0)
     ax = fig.add_axes([0.2, 0.15, 0.6, 0.75])
+    triangle_in(ax, t, a0)
+    # IceCube's key, outside the triangle (top left of the frame)
+    a_ic = a0 * ramp(t, 76.0, 77.0)
+    fig.patches.append(Rectangle((0.06, 0.80), 0.022, 0.03, transform=fig.transFigure, fc="#5b8fd1", ec="none",
+                                 alpha=0.85 * a_ic, zorder=90))
+    fig.text(0.09, 0.815, "IceCube's measurement", fontsize=22, color="#9cc0ec", va="center", alpha=a_ic, zorder=90)
+    fig.text(0.09, 0.775, r"68\% and 95\% C.L.", fontsize=19, color="#9cc0ec", va="center", alpha=a_ic, zorder=90)
+
+
+def triangle_in(ax, t, a0):
+    """The triangle's contents in ax (also the reel's)."""
     ax.set_xlim(-0.2, 1.2)
     ax.set_ylim(-0.17, 0.95)
     ax.set_aspect("equal")
@@ -1223,11 +1253,6 @@ def triangle(fig, t, a0):
     a_ic = a0 * ramp(t, 76.0, 77.0)
     ax.contourf(X, Y, C, levels=[0, 2.30], colors=["#5b8fd1"], alpha=0.85 * a_ic, zorder=2)
     ax.contourf(X, Y, C, levels=[2.30, 5.99], colors=["#5b8fd1"], alpha=0.35 * a_ic, zorder=2)
-    # IceCube's key, outside the triangle (top left of the frame)
-    fig.patches.append(Rectangle((0.06, 0.80), 0.022, 0.03, transform=fig.transFigure, fc="#5b8fd1", ec="none",
-                                 alpha=0.85 * a_ic, zorder=90))
-    fig.text(0.09, 0.815, "IceCube's measurement", fontsize=22, color="#9cc0ec", va="center", alpha=a_ic, zorder=90)
-    fig.text(0.09, 0.775, r"68\% and 95\% C.L.", fontsize=19, color="#9cc0ec", va="center", alpha=a_ic, zorder=90)
     # the points; no new interaction and secret interactions share a point: one leader, two lines of label
     fl = {k: _xy(*DATA[f"earth/{k}_flavor"][:2]) for k in ("none", "si", "dp", "le")}
     a = a0 * ramp(t, 77.0, 77.5)
@@ -1249,7 +1274,11 @@ def triangle(fig, t, a0):
 def spectrum(fig, t, a0):
     """The flux at Earth versus energy, relative to no new interaction (Fig. 7, bottom), for the full calculation."""
     fig.text(0.5, 0.935, "Energy spectrum at Earth", ha="center", va="center", fontsize=32, color=WHITE, alpha=a0)
-    bx = fig.add_axes([0.17, 0.235, 0.66, 0.635])
+    spectrum_in(fig.add_axes([0.17, 0.235, 0.66, 0.635]), t, a0)
+
+
+def spectrum_in(bx, t, a0, dips_x=2600.0):
+    """The spectrum's contents in bx (also the reel's); dips_x, the energy under which the dips' label is centered."""
     _style_axes(bx, a0)
     E = DATA["earth/E"] / 1e12
     bx.set_xscale("log")
@@ -1274,10 +1303,10 @@ def spectrum(fig, t, a0):
     if a_dip > 0:
         r = DATA["earth/si_ratio"]
         dips = [E[(E > lo) & (E < hi)][np.argmin(r[(E > lo) & (E < hi)])] for lo, hi in ((500, 2000), (3000, 9000))]
-        bx.text(2600.0, 0.27, r"Dips from absorption" "\n" r"on relic $\nu$", fontsize=21, color=FAM["si"][1], alpha=a_dip, ha="center",
+        bx.text(dips_x, 0.27, r"Dips from absorption" "\n" r"on relic $\nu$", fontsize=21, color=FAM["si"][1], alpha=a_dip, ha="center",
                 va="center", zorder=6, path_effects=HALO)
         for e in dips:
-            bx.annotate("", xy=(e, 0.01), xytext=(2600.0, 0.19), zorder=6,
+            bx.annotate("", xy=(e, 0.01), xytext=(dips_x, 0.19), zorder=6,
                         arrowprops=dict(arrowstyle="-", color=FAM["si"][1], lw=1.2, alpha=a_dip, shrinkA=0, shrinkB=0))
 
 
@@ -1310,79 +1339,13 @@ def limits(fig, t, preliminary=False):
     """Scenes 9a and 9c: the limits of the paper's figures (final, 2026-12-10), for the three examples' families, with
     the flavor composition at the sources fitted; the existing bounds and the CMB bound on the neutrino lifetime as the
     paper draws them; where it makes no claim, hatched."""
-    a0 = max(ramp(t, 89.0, 89.8) * (1 - ramp(t, 94.8, 95.4)), ramp(t, 102.8, 103.4) * (1 - ramp(t, 108.8, 109.4)))
+    a0, a_today, a_fut, a_old = limit_alphas(t)
     if a0 <= 0:
         return
-    a_today = a0 * (ramp(t, 89.8, 90.8) if t < 100.0 else 1.0)
-    a_fut = a0 * ramp(t, 103.8, 104.8)
-    a_old = a0 * ramp(t, 91.5, 92.3)
     for k, key in enumerate(("le", "dp", "si")):
-        (x0, x1), (y0, y1), ylab, name = LIMIT_AXES[key]
-        ax = fig.add_axes([0.07 + 0.322 * k, 0.245, 0.25, 0.59])
-        _style_axes(ax, a0)
-        bx, by, bm = DATA[f"limits/{key}/bounds_x"], DATA[f"limits/{key}/bounds_y"], DATA[f"limits/{key}/bounds_mask"]
-        if bm.any():
-            ax.contourf(bx, by, bm.astype(float), levels=[0.5, 1.5], colors=[EXISTING], alpha=0.75 * a0, zorder=0)
-            ax.contour(bx, by, bm.astype(float), levels=[0.5], colors=["#8a92a6"], linewidths=1.0, alpha=a0, zorder=0.5)
-        if a_fut > 0:
-            d = "proj_future_planA"
-            _region(ax, DATA[f"limits/{key}/{d}/lx"], DATA[f"limits/{key}/{d}/G"], DATA[f"limits/{key}/{d}/F"],
-                    FUTURE[1], FUTURE[0], a_fut, 0.55)
-        if a_today > 0:
-            d = "now_icecube"
-            _region(ax, DATA[f"limits/{key}/{d}/lx"], DATA[f"limits/{key}/{d}/G"], DATA[f"limits/{key}/{d}/F"],
-                    TODAY[1], TODAY[0], a_today, 0.9)
-        c = DATA[f"limits/{key}/cmb"]
-        if len(c):
-            ax.plot(c[:, 0], c[:, 1], color=WHITE, lw=1.8, ls=(0, (1, 1.6)), alpha=a0, zorder=6)
-            # its label under the line, along it: near the line's lower end for L_e - L_mu, midway for the dark portal
-            inside = np.flatnonzero((c[:, 1] > y0) & (c[:, 1] < y1) & (c[:, 0] > x0) & (c[:, 0] < x1))
-            if len(inside) > 1:
-                ya, yb = c[inside[0], 1], c[inside[-1], 1]
-                yc = ya + CMB_AT[key] * (yb - ya)
-                o = np.argsort(c[inside, 1])
-                xc = float(np.interp(yc, c[inside, 1][o], c[inside, 0][o]))
-                k0 = inside[np.argmin(np.abs(c[inside, 1] - yc))]
-                k1 = min(k0 + 1, inside[-1]) if k0 < inside[-1] else k0 - 1
-                pos = ax.get_position()                                  # the line's angle on screen
-                dx = (c[k1, 0] - c[k0, 0]) / (x1 - x0) * pos.width * W_IN
-                dy = (c[k1, 1] - c[k0, 1]) / (y1 - y0) * pos.height * H_IN
-                ang = float(np.degrees(np.arctan2(dy, dx)))
-                ang = ang - 180.0 if ang > 90.0 else (ang + 180.0 if ang < -90.0 else ang)
-                r = np.radians(ang)
-                ax.annotate("CMB", xy=(xc, yc), xytext=(4.0 * np.sin(r), -4.0 * np.cos(r)), textcoords="offset points",
-                            rotation=ang, rotation_mode="anchor", fontsize=17, color=WHITE, ha="center", va="top",
-                            alpha=a0, zorder=6, path_effects=HALO)
-        if key == "le" and a_old > 0:
-            e = DATA["limits/le/earlier"]
-            ax.plot(e[:, 0], e[:, 1], color=WHITE, lw=2.2, ls=(0, (5, 3)), alpha=a_old, zorder=6)
-            xe = -12.0
-            ye = float(np.interp(xe, e[:, 0], e[:, 1]))
-            ax.annotate("Earlier estimate", xy=(xe, ye), xytext=(-2.0, -29.5), fontsize=19, color=WHITE, ha="center",
-                        va="center", alpha=a_old, zorder=7, path_effects=HALO,
-                        arrowprops=dict(arrowstyle="-", color=WHITE, lw=1.1, alpha=a_old, shrinkA=4, shrinkB=0))
-        # where the paper makes no claim, hatched as in its figures
-        if f"limits/{key}/hatch_line" in DATA:
-            slope, cc = DATA[f"limits/{key}/hatch_line"]
-            xs = np.linspace(x0, x1, 200)
-            hx, hy = xs, slope * xs + cc
-        else:
-            hx, hy = DATA[f"limits/{key}/hatch_curve"].T
-        ax.fill_between(hx, np.maximum(hy, y0), y1 + 50.0, facecolor="none", edgecolor="#8a92a6", hatch="\\\\\\",
-                        lw=0.0, alpha=a0, zorder=5.5)
-        ax.plot(hx, hy, color="#8a92a6", lw=1.0, alpha=a0, zorder=5.5)
-        ax.set_xlim(x0, x1)
-        ax.set_ylim(y0, y1)
-        _decades(ax, "x", 10 if key == "le" else 5)
-        _decades(ax, "y", {"le": 10, "dp": 4, "si": 2}[key])
-        ax.set_ylabel(ylab, fontsize=22, color=WHITE, alpha=a0)
-        ax.set_xlabel(r"Mediator mass, $M$ [eV]", fontsize=22, color=WHITE, alpha=a0)
-        ax.set_title(name, fontsize=25, color=WHITE, alpha=a0, pad=12)
+        limit_panel_in(fig.add_axes([0.07 + 0.322 * k, 0.245, 0.25, 0.59]), key, a0, a_today, a_fut, a_old)
     # one legend for the three panels, above them (the paper's wording)
-    items = [(EXISTING, "#8a92a6", "Existing bounds", a0), (TODAY[0], TODAY[1], "Today: IceCube", a_today),
-             (FUTURE[0], FUTURE[1], "Forecast: eight telescopes, 10 yr each", a_fut),
-             ("none", "#8a92a6", "No claim made", a0)]
-    for k, (fc, ec, text, a) in enumerate(items):
+    for k, (fc, ec, text, a) in enumerate(limit_legend(a0, a_today, a_fut)):
         x = 0.05 + (0.0, 0.2, 0.38, 0.75)[k]
         fig.patches.append(Rectangle((x, 0.925), 0.022, 0.03, transform=fig.transFigure, fc=fc, ec=ec or fc, lw=2,
                                      alpha=a, zorder=90, hatch="\\\\\\" if fc == "none" else None))
@@ -1390,6 +1353,85 @@ def limits(fig, t, preliminary=False):
     if preliminary:
         fig.text(0.5, 0.52, "PRELIMINARY", fontsize=110, color=WHITE, alpha=0.07 * a0, ha="center", va="center",
                  rotation=12, zorder=91)
+
+
+def limit_alphas(t):
+    """The limits' scenes: the panels, today's limits, the forecast, the earlier estimate."""
+    a0 = max(ramp(t, 89.0, 89.8) * (1 - ramp(t, 94.8, 95.4)), ramp(t, 102.8, 103.4) * (1 - ramp(t, 108.8, 109.4)))
+    return (a0, a0 * (ramp(t, 89.8, 90.8) if t < 100.0 else 1.0), a0 * ramp(t, 103.8, 104.8),
+            a0 * ramp(t, 91.5, 92.3))
+
+
+def limit_legend(a0, a_today, a_fut):
+    """The limits' legend (the paper's wording): face color, edge color, text, alpha."""
+    return [(EXISTING, "#8a92a6", "Existing bounds", a0), (TODAY[0], TODAY[1], "Today: IceCube", a_today),
+            (FUTURE[0], FUTURE[1], "Forecast: eight telescopes, 10 yr each", a_fut),
+            ("none", "#8a92a6", "No claim made", a0)]
+
+
+def limit_panel_in(ax, key, a0, a_today, a_fut, a_old):
+    """One family's limits in ax (also the reel's)."""
+    (x0, x1), (y0, y1), ylab, name = LIMIT_AXES[key]
+    _style_axes(ax, a0)
+    bx, by, bm = DATA[f"limits/{key}/bounds_x"], DATA[f"limits/{key}/bounds_y"], DATA[f"limits/{key}/bounds_mask"]
+    if bm.any():
+        ax.contourf(bx, by, bm.astype(float), levels=[0.5, 1.5], colors=[EXISTING], alpha=0.75 * a0, zorder=0)
+        ax.contour(bx, by, bm.astype(float), levels=[0.5], colors=["#8a92a6"], linewidths=1.0, alpha=a0, zorder=0.5)
+    if a_fut > 0:
+        d = "proj_future_planA"
+        _region(ax, DATA[f"limits/{key}/{d}/lx"], DATA[f"limits/{key}/{d}/G"], DATA[f"limits/{key}/{d}/F"],
+                FUTURE[1], FUTURE[0], a_fut, 0.55)
+    if a_today > 0:
+        d = "now_icecube"
+        _region(ax, DATA[f"limits/{key}/{d}/lx"], DATA[f"limits/{key}/{d}/G"], DATA[f"limits/{key}/{d}/F"],
+                TODAY[1], TODAY[0], a_today, 0.9)
+    c = DATA[f"limits/{key}/cmb"]
+    if len(c):
+        ax.plot(c[:, 0], c[:, 1], color=WHITE, lw=1.8, ls=(0, (1, 1.6)), alpha=a0, zorder=6)
+        # its label under the line, along it: near the line's lower end for L_e - L_mu, midway for the dark portal
+        inside = np.flatnonzero((c[:, 1] > y0) & (c[:, 1] < y1) & (c[:, 0] > x0) & (c[:, 0] < x1))
+        if len(inside) > 1:
+            ya, yb = c[inside[0], 1], c[inside[-1], 1]
+            yc = ya + CMB_AT[key] * (yb - ya)
+            o = np.argsort(c[inside, 1])
+            xc = float(np.interp(yc, c[inside, 1][o], c[inside, 0][o]))
+            k0 = inside[np.argmin(np.abs(c[inside, 1] - yc))]
+            k1 = min(k0 + 1, inside[-1]) if k0 < inside[-1] else k0 - 1
+            pos = ax.get_position()                                  # the line's angle on screen
+            fw, fh = ax.figure.get_size_inches()
+            dx = (c[k1, 0] - c[k0, 0]) / (x1 - x0) * pos.width * fw
+            dy = (c[k1, 1] - c[k0, 1]) / (y1 - y0) * pos.height * fh
+            ang = float(np.degrees(np.arctan2(dy, dx)))
+            ang = ang - 180.0 if ang > 90.0 else (ang + 180.0 if ang < -90.0 else ang)
+            r = np.radians(ang)
+            ax.annotate("CMB", xy=(xc, yc), xytext=(4.0 * np.sin(r), -4.0 * np.cos(r)), textcoords="offset points",
+                        rotation=ang, rotation_mode="anchor", fontsize=17, color=WHITE, ha="center", va="top",
+                        alpha=a0, zorder=6, path_effects=HALO)
+    if key == "le" and a_old > 0:
+        e = DATA["limits/le/earlier"]
+        ax.plot(e[:, 0], e[:, 1], color=WHITE, lw=2.2, ls=(0, (5, 3)), alpha=a_old, zorder=6)
+        xe = -12.0
+        ye = float(np.interp(xe, e[:, 0], e[:, 1]))
+        ax.annotate("Earlier estimate", xy=(xe, ye), xytext=(-2.0, -29.5), fontsize=19, color=WHITE, ha="center",
+                    va="center", alpha=a_old, zorder=7, path_effects=HALO,
+                    arrowprops=dict(arrowstyle="-", color=WHITE, lw=1.1, alpha=a_old, shrinkA=4, shrinkB=0))
+    # where the paper makes no claim, hatched as in its figures
+    if f"limits/{key}/hatch_line" in DATA:
+        slope, cc = DATA[f"limits/{key}/hatch_line"]
+        xs = np.linspace(x0, x1, 200)
+        hx, hy = xs, slope * xs + cc
+    else:
+        hx, hy = DATA[f"limits/{key}/hatch_curve"].T
+    ax.fill_between(hx, np.maximum(hy, y0), y1 + 50.0, facecolor="none", edgecolor="#8a92a6", hatch="\\\\\\",
+                    lw=0.0, alpha=a0, zorder=5.5)
+    ax.plot(hx, hy, color="#8a92a6", lw=1.0, alpha=a0, zorder=5.5)
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    _decades(ax, "x", 10 if key == "le" else 5)
+    _decades(ax, "y", {"le": 10, "dp": 4, "si": 2}[key])
+    ax.set_ylabel(ylab, fontsize=22, color=WHITE, alpha=a0)
+    ax.set_xlabel(r"Mediator mass, $M$ [eV]", fontsize=22, color=WHITE, alpha=a0)
+    ax.set_title(name, fontsize=25, color=WHITE, alpha=a0, pad=12)
 
 
 # ------------------------------------------------------------------------------------------------ the stops
@@ -1405,6 +1447,38 @@ STOPS = [("The Universe", "universe", [("si", "Secret interactions"), ("dp", "Da
          ("Inside the Earth", "earth", [])]
 
 
+def stop_picture(ax, world, a):
+    """One stop's picture in ax (16:9; also the reel's)."""
+    if world == "universe":
+        cam = Cam(S_U[0] + 3.0, S_U[1] - 2.0, 9.0)
+        ax.set_xlim(cam.cx - cam.w / 2, cam.cx + cam.w / 2)
+        ax.set_ylim(cam.cy - cam.h / 2, cam.cy + cam.h / 2)
+        raster(ax, ax.transData, "universe", cam, a)
+        rel = _RELICS[(abs(_RELICS[:, 0] - cam.cx) < cam.w / 2) & (abs(_RELICS[:, 1] - cam.cy) < cam.h / 2)]
+        ax.scatter(*rel.T, s=5, color=RELIC, alpha=0.6 * a, lw=0, zorder=5)
+    elif world == "galaxy":
+        cam = Cam(0.0, 0.0, 44.0)
+        ax.set_xlim(-22.0, 22.0)
+        ax.set_ylim(-22.0 * ASPECT, 22.0 * ASPECT)
+        for nm in ("galaxy_bg", "galaxy", "galaxy_tint"):
+            raster(ax, ax.transData, nm, cam, a)
+    elif world == "sun":
+        cam = SUN_FULL
+        ax.set_xlim(cam.cx - cam.w / 2, cam.cx + cam.w / 2)
+        ax.set_ylim(cam.cy - cam.h / 2, cam.cy + cam.h / 2)
+        raster(ax, ax.transData, "sun_bg", cam, a)
+        raster(ax, ax.transData, "sun_tint", cam, 0.7 * a, z=0.5)
+        raster(ax, ax.transData, "sun", cam, a, z=1)
+        raster(ax, ax.transData, "earth_whole", cam, a, to_world=earth_to_sun, z=2)
+    else:
+        cam = Cam(0.0, 0.0, 22000.0)
+        ax.set_xlim(-11000.0, 11000.0)
+        ax.set_ylim(-11000.0 * ASPECT, 11000.0 * ASPECT)
+        raster(ax, ax.transData, "earth_bg", cam, a)
+        raster(ax, ax.transData, "earth_tint", cam, 0.7 * a, z=0.5)
+        raster(ax, ax.transData, "earth", cam, a, z=1)
+
+
 def stops(fig, t):
     a0 = ramp(t, 109.0, 109.8) * (1 - ramp(t, 115.6, 116.2))
     if a0 <= 0:
@@ -1417,34 +1491,7 @@ def stops(fig, t):
         ax.axis("off")
         ax.patch.set_alpha(0.0)
         a = a0 * ramp(t, 109.3 + 0.5 * k, 109.9 + 0.5 * k)
-        if world == "universe":
-            cam = Cam(S_U[0] + 3.0, S_U[1] - 2.0, 9.0)
-            ax.set_xlim(cam.cx - cam.w / 2, cam.cx + cam.w / 2)
-            ax.set_ylim(cam.cy - cam.h / 2, cam.cy + cam.h / 2)
-            raster(ax, ax.transData, "universe", cam, a)
-            rel = _RELICS[(abs(_RELICS[:, 0] - cam.cx) < cam.w / 2) & (abs(_RELICS[:, 1] - cam.cy) < cam.h / 2)]
-            ax.scatter(*rel.T, s=5, color=RELIC, alpha=0.6 * a, lw=0, zorder=5)
-        elif world == "galaxy":
-            cam = Cam(0.0, 0.0, 44.0)
-            ax.set_xlim(-22.0, 22.0)
-            ax.set_ylim(-22.0 * ASPECT, 22.0 * ASPECT)
-            for nm in ("galaxy_bg", "galaxy", "galaxy_tint"):
-                raster(ax, ax.transData, nm, cam, a)
-        elif world == "sun":
-            cam = SUN_FULL
-            ax.set_xlim(cam.cx - cam.w / 2, cam.cx + cam.w / 2)
-            ax.set_ylim(cam.cy - cam.h / 2, cam.cy + cam.h / 2)
-            raster(ax, ax.transData, "sun_bg", cam, a)
-            raster(ax, ax.transData, "sun_tint", cam, 0.7 * a, z=0.5)
-            raster(ax, ax.transData, "sun", cam, a, z=1)
-            raster(ax, ax.transData, "earth_whole", cam, a, to_world=earth_to_sun, z=2)
-        else:
-            cam = Cam(0.0, 0.0, 22000.0)
-            ax.set_xlim(-11000.0, 11000.0)
-            ax.set_ylim(-11000.0 * ASPECT, 11000.0 * ASPECT)
-            raster(ax, ax.transData, "earth_bg", cam, a)
-            raster(ax, ax.transData, "earth_tint", cam, 0.7 * a, z=0.5)
-            raster(ax, ax.transData, "earth", cam, a, z=1)
+        stop_picture(ax, world, a)
         fig.patches.append(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.006",
                                           transform=fig.transFigure, fc="none", ec="#59627a", lw=1.2, alpha=a,
                                           zorder=90))
@@ -1617,6 +1664,58 @@ def frame(t, dpi=100):
     return fig
 
 
+# ------------------------------------------------------------------------------------------------ the thumbnail
+
+#: The YouTube thumbnail, laid out as his other projects' (NuFlavorGalacticPlane's, NuFlavorSingleSource's,
+#: GeoneutrinoDecay's, as their sessions described them, 2026-12-10): 1280 x 720; a moment of the video on the left, no
+#: label on it; the paper's title on the right in large type (theirs 55-61 pt on a 16 x 9 inch frame), its lines fitted
+#: between title_x of the width; the arXiv number under it at 0.58 of the title's size, 1.3 line pitches below; a dark
+#: band behind the text, fading in across shade[0]-shade[1] of the width up to shade[2] opacity; no authors. The
+#: moment: the neutrino crossing the Earth, cut open on PREM's layers, in the tint of the potential (t, the video's
+#: time; the Earth's center at earth_x of the width, the view w km wide).
+THUMB = {"t": 65.6, "earth_x": 0.235, "w": 30000.0, "title_x": (0.485, 0.975), "pitch": 1.4, "arxiv": 0.58,
+         "shade": (0.40, 0.46, 0.92)}
+THUMB_LINES = ["New interactions of", "high-energy cosmic", "neutrinos: From the", "Hubble scale to Earth"]
+
+
+def thumbnail(path):
+    global NO_LABELS
+    assert " ".join(THUMB_LINES) == " ".join(TITLE), "THUMB_LINES must join to the paper's title"
+    fig = plt.figure(figsize=(16.0, 9.0), dpi=80, facecolor=BG)
+    w = THUMB["w"]
+    NO_LABELS = True
+    try:
+        draw_earth_world(fig, THUMB["t"], Cam((0.5 - THUMB["earth_x"]) * w, 0.0, w), 1.0)
+    finally:
+        NO_LABELS = False
+    x0, x1, amax = THUMB["shade"]
+    g = np.clip((np.linspace(0, 1, 800) - x0) / (x1 - x0), 0, 1)
+    sh = np.zeros((1, 800, 4))
+    sh[..., :3] = matplotlib.colors.to_rgb(BG)
+    sh[..., 3] = amax * g * g * (3 - 2 * g)
+    ov = fig.add_axes([0, 0, 1, 1], zorder=50)
+    ov.axis("off")
+    ov.imshow(sh, extent=(0, 1, 0, 1), aspect="auto", transform=ov.transAxes)
+    # the title's size: its longest line fitted between title_x
+    tl, tr = THUMB["title_x"]
+    probe = fig.text(0, 0, max(THUMB_LINES, key=len), fontsize=50.0)
+    fig.canvas.draw()
+    wid = probe.get_window_extent().width / fig.bbox.width
+    probe.remove()
+    size = 50.0 * (tr - tl) / wid
+    pitch = THUMB["pitch"] * size / 72.0 / 9.0            # figure fraction per line
+    n = len(THUMB_LINES) + (1.3 if ARXIV else 0.0)
+    ytop = 0.5 + (n - 1) * pitch / 2
+    for i, line in enumerate(THUMB_LINES):
+        fig.text(tl, ytop - i * pitch, line, fontsize=size, color=WHITE, va="center", ha="left", zorder=60)
+    if ARXIV:
+        fig.text(tl, ytop - (len(THUMB_LINES) - 1 + 1.3) * pitch, rf"arXiv:{ARXIV}", fontsize=THUMB["arxiv"] * size,
+                 color=BEAM, va="center", ha="left", zorder=60)
+    fig.savefig(path, dpi=80, facecolor=BG)
+    plt.close(fig)
+    print(f"{path}: 1280 x 720; title {size:.1f} pt" + (f", arXiv {THUMB['arxiv'] * size:.1f} pt" if ARXIV else ""))
+
+
 def render_still(t, path, dpi=100):
     fig = frame(t, dpi)
     fig.savefig(path, dpi=dpi, facecolor=BG)
@@ -1702,6 +1801,7 @@ def main():
     ap.add_argument("--span", default=None, help="t0:t1 in seconds, for a partial render")
     ap.add_argument("-j", "--jobs", type=int, default=1, help="processes (1 on the laptop)")
     ap.add_argument("--arxiv", default=None, help="the arXiv number for the cards, e.g. 2612.01234")
+    ap.add_argument("--thumbnail", action="store_true", help="the YouTube thumbnail -> build/youtube_thumbnail.png")
     ap.add_argument("--frames", default=None, help=argparse.SUPPRESS)      # a chunk: k0:k1, with --fps, --out
     ap.add_argument("--fps", type=int, default=30, help=argparse.SUPPRESS)
     ap.add_argument("--out", default=None, help=argparse.SUPPRESS)
@@ -1711,6 +1811,10 @@ def main():
         ARXIV = a.arxiv
     verify()
     setup()
+    if a.thumbnail:
+        os.makedirs(BUILD, exist_ok=True)
+        thumbnail(os.path.join(BUILD, "youtube_thumbnail.png"))
+        return
     if a.frames:
         k0, k1 = (int(x) for x in a.frames.split(":"))
         render_frames(a.out, a.dpi, a.fps, k0, k1)
