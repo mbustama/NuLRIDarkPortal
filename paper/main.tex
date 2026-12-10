@@ -157,7 +157,8 @@ Future limits would improve on existing ones only in narrow cases.
 Section~\ref{sec:models} introduces the mediators and the processes through which they act.
 Section~\ref{sec:trip} describes the trip and how the new interactions change the flavor composition and the spectrum, Sec.~\ref{sec:data} the data and the statistical method, and Sec.~\ref{sec:results} our limits.
 Section~\ref{sec:conclusions} summarizes.
-The appendices give the vertices of each model, the transport in full, the thermal rates, the decays in a medium, the collision terms, the existing bounds, and how our limits differ from an earlier estimate of them.
+The appendices give the interaction vertices, the transport in full, thermal rates, decays in a medium, collision terms, existing bounds, and how our limits differ from an earlier estimate of them.
+Files containing our limits and the code to produce  figures are in \Ref~\cite{NuNewInteractionsCosmicRepo}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -166,23 +167,15 @@ The appendices give the vertices of each model, the transport in full, the therm
 
 We consider three families of mediators, which act on high-energy neutrinos in different ways.
 \begin{description}
- \item[{\boldmath$L_e - L_\alpha$}] The gauge boson of $L_e - L_\alpha$~\cite{He:1990pn, Foot:1990mn, He:1991qd} couples to electrons, so the electrons in ordinary matter source a potential that changes the flavor of the neutrinos.
- We take the neutrinos to be Majorana, as in the main analysis of \Ref~\cite{Dror:2020fbh}.
- With Dirac neutrinos, a decay that flips the helicity of the neutrino would yield an undetectable right-handed neutrino instead of an antineutrino.
+ \item[{\boldmath$L_e - L_\alpha$}] The gauge boson of lepton-number symmetries $L_e - L_\alpha$~\cite{He:1990pn, Foot:1990mn, He:1991qd} couples to electrons, so the electrons in ordinary matter source a potential that changes the flavor of the neutrinos.
+ We take the neutrinos to be Majorana, as in the main analysis of \Ref~\cite{Dror:2020fbh}, since for Dirac neutrinos the couplings of the mediator would depend on the charges of the right-handed neutrinos, which the model leaves free.
+ Also, for Dirac neutrinos, helicity-flipping decays would yield an undetectable right-handed neutrino instead of an antineutrino.
  \item[Dark portal] A dark gauge boson couples only to a dark neutrino, so it reaches the known neutrinos through their mixing with it~\cite{Bertuzzo:2018itn, Jana:2026pwx}.
  The neutrinos are Majorana, since the model generates their masses through an inverse seesaw, which breaks lepton number~\cite{Bertuzzo:2018ftf, Jana:2026pwx}.
  \item[Secret interactions] A scalar or vector mediator couples to neutrinos alone~\cite{Berryman:2022hds}.
  We consider both Majorana and Dirac neutrinos, since it is unknown which they are~\cite{Barenboim:2026mvn} and the two give different fluxes of high-energy neutrinos~\cite{Esteban:2021tub}.
 \end{description}
 All three can act through neutrino decays~\cite{Beacom:2002vi, Shoemaker:2015qul, Bustamante:2016ciw, Denton:2018aml, Bustamante:2020niz} and through collisions with relic neutrinos.
-
-Figure~\ref{fig:vertices} shows the vertex through which each mediator couples to neutrinos, with the coupling defined in Eqs.~(\ref{equ:lag_le}) and (\ref{equ:g_dp})--(\ref{equ:lag_v}).
-For Majorana neutrinos, the vertex of a scalar joins two neutrinos.
-For Dirac neutrinos, it turns a left-handed neutrino into a right-handed one.
-
-Figure~\ref{fig:processes} shows every process that our calculation includes, built from these vertices, with a vector mediator and, below it, with a scalar one: (a) the potential of ordinary matter; (b) resonant absorption on a relic neutrino; (c, d) scattering on a relic, through the $t$ and $u$ channels; (e) the production of a pair of mediators; (f) the decay of the mediator; and (g) the decay of a neutrino into a lighter one and the mediator.
-Panel~(h) shows the coupling of the longitudinal mode of a vector mediator, which acts like a scalar at high energies.
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure*}[t!]
  \centering
@@ -195,6 +188,14 @@ Panel~(h) shows the coupling of the longitudinal mode of a vector mediator, whic
  \label{fig:processes}
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Figure~\ref{fig:vertices} shows the vertex through which each mediator couples to neutrinos, with the coupling defined in Eqs.~(\ref{equ:lag_le}) and (\ref{equ:g_dp})--(\ref{equ:lag_v}).
+For Majorana neutrinos, the vertex of a scalar joins two neutrinos.
+For Dirac neutrinos, it turns a left-handed neutrino into a right-handed one.
+
+Figure~\ref{fig:processes} shows every process that our calculation includes, built from these vertices, with a vector mediator and, below it, with a scalar one: (a) the potential of ordinary matter; (b) resonant absorption on a relic neutrino; (c, d) scattering on a relic, through the $t$ and $u$ channels; (e) the production of a pair of mediators; (f) the decay of the mediator; and (g) the decay of a neutrino into a lighter one and the mediator.
+Panel~(h) shows the coupling of the longitudinal mode of a vector mediator, which acts like a scalar at high energies.
+
 
 \subsubsection{\texorpdfstring{$L_e - L_\alpha$}{Le - Lalpha}}
 Long-range forces coupled to conserved charges were first proposed for baryon number~\cite{Lee:1955vk} and later for the lepton-flavor numbers~\cite{Okun:1995dn}.
@@ -1712,7 +1713,7 @@ Third, we add the decays and the collisions with the relics, which give our limi
 From $10^{-22}$ to $10^{-10}$~eV, the decays set them, 3 to 8 orders of magnitude weaker than those of the earlier method with our data.
 At lighter masses, the decays and the scatterings on the relics disfavor couplings that the potential alone leaves allowed.
 
-\clearpage
+% \clearpage
 \bibliography{refs}
 
 \end{document}
