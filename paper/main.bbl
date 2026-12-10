@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{159}%
+\begin{thebibliography}{160}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -280,9 +280,10 @@
   {08}}\bibfield  {number} {\bibinfo  {number} { (2023)},\ \bibinfo {pages}
   {113}},\ }\Eprint {https://arxiv.org/abs/2305.03675} {arXiv:2305.03675
   [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Beacom}\ \emph {et~al.}(2003)\citenamefont {Beacom},
-  \citenamefont {Bell}, \citenamefont {Hooper}, \citenamefont {Pakvasa},\ and\
-  \citenamefont {Weiler}}]{Beacom:2002vi}%
+\bibitem [{\citenamefont {Beacom}\ \emph
+  {et~al.}(2003{\natexlab{a}})\citenamefont {Beacom}, \citenamefont {Bell},
+  \citenamefont {Hooper}, \citenamefont {Pakvasa},\ and\ \citenamefont
+  {Weiler}}]{Beacom:2002vi}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
   {Beacom}}, \bibinfo {author} {\bibfnamefont {N.~F.}\ \bibnamefont {Bell}},
@@ -292,7 +293,7 @@
   {\bibinfo {title} {{Decay of high-energy astrophysical neutrinos}},\ }\href
   {https://doi.org/10.1103/PhysRevLett.90.181301} {\bibfield  {journal}
   {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {90}},\
-  \bibinfo {pages} {181301} (\bibinfo {year} {2003})},\ \Eprint
+  \bibinfo {pages} {181301} (\bibinfo {year} {2003}{\natexlab{a}})},\ \Eprint
   {https://arxiv.org/abs/hep-ph/0211305} {arXiv:hep-ph/0211305} \BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Shoemaker}\ and\ \citenamefont
@@ -1353,6 +1354,23 @@
   Telescope}},\ }\href {https://doi.org/10.22323/1.444.1080} {\bibfield
   {journal} {\bibinfo  {journal} {PoS}\ }\textbf {\bibinfo {volume}
   {ICRC2023}},\ \bibinfo {pages} {1080} (\bibinfo {year} {2023})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Beacom}\ \emph
+  {et~al.}(2003{\natexlab{b}})\citenamefont {Beacom}, \citenamefont {Bell},
+  \citenamefont {Hooper}, \citenamefont {Pakvasa},\ and\ \citenamefont
+  {Weiler}}]{Beacom:2003nh}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
+  {Beacom}}, \bibinfo {author} {\bibfnamefont {N.~F.}\ \bibnamefont {Bell}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Hooper}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Pakvasa}},\ and\ \bibinfo {author}
+  {\bibfnamefont {T.~J.}\ \bibnamefont {Weiler}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Measuring flavor ratios of high-energy astrophysical
+  neutrinos}},\ }\href {https://doi.org/10.1103/PhysRevD.68.093005} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {68}},\ \bibinfo {pages} {093005} (\bibinfo {year} {2003}{\natexlab{b}})},\
+  \bibinfo {note} {[Erratum: Phys.~Rev.~D 72, 019901 (2005)]},\ \Eprint
+  {https://arxiv.org/abs/hep-ph/0307025} {arXiv:hep-ph/0307025} \BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {{IceCube
   Collaboration}}(2026)}]{IceCube:IceTracksDR2}%

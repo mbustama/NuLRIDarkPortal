@@ -731,6 +731,25 @@ IceCube does not publish the correlations between the flux segments, so we take 
 The measurements of the flavor composition and of the spectrum share events (51\% of the MESE cascades and 37\% of the MESE tracks~\cite{IceCube:2025ewu}), which the product of their likelihoods counts twice.
 A joint fit would need the joint distribution of the energies and directions of the MESE events, which IceCube has not released~\cite{IceCube:2025ole}.
 
+\subsubsection{Future telescopes}
+\label{sec:telescopes}
+Our forecasts combine eight neutrino telescopes: IceCube, KM3NeT/ARCA~\cite{KM3Net:2016zxf}, and Baikal-GVD~\cite{Baikal-GVD:2020irv}, which take data today, and P-ONE~\cite{P-ONE:2020ljt}, TRIDENT~\cite{TRIDENT:2022hql}, NEON~\cite{Zhang:2024slv}, HUNT~\cite{Huang:2023mzt}, and IceCube-Gen2~\cite{IceCube-Gen2:2020qha}, which are under construction or planned.
+IceCube and IceCube-Gen2 use the ice at the South Pole.
+The others use water, in the Mediterranean Sea (KM3NeT/ARCA), Lake Baikal (Baikal-GVD), the Pacific Ocean (P-ONE), and the South China Sea (TRIDENT, NEON, and HUNT, the last at one of its candidate sites).
+Their instrumented volumes range from about 0.4~km$^3$ (P-ONE) to 34~km$^3$ (HUNT), against 1~km$^3$ for IceCube.
+Each telescope takes data for ten years at full size.
+Since IceCube-Gen2 contains IceCube, our combination counts IceCube twice, as if IceCube-Gen2 were built after IceCube's ten years.
+
+Each telescope detects three kinds of events, which come from different flavors~\cite{Beacom:2003nh}: tracks, mostly from $\nu_\mu$; showers, from $\nu_e$ and $\nu_\tau$ and from the neutral-current interactions of every flavor; and double cascades, from $\nu_\tau$ only~\cite{Learned:1994wg}.
+We take the response of each telescope to each kind of event from \Ref~\cite{Bustamante:2026kbl}.
+For IceCube, these are its public responses, for the through-going tracks of its release IceTracks-DR2~\cite{IceCube:IceTracksDR2} and for the MESE showers and double cascades~\cite{IceCube:2025ole}.
+For the other telescopes, they are IceCube's responses moved to the site of each telescope and scaled to its size.
+Moving a response follows each direction across the local sky over a day, so that the absorption in the Earth depends on the local zenith angle.
+Scaling multiplies the shower rates by the ratio of instrumented volumes and the track rates by the ratio of effective areas.
+Wherever a collaboration has published part of a response, such as an effective area, a resolution, a selection, or a background, that part replaces IceCube's.
+P-ONE, NEON, and HUNT, with no published shower selection, use that of KM3NeT/ARCA.
+Reference~\cite{Bustamante:2026kbl} checks each response against the event rates and discovery potentials published by its collaboration.
+
 \subsubsection{Expected events}
 Only our forecast limits come from event counts, not our present ones.
 In bin $k$ of an event sample, we expect
@@ -742,8 +761,7 @@ where $T$ is the exposure time, $\Phi_\alpha$ is the flux of flavor $\alpha$ at 
 The flux depends on direction, through the crossing of the Earth and the Milky Way, so we compute it in 20 bands of declination of equal solid angle.
 
 \smallskip
-\textit{Future telescopes.}---We use the detector models of \Ref~\cite{Bustamante:2026kbl}, built from IceCube's public detector responses and from the published performance of each telescope, at its own site and size.
-Each model gives the events from a source at a given declination, accounting for the absorption in the Earth and for the rotation of the Earth over a day.
+\textit{Forecasts.}---The responses of Sec.~\ref{sec:telescopes} give the events from a source at a given declination.
 We sum them over our declination bands, weighted by their solid angle.
 We bin the tracks in declination and reconstructed energy, and the showers and double cascades in reconstructed energy only.
 With $n_k$ the events expected in bin $k$ without a new interaction, the likelihood is Poisson,
@@ -770,16 +788,17 @@ Secret interactions remove events at high energies, while the neutrinos that abs
 The tracks' directions add information, since the background and the effect change with declination.
 
 \subsubsection{The flux in the fits}
-\tabl{params} lists the parameters of the fits: the mass and the coupling of the mediator, which we scan, and every other parameter, over which we minimize, with its range or prior.
+\tabl{params} lists the parameters of the fits: the mass and the coupling of the mediator, which we scan, and every other parameter, over which we profile, with its range or prior.
 The astrophysical flux is the broken power law of \equ{bpl}, with a free normalization and free spectral indices above and below a break fixed at 24.5~TeV, where IceCube's fit places it~\cite{IceCube:2025tgp, IceCube:2025ewu}.
 We assume source spectra no steeper than $E^{-3}$ above the break (\tabl{params}).
 The Galactic component~\cite{Schwefer:2022zly} has a normalization with a Gaussian prior centered on that fitted by IceCube~\cite{IceCube:2026plr}.
+
 We run every fit twice: once with the source flavor composition fixed to that of pion decay, $(1/3, 2/3, 0)_{\rm S}$, and once with it fitted, with free fractions of $\nu_e$ at the extragalactic and the Galactic sources~\cite{Bustamante:2026knw} and no $\nu_\tau$.
 The production mechanism is unknown, so the flavor composition at the sources can only be inferred from the one measured at Earth~\cite{Bustamante:2019sdb}.
 That composition already includes the effect of any new interaction, which the inference would assign to the sources.
 Our limit figures show the fits with the composition fitted.
 Appendix~\ref{app:params} compares the two for $L_e - L_\mu$.
-The limits for pion-decay sources are in our GitHub repository~\cite{NuNewInteractionsCosmicRepo}.
+The limits for pion-decay sources are in \Ref~\cite{NuNewInteractionsCosmicRepo}.
 
 The lightest neutrino mass varies, in normal ordering, with a prior from cosmology on the sum of the masses~\cite{Planck:2018vyg}.
 We fix the mixing parameters to the best fit of NuFIT~6.1~\cite{Esteban:2024eli, NuFIT61}, from experiments below 1~TeV, and assume that they do not change up to the energies of our neutrinos.
@@ -788,7 +807,7 @@ Letting the mixing parameters vary within their present uncertainties barely cha
 For the future telescopes, the effect would be smaller still: by the time they take data, oscillation experiments now running or being built are expected to have narrowed these uncertainties~\cite{Song:2020nfh}.
 
 \subsubsection{Backgrounds and detector systematics}
-The spectrum and flavor measurements already account for their backgrounds, so we model backgrounds only for the event samples.
+The spectrum and flavor measurements already account for their backgrounds, so we model backgrounds only for the event samples of our forecasts.
 We do not let a new interaction act on atmospheric neutrinos.
 
 For the future telescopes, the backgrounds and their uncertainties are those of the detector models~\cite{Bustamante:2026kbl}.
@@ -796,7 +815,7 @@ For the atmospheric neutrinos, these models follow IceCube's joint analysis of t
 \tabl{nuisances} lists their parameters and priors.
 
 For IceCube's through-going tracks, the background is atmospheric neutrinos, conventional and prompt, which we compute with MCEq~\cite{Fedynitch:2015zma}, using the hadronic interaction model SIBYLL-2.3d~\cite{Riehn:2019jet} and the cosmic-ray flux H3a~\cite{Gaisser:2011klf}.
-For the MESE events, we take the atmospheric neutrinos and muons of the release.
+For the MESE events, we take the atmospheric neutrinos and muons of their data release.
 
 \subsubsection{Computing limits}
 \label{sec:limits}
@@ -890,7 +909,7 @@ For the vector of secret interactions, the limits come from the $t$ and $u$ chan
 At MeV masses, resonant absorption lowers the limits in narrow dips.
 Between the dips, the limits come again from the hard collisions.
 
-Figures~\ref{fig:lelalpha}--\ref{fig:si_vector} also show the median limits that eight future telescopes would set after ten years each, if there is no new interaction (Sec.~\ref{sec:data}).
+Figures~\ref{fig:lelalpha}--\ref{fig:si_vector} also show the median limits that \mbox{IceCube} and seven future telescopes (IceCube-Gen2~\cite{IceCube-Gen2:2020qha}, KM3NeT/ARCA~\cite{KM3Net:2016zxf}, Baikal-GVD~\cite{Baikal-GVD:2020irv}, P-ONE~\cite{P-ONE:2020ljt}, TRIDENT~\cite{TRIDENT:2022hql}, NEON~\cite{Zhang:2024slv}, and HUNT~\cite{Huang:2023mzt}) would set after ten years each, if there is no new interaction (Sec.~\ref{sec:data}).
 Together, these telescopes would detect about 30 times as many astrophysical neutrinos as IceCube alone (\tabl{data}) and lower the disfavored couplings by a factor of 2 to 70, as a median over the masses of each model.
 Where the hard collisions set the limits, the gain is small, since their rate grows as $g^4$: measuring the flux ten times more precisely lowers the coupling by a factor of only 1.8.
 At the resonances, the couplings fall by up to about three orders of magnitude.
@@ -901,7 +920,7 @@ Appendix~\ref{app:bounds} shows each of them separately.
 \subsubsection{\texorpdfstring{$L_e - L_\mu$ and $L_e - L_\tau$}{Le - Lmu and Le - Ltau}}
 \label{sec:lelalpha}
 Figure~\ref{fig:lelalpha} shows the present and forecast limits on the couplings of $L_e - L_\mu$ and $L_e - L_\tau$, with the flavor composition at the sources fitted.
-Up to about $10^{-2}$~eV, the edges of the regions follow constant $g'/M$, as does the rate of the decays that set them (Sec.~\ref{sec:models}).
+Up to $M \sim 10^{-2}$~eV, the edges of the regions follow constant $g'/M$, as does the rate of the decays that set them (Sec.~\ref{sec:models}).
 From $10^{-22}$ to $10^{-14}$~eV, the decays from the Sun on set the present limits on $L_e - L_\mu$, since the potentials of the Sun and the Earth speed these decays up (Sec.~\ref{sec:sun}).
 These potentials grow as $g'^2$, so the edge of the present region there departs from constant $g'/M$.
 Without the decays, the couplings along these edges would not be disfavored (\figu{ingredients}), except at the lightest masses, where scatterings on the relic neutrinos also reduce the flux.
@@ -942,7 +961,7 @@ With the whole trip computed, no such range of masses remains (Sec.~\ref{sec:ear
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsubsection{The dark portal}
+\subsubsection{Dark neutrino portal}
 Figure~\ref{fig:dp} shows the limits on $g_D |U_{\alpha 4}|^2$, the strength of the dark-portal interaction on $\nu_\alpha$ [\equ{g_dp}], for a mediator coupled to each flavor.
 As for $L_e - L_\alpha$, at the lightest masses, the decays through the longitudinal mode set the limits, so their lower edge follows a fixed $g_D |U_{\alpha 4}|^2/M$.
 These decays turn the flux into mostly $\nu_1$, whose flavor composition IceCube disfavors (Sec.~\ref{sec:effects}).
@@ -971,7 +990,7 @@ Their energies are more than $10^{10}$ times smaller than those of high-energy a
 \end{figure*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsubsection{Secret interactions}
+\subsubsection{Secret neutrino interactions}
 Figures~\ref{fig:si} and~\ref{fig:si_vector} show the limits on secret interactions with a scalar and a vector mediator, with Majorana or Dirac neutrinos, coupled to one flavor or to all of them.
 For a vector coupled to one flavor, the decays through the longitudinal mode, whose coupling grows as $g\,m_\nu/M$ [\equ{goldstone}], set the limits at light masses, so their edge follows a fixed $g/M$.
 A scalar has no longitudinal mode, so the decays it causes when coupled to one flavor do not depend on $M$, which makes its limits horizontal.
@@ -1036,12 +1055,13 @@ At the lightest masses, its limits are too weak, because it leaves out decays an
 Together, they deplete the flux more than decays alone, because scatterings return neutrinos to the heavier states, which decay again.
 
 Present IceCube data do not significantly favor any of the new interactions.
-\textbf{Existing bounds are stronger than our limits for all three families, at nearly every mass.}
+\textbf{Existing bounds---from astrophysics, laboratory tests, and cosmology---are stronger than ours from high-energy astrophysical neutrinos for the three families of models, at nearly every mediator mass.}
+
 For $L_e - L_\mu$ and $L_e - L_\tau$, they are stronger at every mass, contrary to earlier claims~\cite{Bustamante:2018mzu, Agarwalla:2023sng}.
 At the lightest masses, ours are surpassed only by the CMB bound on the neutrino lifetime, which assumes the relic neutrinos are present at recombination.
 The same bound is stronger for the dark portal wherever decays occur.
 For secret interactions, the exception is a scalar with Majorana neutrinos coupled to $\nu_\tau$ or equally to all flavors, where ours surpass laboratory and astrophysical bounds from 1~keV to about 1~MeV.
-\textbf{Since Big-Bang nucleosynthesis excludes these masses in a standard cosmology, our limits are stronger than every existing bound only in a resonant dip at a few MeV.}
+\textbf{Since Big-Bang nucleosynthesis excludes these masses in a standard cosmology, limits from high-energy astrophysical neutrinos are stronger than every existing bound only in a resonant dip at a few MeV.}
 
 Together with IceCube, seven planned neutrino telescopes (IceCube-Gen2~\cite{IceCube-Gen2:2020qha}, KM3NeT/ARCA~\cite{KM3Net:2016zxf}, Baikal-GVD~\cite{Baikal-GVD:2020irv}, P-ONE~\cite{P-ONE:2020ljt}, TRIDENT~\cite{TRIDENT:2022hql}, NEON~\cite{Zhang:2024slv}, and HUNT~\cite{Huang:2023mzt}), each taking data for ten years, would detect about 30 times as many astrophysical neutrinos as IceCube alone.
 With these larger samples, which we have modeled in detail, they could improve the limits by factors of 2--70, depending on the model.
