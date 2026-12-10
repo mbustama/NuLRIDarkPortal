@@ -56,7 +56,23 @@
    "points": 183
   }
  ],
- "later_records": [],
+ "later_records": [
+  "rerun_sd.le_ltau_ul_fx_m1_gm5p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_m3_gm3p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm11_gm17p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm12_gm18p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm14_gm20p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm16_gm21p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm18_gm23p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm1_gm3p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm1_gm7p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm20_gm24p5.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm3_gm5p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm3_gm9p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm5_gm11p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm7_gm13p0.jsonl",
+  "rerun_sd.le_ltau_ul_fx_mm9_gm15p0.jsonl"
+ ],
  "not_modelled": {
   "not_perturbative": {
    "slope": 1.0,
@@ -199,11 +215,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -24.08,
+     -24.075,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -24.08,
+   "lowest_excluded_log10_g": -24.075,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -212,11 +228,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -23.08,
+     -23.075,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -23.08,
+   "lowest_excluded_log10_g": -23.075,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -225,11 +241,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -22.08,
+     -22.115,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -22.08,
+   "lowest_excluded_log10_g": -22.115,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -238,11 +254,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -21.08,
+     -21.085,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -21.08,
+   "lowest_excluded_log10_g": -21.085,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -251,11 +267,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -20.08,
+     -20.075,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -20.08,
+   "lowest_excluded_log10_g": -20.075,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -264,11 +280,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -19.08,
+     -19.135,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -19.08,
+   "lowest_excluded_log10_g": -19.135,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -277,11 +293,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -18.075,
+     -18.255,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -18.075,
+   "lowest_excluded_log10_g": -18.255,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -290,11 +306,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -17.35,
+     -17.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -17.35,
+   "lowest_excluded_log10_g": -17.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -303,11 +319,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -16.35,
+     -16.41,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -16.35,
+   "lowest_excluded_log10_g": -16.41,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -316,11 +332,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -15.35,
+     -15.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -15.35,
+   "lowest_excluded_log10_g": -15.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -329,11 +345,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -14.35,
+     -14.39,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -14.35,
+   "lowest_excluded_log10_g": -14.39,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -342,11 +358,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -13.35,
+     -13.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -13.35,
+   "lowest_excluded_log10_g": -13.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -355,11 +371,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -12.35,
+     -12.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -12.35,
+   "lowest_excluded_log10_g": -12.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -368,11 +384,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -11.35,
+     -11.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -11.35,
+   "lowest_excluded_log10_g": -11.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -381,11 +397,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -10.35,
+     -10.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -10.35,
+   "lowest_excluded_log10_g": -10.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -394,11 +410,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -9.35,
+     -9.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -9.35,
+   "lowest_excluded_log10_g": -9.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -407,11 +423,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -8.35,
+     -8.395,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -8.35,
+   "lowest_excluded_log10_g": -8.395,
    "limit_below_grid": false,
    "all_couplings_computed": false
   },
@@ -420,11 +436,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -7.355,
+     -7.415,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -7.355,
+   "lowest_excluded_log10_g": -7.415,
    "limit_below_grid": false,
    "all_couplings_computed": true
   },
@@ -433,11 +449,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -4.99,
+     -6.19,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -4.99,
+   "lowest_excluded_log10_g": -6.19,
    "limit_below_grid": false,
    "all_couplings_computed": true
   },
@@ -446,11 +462,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -2.425,
+     -4.74,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -2.425,
+   "lowest_excluded_log10_g": -4.74,
    "limit_below_grid": false,
    "all_couplings_computed": true
   },
@@ -459,11 +475,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -2.415,
+     -3.74,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -2.415,
+   "lowest_excluded_log10_g": -3.74,
    "limit_below_grid": false,
    "all_couplings_computed": true
   },
@@ -472,11 +488,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -2.42,
+     -2.75,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -2.42,
+   "lowest_excluded_log10_g": -2.75,
    "limit_below_grid": false,
    "all_couplings_computed": true
   },
@@ -485,11 +501,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -2.365,
+     -2.37,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -2.365,
+   "lowest_excluded_log10_g": -2.37,
    "limit_below_grid": false,
    "all_couplings_computed": true
   },
@@ -498,11 +514,11 @@
    "read": true,
    "excluded_log10_g": [
     [
-     -2.345,
+     -2.34,
      -2.0
     ]
    ],
-   "lowest_excluded_log10_g": -2.345,
+   "lowest_excluded_log10_g": -2.34,
    "limit_below_grid": false,
    "all_couplings_computed": true
   },

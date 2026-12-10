@@ -1,0 +1,15 @@
+# Luo, Rodejohann & Xu, arXiv:2011.13059 (Part II), Fig. 6, blue dashed 'Planck 2018', annihilation nu_L nubar_L -> nu_R nubar_R via phi (subcase III-2),
+# coupling g_nu B Fbar nu_R + h.c. with B = phi, F = nu_L = our Dirac G (one flavor); shown from 100 MeV (their axis start) to 1 GeV (ours)
+# method: vector paths (PyMuPDF), axes calibrated on the PDF tick labels; excluded side: above
+# columns: log10(M/eV)  log10(G), our coupling (scalar -kappa phi G nubar nu, kappa = 1/2 Majorana, 1 Dirac; vector -V G nubar gamma P_L nu)
+8.00000 -3.97790
+8.10000 -3.92750
+8.20000 -3.88040
+8.30000 -3.83710
+8.40010 -3.78390
+8.50010 -3.72820
+8.60010 -3.68010
+8.70010 -3.62570
+8.80010 -3.56240
+8.90020 -3.51480
+9.00020 -3.46800

@@ -278,7 +278,7 @@ VERTICES = [
                                      arrows=(0, 0)), "Secret interactions,\nscalar, Majorana", r"$G_{\alpha\beta}$"),
     (lambda ax, cx, cy: _vertex_legs(ax, cx, cy, r"$\nu_{L\alpha}$", r"$\bar\nu_{R\beta}$", "scalar", r"$\phi$",
                                      arrows=(0, 0)), "Secret interactions,\nscalar, Dirac",
-     r"$G_{\alpha\beta}$, $\nu_L \to \nu_R$"),
+     r"$G_{\alpha\beta}$, $\nu_L \leftrightarrow \nu_R$"),
 ]
 
 

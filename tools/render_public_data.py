@@ -27,17 +27,20 @@ sys.path.insert(0, SOURCE)
 from analysis import exclusion as ex  # noqa: E402
 
 #: The paper, in one place.
-PAPER = {"title": "New interactions of high-energy cosmic neutrinos, from the Hubble scale to Earth",
-         "authors": ["Mauricio Bustamante", "Sudipta Das", "Sanjib Kumar Agarwalla"],
+PAPER = {"title": "New interactions of high-energy cosmic neutrinos: From the Hubble scale to Earth",
+         "authors": ["Mauricio Bustamante", "Maria Petropavlova", "Sudipta Das", "Sanjib Kumar Agarwalla"],
          "arxiv": None,
          "repository": "https://github.com/mbustama/nu-new-interactions-cosmic"}
 OUT = os.path.join(HERE, "public_repo", "data")
 #: The limits export the paper's figures read (notebooks/paper_figures.ipynb, LIMITS).
-EXPORT = os.path.join(SOURCE, "output", "analysis", "limits_20261121")
+EXPORT = os.path.join(SOURCE, "output", "analysis", "limits_20261127")
 #: Where each family's planes are in the export: (checkout, campaign), as the notebook's WHERE.
-WHERE = {"le_ul": ("nulri_set1_sm", "campaign_final_sm"), "dp_ul": ("nulri_set1_final", "campaign_final"),
+WHERE = {"le_ul": ("nulri_set1_sm", "campaign_final_sm"), "dp_ul": ("nulri_set1_final", "campaign_final_ext"),
          "mev": ("nulri_set1_ml", "campaign_ml"), "si_now": ("nulri_refit_set", "campaign_si"),
          "si_proj": ("nulri_forecast", "campaign_si")}
+#: The CMB bound on the neutrino lifetime of each family, as the notebook reads it.
+CMB = {"le": ("nulri_set1_sm", "campaign_final_sm"), "dp": ("nulri_set1_final", "campaign_final"),
+       "si": ("nulri_refit_set", "campaign_si")}
 #: Significant digits: six in the limits, ten in the chi^2 grids and in a figure's numbers.
 DIGITS = 6
 FIGURE_DIGITS = 10
@@ -45,7 +48,6 @@ GZIP_ABOVE = 10_000_000
 
 #: The data sets: the export's name, the public name, and how the figures' legends name them.
 DATA_SETS = [("now_icecube", "icecube_mese_flavor_spectrum", "Today: IceCube MESE flavor + spectrum"),
-             ("now_mese_dr2", "icecube_mese_dr2_events", "Today: IceCube MESE events + DR2 tracks"),
              ("proj_future_planA", "projected_eight_telescopes", "Projected: eight telescopes, 10 yr each")]
 COMPOSITIONS = [("", "pion"), ("_fx", "fitted")]
 
@@ -120,8 +122,6 @@ def planes():
     for ds, pub, _ in DATA_SETS:
         for model in MODELS:
             for rng in ("ultralight", "mev"):
-                if ds == "now_mese_dr2" and rng == "ultralight":
-                    continue                          # this data set is used for the MeV masses only
                 if model.startswith("si_"):
                     where = "si_proj" if ds.startswith("proj") else "si_now"
                     name = model + ("_ul" if rng == "ultralight" else "")
@@ -149,6 +149,29 @@ def intervals(G, column) -> list:
     return out
 
 
+def grid_chi2(path: str, s: dict) -> list:
+    """The plane's chi^2 grid as the paper's figures read it (analysis.exclusion.field): the summary's values, with the
+    corrections recorded next to it (reruns of single points) in place. Stops if the plane holds refinement records,
+    which the public grids do not carry."""
+    import glob
+    here = os.path.dirname(path)
+    extra = [f for f in glob.glob(os.path.join(here, "refine_*.jsonl")) if "recheck" not in os.path.basename(f)]
+    if extra:
+        raise ValueError(f"{here}: refinement records ({len(extra)} files) are not in the public grids")
+    x, y = (np.asarray(v, dtype=float) for v in s["grids"])
+    xn, yn = s["names"]
+    chi = [[None if v is None else float(v) for v in row] for row in s["chi2"]]
+    n = 0
+    for (src, (lm, lg)), c in ex.corrected(here, xn, yn).items():
+        if src != "grid":
+            raise ValueError(f"{here}: a correction outside the grid ({src})")
+        i, j = int(np.argmin(abs(np.log10(x) - lm))), int(np.argmin(abs(np.log10(y) - lg)))
+        if abs(np.log10(x[i]) - lm) < 1e-5 and abs(np.log10(y[j]) - lg) < 1e-5:
+            chi[i][j] = c
+            n += 1
+    return chi, n
+
+
 def not_modelled(path: str) -> dict:
     """The plane's not-modelled lines in plain words: {name: {slope, intercept, meaning}}."""
     meaning = {"not_perturbative": "above this line the coupling breaks perturbative unitarity",
@@ -166,7 +189,7 @@ def limits() -> None:
         for pub in table[m]:
             for comp in table[m][pub]:
                 table[m][pub][comp] = {"masses": [], "not_modelled": {}}
-    incomplete = []
+    incomplete, corrections = [], 0
     everything = planes()
     by_key = {(m, r, pub, comp): p for m, r, ds, pub, comp, p in everything}
     for model, rng, ds, pub, comp, path in everything:
@@ -175,7 +198,8 @@ def limits() -> None:
         if not lim.get("complete", True):
             incomplete.append(f"{model} {rng} {pub} {comp}")
         x, y = (np.log10(np.asarray(v, dtype=float)) for v in s["grids"])
-        chi = [[None if v is None else v for v in row] for row in s["chi2"]]
+        chi, n = grid_chi2(path, s)
+        corrections += n
         lines = not_modelled(path)
         payload = {
             "paper": PAPER["title"],
@@ -249,58 +273,86 @@ def limits() -> None:
                "compositions": {"pion": "pion-decay sources, 1 : 2 : 0", "fitted": "source composition fitted"},
                "limits_95cl": table}
     write(os.path.join(OUT, "limits.json"), payload)
-    print(f"limits: {len(everything)} planes; incomplete in the export: {incomplete or 'none'}")
+    print(f"limits: {len(everything)} planes, {corrections} corrected points; incomplete in the export: "
+          f"{incomplete or 'none'}")
 
 
 def side_lines() -> None:
     """data/cmb_lifetime.json (the CMB bound on the neutrino lifetime as a bound on the coupling) and
     data/scalar_field_boundaries.json (where the relics' scalar field changes the neutrino masses)."""
-    cmb = {"content": "The CMB bound on the neutrino lifetime, as a bound on the coupling: couplings above "
-                      "log10_coupling are excluded if the relic neutrinos are present at recombination; null where no "
-                      "decay is open. Drawn as the dotted line in the limit figures."}
-    for model, (chk, camp) in (("le", WHERE["le_ul"]), ("dp", WHERE["dp_ul"])):
+    cmb = {"paper": PAPER["title"],
+           "content": "The CMB bound on the neutrino lifetime, as a bound on the coupling, per family (le, dp, si): at "
+                      "each mass log10_mass_eV, couplings above log10_coupling[model] (log10) are excluded if the relic "
+                      "neutrinos are present at recombination; null where no decay is open. Drawn as the dotted line "
+                      "in the limit figures."}
+    for family, (chk, camp) in CMB.items():
         d = json.load(open(os.path.join(EXPORT, chk, camp, "cmb_lifetime.json")))
-        for k, v in d.items():
-            if k == "log10_m":
-                cmb.setdefault("log10_mass_eV", {})[model] = rounded(v, FIGURE_DIGITS)
-            elif not k.startswith("_"):
-                cmb[k] = rounded(v, FIGURE_DIGITS)
+        cmb[family] = {"log10_mass_eV": rounded(d["log10_m"], FIGURE_DIGITS)}
+        cmb[family].update({k: rounded(v, FIGURE_DIGITS) for k, v in d.items()
+                            if not k.startswith("_") and k != "log10_m"})
     write(os.path.join(OUT, "cmb_lifetime.json"), cmb)
     d = json.load(open(os.path.join(EXPORT, *WHERE["si_now"], "scalar_field_boundaries.json")))
-    sf = {"content": "For the scalar of secret interactions: above log10_coupling, the scalar field that the relic "
+    sf = {"paper": PAPER["title"],
+          "content": "For the scalar of secret interactions: above log10_coupling, the scalar field that the relic "
                      "neutrinos source changes the neutrino masses, which the paper does not model (hatched in the "
-                     "figure); null where there is no such region.",
+                     "figures); null where there is no such region.",
           "log10_mass_eV": rounded(d["log10_m"], FIGURE_DIGITS)}
     sf.update({k: rounded(v, FIGURE_DIGITS) for k, v in d.items() if k.startswith("si_")})
     write(os.path.join(OUT, "scalar_field_boundaries.json"), sf)
     print("side lines: cmb_lifetime.json, scalar_field_boundaries.json")
 
 
+#: What each kind of existing bound is, in data/existing_bounds.json.
+BOUND_KINDS = {
+    "curve": "excluded above the curve (region 'above') or inside it (region 'inside', a closed outline)",
+    "vertical": "a lower bound on the mass, from big-bang nucleosynthesis: drawn as excluded below the curve's largest "
+                "mass and above 10 times our estimate of the coupling that brings the mediator into equilibrium with "
+                "the neutrinos (plotting/existing_bounds.py, equilibrium_block)",
+    "equilibrium_block": "the same, with the largest mass m_max_eV given",
+    "value_band": "excluded above the coupling 'value' over the masses 'band' (eV)"}
+
+
 def existing_bounds() -> None:
-    """data/existing_bounds.json: every existing bound the limit figures draw, model by model."""
+    """data/existing_bounds.json: every existing bound the figures draw, as analysis/existing_bounds.py holds them:
+    per bound, its label, source (INSPIRE key), kind, the models whose figures draw it and, for curves, the curve of
+    each model (log10 of mass in eV and of coupling). DarkCast's recast laboratory limits on L_e - L_alpha (GPL-2+)
+    are not copied: plotting/existing_bounds.py reads them from a DarkCast download."""
     from analysis import existing_bounds as eb
-    out = {"content": "The existing bounds drawn in gray in the limit figures (and the earlier estimate drawn "
-                      "dashed), digitized from their sources: [model][bound] -> log10 of mass (eV) and coupling. "
-                      "'region': excluded above the curve, or inside it for a closed one. Cite the source, "
-                      "'inspire', when you use a bound.", "bounds": {}}
-    for model in ["le_lmu", "le_ltau"] + SI_MODELS:
-        for key in eb.for_model(model):
-            b = eb.BOUNDS[key]
-            if not b.get("draw") or b["kind"] != "curve":
-                continue
-            try:
-                M, g = eb.load(key, model)
-            except (OSError, KeyError, ValueError):
-                continue
-            entry = {"label": b["label"], "inspire": b.get("texkey"), "region": b.get("region", "above"),
-                     "log10_mass_eV": rounded(np.log10(M), FIGURE_DIGITS),
-                     "log10_coupling": rounded(np.log10(g), FIGURE_DIGITS)}
-            if b.get("line"):
-                entry["line"] = b["line"]
-                entry["line_label"] = b.get("line_label")
-            out["bounds"].setdefault(model, {})[key] = entry
+    bounds = {}
+    for key, b in eb.BOUNDS.items():
+        if not b.get("draw") or b["kind"] not in BOUND_KINDS:
+            continue
+        entry = {"label": b["label"], "inspire": b.get("texkey"), "kind": b["kind"],
+                 "region": b.get("region", "above"), "models": list(b["models"])}
+        for k in ("line", "line_label", "value", "band", "m_max_eV"):
+            if b.get(k) is not None:
+                entry[k] = rounded(b[k], FIGURE_DIGITS) if k in ("value", "band", "m_max_eV") else b[k]
+        if b["kind"] in ("curve", "vertical"):
+            entry["curves"] = {}
+            for model in b["models"]:
+                try:
+                    M, g = eb.load(key, model)
+                except (OSError, KeyError, ValueError):
+                    continue                                    # the figures skip it too
+                entry["curves"][model] = {"log10_mass_eV": rounded(np.log10(M), FIGURE_DIGITS),
+                                          "log10_coupling": rounded(np.log10(g), FIGURE_DIGITS)}
+        bounds[key] = entry
+    out = {"paper": PAPER["title"],
+           "content": "The existing bounds that the figures draw (gray in the limit figures, one by one in the "
+                      "appendix figures), digitized from their sources, keyed by bound. Cite the source, 'inspire', "
+                      "when you use a bound. 'models': the models whose figures draw it; 'curves': per model, log10 of "
+                      "the mass (eV) and of the coupling; 'line': 'dashed' for the earlier estimate, drawn as a line "
+                      "and not as part of the gray region.",
+           "kinds": BOUND_KINDS,
+           "equilibrium_coupling": "10 times our estimate of the smallest coupling that brings a mediator of mass M "
+                                   "into equilibrium with the neutrinos by T = 2 MeV (plotting/existing_bounds.py, "
+                                   "zd_equilibrium_coupling); the BBN bounds exclude the couplings above it, below "
+                                   "their mass",
+           "darkcast": "DarkCast's recast laboratory limits on L_e - L_mu and L_e - L_tau (gitlab.com/darkcast/releases, "
+                       "GPL-2+) are drawn in the figures but not copied here; see the README",
+           "bounds": bounds}
     write(os.path.join(OUT, "existing_bounds.json"), out)
-    print("existing bounds:", {m: len(v) for m, v in out["bounds"].items()})
+    print("existing bounds:", len(bounds), "bounds;", sum(len(b.get("curves", {})) for b in bounds.values()), "curves")
 
 
 # ------------------------------------------------------------------------------------------------ the figures
@@ -351,23 +403,14 @@ def secondary_spectra() -> None:
 
 def mean_free_paths() -> None:
     from analysis import mean_free_paths as mf
-    from analysis import si_mean_free_path as si_mfp
-    d = dict(np.load(mf.CACHE))
-    arrays = {}
-    for key, *_ in mf.EXAMPLES:
-        for q in ("decay_mpc", "scatter_mpc", "goldstone_E_eV", "goldstone_mpc"):
-            if f"{key}_{q}" in d:
-                arrays[f"{key}_{q}"] = d[f"{key}_{q}"]
-    E, rows, cols, _ = si_mfp.load(mf.SI_CACHE)
-    arrays["si_E_eV"] = E
-    for r in range(3):
-        arrays[f"si_relic{r + 1}"] = rows["A"][r]
-    arrays["si_columns"] = np.array(cols["A"])
-    figure_file("mean_free_paths", "Mean free paths at z = 0, in Mpc, at the energies si_E_eV. le_* and dp_*: the "
-                "decay lengths of nu_1, nu_2, nu_3 (decay_mpc, one column per state), the length of the scatterings "
-                "on the relics that move each state to another (scatter_mpc), and, for L_e - L_mu, the collisions of "
-                "the mediator's longitudinal mode at goldstone_E_eV (goldstone_mpc). si_relic1..3: the rates (s^-1) "
-                "of nu_3 on each relic, channel by channel (si_columns), for the scalar of secret interactions.",
+    arrays = dict(np.load(mf.CACHE))
+    arrays.update({"si/" + k: v for k, v in np.load(mf.SI_CACHE).items()})
+    figure_file("mean_free_paths", "Mean free paths and decay lengths at z = 0, in Mpc, at the energies E_eV. le_* and "
+                "dp_*: the decay lengths of nu_1, nu_2, nu_3 (decay_mpc, one column per state), the length of the "
+                "scatterings on the relics that move each state to another (scatter_mpc), and, for L_e - L_mu, the "
+                "collisions of the mediator's longitudinal mode at goldstone_E_eV (goldstone_mpc). si/: secret "
+                "interactions, a scalar with Majorana neutrinos, M = 10 MeV, g = 0.18, coupled to nu_tau: the rates "
+                "(s^-1) of nu_3 on each relic (A_relic1..3), channel by channel (A_columns), at the energies si/E_eV.",
                 arrays)
 
 
@@ -389,10 +432,32 @@ def mean_free_paths_by_relic() -> None:
 def species_along_trip() -> None:
     from analysis import trajectory_figure as tf
     d = dict(np.load(tf.CACHE))
-    figure_file("species_along_trip", "The flux of each species along the trip, at an observed energy of 495 TeV, "
+    figure_file("species_along_trip", "The flux of each species along the trip, at an observed energy of 500 TeV, "
                 "from sources in the redshift shell 1.8-2.2: <row>/universe [nu or nubar, redshift, flavor] at the "
                 "redshifts <row>/z; then in the Milky Way (distance to the Sun, kpc), near the Sun (distance to the "
-                "Earth, AU) and inside the Earth (km), each at its <stage>_x. Rows: si, dp, le_20.", d)
+                "Earth, AU) and inside the Earth (km), each at its <stage>_x. Rows: si, dp, le_20 (g' = 1e-21), le_24 "
+                "(g' = 1e-24).", d)
+
+
+def potential_along_trip() -> None:
+    from analysis import potential_figure as pf
+    figure_file("potential_along_trip", "L_e - L_mu, M = 1e-20 eV, g' = 1e-21 (le_20) and 1e-24 (le_24): the potential "
+                "over the oscillation term, 2 E (1 + z) V / Delta m^2_21, at an observed energy of 500 TeV (E, eV): "
+                "in the Universe (universe, at the redshifts z), along one line of sight across the Milky Way "
+                "(galaxy, one value per segment between galaxy_edges_kpc, distances to the Sun in kpc), along one "
+                "path past the Sun (sun, at distances to the Earth sun_x_au in AU), and along one chord through the "
+                "Earth (earth, at distances earth_l_km in km); detector: its value at the detector.",
+                dict(np.load(pf.CACHE)))
+
+
+def spectra_at_stops() -> None:
+    from analysis import stops_spectra_figure as sf
+    d = {k: v for k, v in np.load(sf.CACHE).items() if not k.endswith("/check")}
+    figure_file("spectra_at_stops", "Per case (si, dp, le: the examples of the species figure; le24: L_e - L_mu with "
+                "g' = 1e-24), the flux [neutrino or antineutrino, energy, flavor] at the end of each stage: arriving at "
+                "the Milky Way (universe), after it (galaxy), near the Earth (earth), at the detector (detector); and "
+                "the flux without a new interaction [energy, flavor] (none, neutrinos plus antineutrinos), at the "
+                "energies E (eV). Extragalactic sources only.", d)
 
 
 def three_classes() -> None:
@@ -437,24 +502,16 @@ def event_rates() -> None:
                 "the background is the total minus the astrophysical.", arrays)
 
 
-def flux_stops() -> None:
-    from analysis import method_figures as mfig
-    d = mfig.load()
-    keys = [k for k in d if k.split("/")[0] in [c[0] for c in mfig.TRIP_CASES]]
-    figure_file("flux_stops", "L_e - L_mu at two masses: the flux [energy, flavor] at the stops of the trip (arriving "
-                "at the Milky Way, after it, near the Earth, at the detector), at the energies <case>/E (eV).",
-                {k: d[k] for k in keys})
-
-
 def dirac_relic_helicity() -> None:
     z = np.load(os.path.join(SOURCE, "output", "analysis", "dirac_polarization.npz"))
-    keep = [k for k in z.files if k.split("_")[0] in ("scalar", "vector")
+    keep = [k for k in z.files if k.split("_")[0] in ("scalar", "vector", "majorana")
             and k.rsplit("_", 1)[-1] in ("free", "rest", "unpolarized", "polarized")]
-    figure_file("dirac_relic_helicity", "Dirac neutrinos, secret interactions: (energy in eV, all-flavor flux) at "
-                "the detector, <mediator>_<point>_<m_1>_<treatment>: point 0 is M = 31.6 keV, g = 2e-3; point 1 is "
-                "M = 4.22 MeV, g = 1.35e-3; m_1 in eV; treatment free (no interaction), rest (relics at rest), "
-                "unpolarized (relics in motion, helicity ignored), polarized (helicity kept).",
-                {k: z[k] for k in keep})
+    figure_file("dirac_relic_helicity", "Secret interactions coupled to nu_e: (energy in eV, all-flavor flux) at the "
+                "detector, <mediator>_<point>_<m_1>_<treatment> for Dirac neutrinos and "
+                "majorana_<mediator>_<point>_<m_1>_<treatment> for Majorana neutrinos: point 0 is M = 31.6 keV, "
+                "g = 2e-3; point 1 is M = 4.22 MeV, g = 1.35e-3; m_1 in eV; treatment free (no interaction), rest "
+                "(relics at rest), unpolarized (relics in motion, helicity ignored), polarized (relics in motion, "
+                "helicity kept).", {k: z[k] for k in keep})
 
 
 def preference() -> None:
@@ -489,12 +546,52 @@ def provenance() -> None:
                 "perturbative unitarity (slope, intercept).", arrays)
 
 
+def check() -> None:
+    """The companion's reading of every plane (plotting/limits.py on data/chi2/) against the paper's
+    (analysis.exclusion on the export): the same masses, couplings and excluded points, and the same joined field."""
+    sys.path.insert(0, os.path.dirname(OUT))
+    from plotting import data as pdata
+    from plotting import limits as plim
+    bad, n = [], 0
+    for model, rng, ds, pub, comp, path in planes():
+        lx, G, F, _, _ = ex.field(path)
+        qx, qG, qF, _ = plim.field(pdata.plane(model, rng, pub, comp))
+        same = (len(lx) == len(qx) and np.allclose(lx, qx, atol=1e-8) and len(G) == len(qG)
+                and np.allclose(G, qG, atol=1e-8) and np.array_equal(F.filled(-9) > 0, qF.filled(-9) > 0))
+        n += 1
+        if not same:
+            bad.append(f"{model} {rng} {pub} {comp}")
+    joined = 0
+    for model in MODELS:
+        for _, pub, _ in DATA_SETS:
+            for suffix, comp in COMPOSITIONS:
+                ds = [d for d, p, _ in DATA_SETS if p == pub][0]
+                if model.startswith("si_"):
+                    w = "si_proj" if ds.startswith("proj") else "si_now"
+                    a, b = ex.limits_plane(EXPORT, WHERE[w], ds, model + "_ul" + suffix), \
+                        ex.limits_plane(EXPORT, WHERE[w], ds, model + suffix)
+                    dg = 0.125
+                else:
+                    a, b = ex.limits_plane(EXPORT, WHERE[model[:2] + "_ul"], ds, model + "_ul" + suffix), \
+                        ex.limits_plane(EXPORT, WHERE["mev"], ds, model + "_mev" + suffix)
+                    dg = None
+                x1, G1, F1 = ex.along_ratio(*ex.joined(a, b, dg=dg))
+                x2, G2, F2 = plim.along_ratio(*plim.joined(pdata.plane(model, "ultralight", pub, comp),
+                                                           pdata.plane(model, "mev", pub, comp), dg=dg))
+                joined += 1
+                if not (np.allclose(x1, x2, atol=1e-8) and np.allclose(G1, G2, atol=1e-8)
+                        and np.array_equal(F1.filled(-9) > 0, F2.filled(-9) > 0)):
+                    bad.append(f"joined {model} {pub} {comp}")
+    print(f"check: {n} planes and {joined} joined fields read; differing: {bad or 'none'}")
+
+
 FIGURES = {"trip_illustration": trip_illustration, "secondary_spectra": secondary_spectra,
            "mean_free_paths": mean_free_paths, "mean_free_paths_by_relic": mean_free_paths_by_relic,
-           "species_along_trip": species_along_trip, "three_classes": three_classes, "event_rates": event_rates,
-           "flux_stops": flux_stops, "dirac_relic_helicity": dirac_relic_helicity, "preference": preference,
+           "potential_along_trip": potential_along_trip, "species_along_trip": species_along_trip,
+           "spectra_at_stops": spectra_at_stops, "three_classes": three_classes, "event_rates": event_rates,
+           "dirac_relic_helicity": dirac_relic_helicity, "preference": preference,
            "provenance": provenance}
-TASKS = {"limits": limits, "side_lines": side_lines, "existing_bounds": existing_bounds, **FIGURES}
+TASKS = {"limits": limits, "side_lines": side_lines, "existing_bounds": existing_bounds, **FIGURES, "check": check}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or list(TASKS)):

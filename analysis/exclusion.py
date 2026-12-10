@@ -121,6 +121,12 @@ def corrected(here, xn, yn):
     for r in _records(glob.glob(os.path.join(here, "rho_fix.*.jsonl"))):
         if r.get("chi2") is not None:
             out[(r["source"], _key(r["held"], xn, yn))] = float(r["chi2"])
+    # the decays from the Sun on (2026-12-06; branch sun-earth-decays, docs/dev/SUN_EARTH_DECAYS_2026-12-06.md): the
+    # ultralight L_e - L_alpha points where they act, rerun with them (tools/merge_sun_decays.py) -- new physics at
+    # those points, so they take over
+    for r in _records(glob.glob(os.path.join(here, "rerun_sd.*.jsonl"))):
+        if r.get("chi2") is not None:
+            out[(r["source"], _key(r["held"], xn, yn))] = float(r["chi2"])
     return out
 
 

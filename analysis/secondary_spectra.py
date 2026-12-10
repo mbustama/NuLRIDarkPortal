@@ -120,7 +120,7 @@ def figure():
     titles = ["$L_e - L_\\mu$; decay of $\\nu_3$\n" r"$M = 10^{-20}$ eV, $g' = 10^{-21}$",
               "Dark portal, coupled to $\\nu_\\tau$; decay of $\\nu_3$\n"
               r"$M = 10^{-3}$ eV, $g_D |U_{\tau 4}|^2 = 5.6 \times 10^{-7}$",
-              "Secret interactions, scalar $\\phi$, Majorana $\\nu$\n"
+              "Secret interactions, Majorana $\\nu$, scalar $\\phi$ on $\\nu_\\tau$\n"
               r"$M$ = 10 MeV, $g = 0.18$; $\nu_3$ on relic $\nu_3$, $s = 10\,M^2$"]
     fig.canvas.draw()
     ren, inv = fig.canvas.get_renderer(), fig.transFigure.inverted()

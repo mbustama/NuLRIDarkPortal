@@ -1,0 +1,58 @@
+# Li & Xu, arXiv:2304.12907 (Li:2023vpv), Fig. 4, Le - Lmu(tau) panel; curve: the WEAKER (upper) edge of the green 'RG' band (path 158; the shaded region starts there); red-giant core (tip, before He ignition) energy loss below 10 erg/g/s for T in [10^7.5, 10^8] K, rho in [10^5.5, 10^6] g/cm^3
+# C.L.: not a statistical C.L. (energy-loss criterion; the band's weaker edge taken, conservative)
+# coupling convention: g_{Z'} with (kappa, kappa_n) = (1, 0) for L_e - L_mu(tau), Eq. (4.5): Z' couples to the electron with g_{Z'} and not to protons or neutrons = our g' (overall sign irrelevant, rates ~ g^2); loop-induced kinetic mixing neglected (it would move kappa to 0.992 / 0.987, Eq. (4.5) text); L_e - L_mu and L_e - L_tau treated as one model, so one curve serves both
+# excluded side: above the curve
+# method: vector paths extracted with PyMuPDF (page 13, Fig. 4 lower-right panel 'Le - Lmu(tau)'); axes calibrated on the drawn ticks (m_Z' 1e-4..1e6 eV at x = 331.12..498.12 pt, g 1e-16..1e-6 at y = 429.25..286.0 pt); clipped to the plotted frame; check: the solar curve gives 10^-10.41 = 3.9e-11 at m_Z' = 1e-2 eV, the value the text quotes for m_Z' < 10 keV
+# columns: log10(M/eV)  log10(g')
+-4.00026	-11.11864
+-3.70026	-11.11864
+-3.40025	-11.11864
+-3.10024	-11.11864
+-2.80024	-11.11864
+-2.50023	-11.11864
+-2.20023	-11.11864
+-1.90022	-11.11864
+-1.60021	-11.11864
+-1.30021	-11.11864
+-1.00020	-11.11864
+-0.90020	-11.11864
+-0.65520	-11.11864
+-0.41019	-11.11864
+-0.16519	-11.11864
+0.07982	-11.11862
+0.32482	-11.11856
+0.56983	-11.11840
+0.81483	-11.11798
+1.05984	-11.11760
+1.30484	-11.12500
+1.54984	-11.20911
+1.79485	-11.24785
+2.03985	-11.36393
+2.28486	-11.74619
+2.52986	-12.23152
+2.77487	-12.72189
+3.01987	-13.20022
+3.26488	-13.64881
+3.50988	-14.02994
+3.75489	-14.31145
+3.99989	-13.94195
+4.39990	-12.34473
+4.43190	-12.18192
+4.46390	-12.00987
+4.49590	-11.82786
+4.52790	-11.63509
+4.55990	-11.43072
+4.59190	-11.21381
+4.62390	-10.98328
+4.65590	-10.73760
+4.68791	-10.47617
+4.71991	-10.19657
+4.75191	-9.89727
+4.78391	-9.57630
+4.81591	-9.23153
+4.84791	-8.86063
+4.87991	-8.46116
+4.91191	-8.03050
+4.94391	-7.56588
+4.97591	-7.06440
+5.00791	-6.52292

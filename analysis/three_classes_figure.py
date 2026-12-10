@@ -77,7 +77,7 @@ PANELS = {
            [("decays", TEAL), ("full", RED)],
            [(0, "No new\ninteraction", (0.24, 0.05)), (1, "Decays", (0.55, 0.03)),
             (2, "+ Relic\nscatterings", (0.875, 0.04))]),
-    "si": (r"Secret interactions, scalar on $\nu_\tau$", r"$M = 10$ MeV, $g = 0.18$",
+    "si": (r"Secret interactions, scalar on $\nu_\tau$", r"Majorana $\nu$, $M = 10$ MeV, $g = 0.18$",
            [("absorption", TEAL), ("full", RED)],
            [(1, "Absorption\non relics", (0.48, 0.585)), (2, "+ Secondaries", (0.64, 0.03))]),
 }

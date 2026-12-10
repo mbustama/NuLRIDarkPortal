@@ -162,7 +162,7 @@ def figure(directory=DIR):
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}" if round(v) in (0, 30, 60) else ""))
         ax.xaxis.set_minor_locator(FixedLocator(np.arange(-5.0, 91.0, 5.0)))
         ax.tick_params(labelsize=18)
-        ax.text(0.96, 0.94, "Through-going tracks (DR2),\nsummed above 10 TeV", transform=ax.transAxes, ha="right",
+        ax.text(0.96, 0.94, "Through-going tracks (DR2),\nreconstructed energy above 10 TeV", transform=ax.transAxes, ha="right",
                 va="top", fontsize=15, linespacing=1.2)
         ax.yaxis.set_minor_locator(FixedLocator(np.arange(0.0, Y_MAX[2] + 1.0, 10.0)))
         _inset(ax, s, INSET_DIR, log=False)

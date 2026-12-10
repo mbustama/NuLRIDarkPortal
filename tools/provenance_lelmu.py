@@ -21,7 +21,9 @@ import numpy as np
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, REPO)
 DIR = os.path.join(REPO, "output", "analysis", "provenance_lelmu")
-FULL = os.path.join(REPO, "output", "analysis", "limits_20261121", "nulri_set1_sm", "campaign_final_sm", "now_icecube",
+# the paper's limits (2026-12-09: the export the figures read, with the Sun- and Earth-decay reruns merged and its
+# limits.json refreshed by tools/export_limits.py --refresh; was limits_20261121, equal to it for this plane before)
+FULL = os.path.join(REPO, "output", "analysis", "limits_20261127", "nulri_set1_sm", "campaign_final_sm", "now_icecube",
                     "le_lmu_ul", "limits.json")
 EARLIER = os.path.join(REPO, "src", "data", "existing_bounds", "agarwalla_2305.03675_emu.txt")
 THRESHOLD = 3.841

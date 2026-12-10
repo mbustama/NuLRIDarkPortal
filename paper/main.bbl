@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{124}%
+\begin{thebibliography}{161}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -221,7 +221,7 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
   {Abbasi}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
   {title} {\bibinfo {title} {{Evidence for a spectral break or curvature in the
-  spectrum of astrophysical neutrinos from 5 TeV--10 PeV}},\ }\href
+  spectrum of astrophysical neutrinos from 5 TeV to 10 PeV}},\ }\href
   {https://doi.org/10.1103/2gh9-d4q7} {\bibfield  {journal} {\bibinfo
   {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {136}},\ \bibinfo
   {pages} {121002} (\bibinfo {year} {2026}{\natexlab{a}})},\ \Eprint
@@ -280,6 +280,69 @@
   {08}}\bibfield  {number} {\bibinfo  {number} { (2023)},\ \bibinfo {pages}
   {113}},\ }\Eprint {https://arxiv.org/abs/2305.03675} {arXiv:2305.03675
   [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Beacom}\ \emph
+  {et~al.}(2003{\natexlab{a}})\citenamefont {Beacom}, \citenamefont {Bell},
+  \citenamefont {Hooper}, \citenamefont {Pakvasa},\ and\ \citenamefont
+  {Weiler}}]{Beacom:2002vi}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
+  {Beacom}}, \bibinfo {author} {\bibfnamefont {N.~F.}\ \bibnamefont {Bell}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Hooper}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Pakvasa}},\ and\ \bibinfo {author}
+  {\bibfnamefont {T.~J.}\ \bibnamefont {Weiler}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Decay of high-energy astrophysical neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.90.181301} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {90}},\
+  \bibinfo {pages} {181301} (\bibinfo {year} {2003}{\natexlab{a}})},\ \Eprint
+  {https://arxiv.org/abs/hep-ph/0211305} {arXiv:hep-ph/0211305} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Shoemaker}\ and\ \citenamefont
+  {Murase}(2016)}]{Shoemaker:2015qul}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.~M.}\ \bibnamefont
+  {Shoemaker}}\ and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Murase}},\ }\bibfield  {title} {\bibinfo {title} {{Probing BSM neutrino
+  physics with flavor and spectral distortions: prospects for future
+  high-energy neutrino telescopes}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.93.085004} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {93}},\ \bibinfo
+  {pages} {085004} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1512.07228} {arXiv:1512.07228 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}\ \emph {et~al.}(2017)\citenamefont
+  {Bustamante}, \citenamefont {Beacom},\ and\ \citenamefont
+  {Murase}}]{Bustamante:2016ciw}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}}, \bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
+  {Beacom}},\ and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Murase}},\ }\bibfield  {title} {\bibinfo {title} {{Testing decay of
+  astrophysical neutrinos with incomplete information}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.95.063013} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {95}},\ \bibinfo
+  {pages} {063013} (\bibinfo {year} {2017})},\ \Eprint
+  {https://arxiv.org/abs/1610.02096} {arXiv:1610.02096 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Denton}\ and\ \citenamefont
+  {Tamborra}(2018)}]{Denton:2018aml}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~B.}\ \bibnamefont
+  {Denton}}\ and\ \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Tamborra}},\ }\bibfield  {title} {\bibinfo {title} {{Invisible neutrino
+  decay could resolve IceCube{\textquoteright}s track and cascade tension}},\
+  }\href {https://doi.org/10.1103/PhysRevLett.121.121802} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {121}},\
+  \bibinfo {pages} {121802} (\bibinfo {year} {2018})},\ \Eprint
+  {https://arxiv.org/abs/1805.05950} {arXiv:1805.05950 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Bustamante}(2020)}]{Bustamante:2020niz}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{New limits on
+  neutrino decay from the Glashow resonance of high-energy cosmic neutrinos}},\
+  }\href@noop {} {\  (\bibinfo {year} {2020})},\ \Eprint
+  {https://arxiv.org/abs/2004.06844} {arXiv:2004.06844 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Ng}\ and\ \citenamefont {Beacom}(2014)}]{Ng:2014pca}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~C.~Y.}\
@@ -289,7 +352,7 @@
   {https://doi.org/10.1103/PhysRevD.90.065035} {\bibfield  {journal} {\bibinfo
   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {90}},\ \bibinfo
   {pages} {065035} (\bibinfo {year} {2014})},\ \bibinfo {note} {[Erratum:
-  Phys.Rev.D 90, 089904 (2014)]},\ \Eprint {https://arxiv.org/abs/1404.2288}
+  Phys.~Rev.~D 90, 089904 (2014)]},\ \Eprint {https://arxiv.org/abs/1404.2288}
   {arXiv:1404.2288 [astro-ph.HE]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Ioka}\ and\ \citenamefont
   {Murase}(2014)}]{Ioka:2014kca}%
@@ -333,41 +396,14 @@
   {pages} {123014} (\bibinfo {year} {2021})},\ \Eprint
   {https://arxiv.org/abs/2107.13568} {arXiv:2107.13568 [hep-ph]} \BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Kolb}\ and\ \citenamefont
-  {Turner}(1987)}]{Kolb:1987qy}%
+\bibitem [{\citenamefont
+  {Bustamante}(2026{\natexlab{a}})}]{NuNewInteractionsCosmicRepo}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~W.}\ \bibnamefont
-  {Kolb}}\ and\ \bibinfo {author} {\bibfnamefont {M.~S.}\ \bibnamefont
-  {Turner}},\ }\bibfield  {title} {\bibinfo {title} {{Supernova 1987A and the
-  secret interactions of neutrinos}},\ }\href
-  {https://doi.org/10.1103/PhysRevD.36.2895} {\bibfield  {journal} {\bibinfo
-  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {36}},\ \bibinfo
-  {pages} {2895} (\bibinfo {year} {1987})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {D{\"o}ring}\ and\ \citenamefont
-  {Vogl}(2024)}]{Doring:2023vmk}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
-  {D{\"o}ring}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
-  {Vogl}},\ }\bibfield  {title} {\bibinfo {title} {{Testing secret interaction
-  with astrophysical neutrino point sources}},\ }\href
-  {https://doi.org/10.1088/1475-7516/2024/07/015} {\bibfield  {journal}
-  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {07}}\bibfield
-  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages} {015}},\ }\Eprint
-  {https://arxiv.org/abs/2304.08533} {arXiv:2304.08533 [hep-ph]} \BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2025)\citenamefont {Wang},
-  \citenamefont {Xu},\ and\ \citenamefont {Zhou}}]{Wang:2025qap}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.~R.}\ \bibnamefont
-  {Wang}}, \bibinfo {author} {\bibfnamefont {X.-J.}\ \bibnamefont {Xu}},\ and\
-  \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Zhou}},\ }\bibfield
-  {title} {\bibinfo {title} {{Widen the resonance: probing a new regime of
-  neutrino self-interactions with astrophysical neutrinos}},\ }\href
-  {https://doi.org/10.1103/9ddp-j1z9} {\bibfield  {journal} {\bibinfo
-  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {135}},\ \bibinfo
-  {pages} {181002} (\bibinfo {year} {2025})},\ \Eprint
-  {https://arxiv.org/abs/2501.07624} {arXiv:2501.07624 [hep-ph]} \BibitemShut
-  {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\href@noop {} {\bibinfo {title}
+  {{nu-new-interactions-cosmic}}},\ \bibinfo {howpublished}
+  {\url{https://github.com/mbustama/nu-new-interactions-cosmic}} (\bibinfo
+  {year} {2026}{\natexlab{a}})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bertuzzo}\ \emph {et~al.}(2019)\citenamefont
   {Bertuzzo}, \citenamefont {Jana}, \citenamefont {Machado},\ and\
   \citenamefont {Zukanovich~Funchal}}]{Bertuzzo:2018ftf}%
@@ -376,8 +412,8 @@
   {Bertuzzo}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Jana}},
   \bibinfo {author} {\bibfnamefont {P.~A.~N.}\ \bibnamefont {Machado}},\ and\
   \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Zukanovich~Funchal}},\
-  }\bibfield  {title} {\bibinfo {title} {{Neutrino Masses and Mixings
-  Dynamically Generated by a Light Dark Sector}},\ }\href
+  }\bibfield  {title} {\bibinfo {title} {{Neutrino masses and mixings
+  dynamically generated by a light dark sector}},\ }\href
   {https://doi.org/10.1016/j.physletb.2019.02.023} {\bibfield  {journal}
   {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume} {791}},\
   \bibinfo {pages} {210} (\bibinfo {year} {2019})},\ \Eprint
@@ -394,61 +430,12 @@
   Fixed-target and high-energy astrophysical searches decide}},\ }\href@noop {}
   {\  (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2606.17132}
   {arXiv:2606.17132 [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Beacom}\ \emph {et~al.}(2003)\citenamefont {Beacom},
-  \citenamefont {Bell}, \citenamefont {Hooper}, \citenamefont {Pakvasa},\ and\
-  \citenamefont {Weiler}}]{Beacom:2002vi}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
-  {Beacom}}, \bibinfo {author} {\bibfnamefont {N.~F.}\ \bibnamefont {Bell}},
-  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Hooper}}, \bibinfo
-  {author} {\bibfnamefont {S.}~\bibnamefont {Pakvasa}},\ and\ \bibinfo {author}
-  {\bibfnamefont {T.~J.}\ \bibnamefont {Weiler}},\ }\bibfield  {title}
-  {\bibinfo {title} {{Decay of High-Energy Astrophysical Neutrinos}},\ }\href
-  {https://doi.org/10.1103/PhysRevLett.90.181301} {\bibfield  {journal}
-  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {90}},\
-  \bibinfo {pages} {181301} (\bibinfo {year} {2003})},\ \Eprint
-  {https://arxiv.org/abs/hep-ph/0211305} {arXiv:hep-ph/0211305} \BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Bustamante}\ \emph {et~al.}(2017)\citenamefont
-  {Bustamante}, \citenamefont {Beacom},\ and\ \citenamefont
-  {Murase}}]{Bustamante:2016ciw}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Bustamante}}, \bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
-  {Beacom}},\ and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
-  {Murase}},\ }\bibfield  {title} {\bibinfo {title} {{Testing decay of
-  astrophysical neutrinos with incomplete information}},\ }\href
-  {https://doi.org/10.1103/PhysRevD.95.063013} {\bibfield  {journal} {\bibinfo
-  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {95}},\ \bibinfo
-  {pages} {063013} (\bibinfo {year} {2017})},\ \Eprint
-  {https://arxiv.org/abs/1610.02096} {arXiv:1610.02096 [astro-ph.HE]}
-  \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Denton}\ and\ \citenamefont
-  {Tamborra}(2018)}]{Denton:2018aml}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~B.}\ \bibnamefont
-  {Denton}}\ and\ \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
-  {Tamborra}},\ }\bibfield  {title} {\bibinfo {title} {{Invisible Neutrino
-  Decay Could Resolve IceCube{\textquoteright}s Track and Cascade Tension}},\
-  }\href {https://doi.org/10.1103/PhysRevLett.121.121802} {\bibfield  {journal}
-  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {121}},\
-  \bibinfo {pages} {121802} (\bibinfo {year} {2018})},\ \Eprint
-  {https://arxiv.org/abs/1805.05950} {arXiv:1805.05950 [hep-ph]} \BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Bustamante}(2020)}]{Bustamante:2020niz}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{New limits on
-  neutrino decay from the Glashow resonance of high-energy cosmic neutrinos}},\
-  }\href@noop {} {\  (\bibinfo {year} {2020})},\ \Eprint
-  {https://arxiv.org/abs/2004.06844} {arXiv:2004.06844 [astro-ph.HE]}
-  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Lee}\ and\ \citenamefont {Yang}(1955)}]{Lee:1955vk}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~D.}\ \bibnamefont
   {Lee}}\ and\ \bibinfo {author} {\bibfnamefont {C.-N.}\ \bibnamefont {Yang}},\
-  }\bibfield  {title} {\bibinfo {title} {{Conservation of Heavy Particles and
-  Generalized Gauge Transformations}},\ }\href
+  }\bibfield  {title} {\bibinfo {title} {{Conservation of heavy particles and
+  generalized gauge transformations}},\ }\href
   {https://doi.org/10.1103/PhysRev.98.1501} {\bibfield  {journal} {\bibinfo
   {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume} {98}},\ \bibinfo {pages}
   {1501} (\bibinfo {year} {1955})}\BibitemShut {NoStop}%
@@ -493,8 +480,8 @@
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~S.}\ \bibnamefont
   {Joshipura}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
-  {Mohanty}},\ }\bibfield  {title} {\bibinfo {title} {{Constraints on flavor
-  dependent long range forces from atmospheric neutrino observations at
+  {Mohanty}},\ }\bibfield  {title} {\bibinfo {title} {{Constraints on
+  flavour-dependent long-range forces from atmospheric neutrino observations at
   Super-Kamiokande}},\ }\href {https://doi.org/10.1016/j.physletb.2004.01.057}
   {\bibfield  {journal} {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf
   {\bibinfo {volume} {584}},\ \bibinfo {pages} {103} (\bibinfo {year}
@@ -545,8 +532,8 @@
 \bibitem [{\citenamefont {Samanta}(2011)}]{Samanta:2010zh}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
-  {Samanta}},\ }\bibfield  {title} {\bibinfo {title} {{Long-range Forces:
-  Atmospheric Neutrino Oscillation at a magnetized Detector}},\ }\href
+  {Samanta}},\ }\bibfield  {title} {\bibinfo {title} {{Long-range forces:
+  atmospheric neutrino oscillation at a magnetized detector}},\ }\href
   {https://doi.org/10.1088/1475-7516/2011/09/010} {\bibfield  {journal}
   {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {09}}\bibfield
   {number} {\bibinfo  {number} { (2011)},\ \bibinfo {pages} {010}},\ }\Eprint
@@ -558,8 +545,8 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
   {Khatun}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Thakore}},\
   and\ \bibinfo {author} {\bibfnamefont {S.~K.}\ \bibnamefont {Agarwalla}},\
-  }\bibfield  {title} {\bibinfo {title} {{Can INO be Sensitive to
-  Flavor-Dependent Long-Range Forces?}},\ }\href
+  }\bibfield  {title} {\bibinfo {title} {{Can INO be sensitive to
+  flavor-dependent long-range forces?}},\ }\href
   {https://doi.org/10.1007/JHEP04(2018)023} {\bibfield  {journal} {\bibinfo
   {journal} {JHEP}\ }\textbf {\bibinfo {volume} {04}}\bibfield  {number}
   {\bibinfo  {number} { (2018)},\ \bibinfo {pages} {023}},\ }\Eprint
@@ -611,7 +598,7 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
   {Heeck}}\ and\ \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
   {Rodejohann}},\ }\bibfield  {title} {\bibinfo {title} {{Gauged $L_\mu -
-  L_\tau$ and different Muon Neutrino and Anti-Neutrino Oscillations: MINOS and
+  L_\tau$ and different muon neutrino and anti-neutrino oscillations: MINOS and
   beyond}},\ }\href {https://doi.org/10.1088/0954-3899/38/8/085005} {\bibfield
   {journal} {\bibinfo  {journal} {J. Phys. G}\ }\textbf {\bibinfo {volume}
   {38}},\ \bibinfo {pages} {085005} (\bibinfo {year} {2011})},\ \Eprint
@@ -624,8 +611,8 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
   {Davoudiasl}}, \bibinfo {author} {\bibfnamefont {H.-S.}\ \bibnamefont
   {Lee}},\ and\ \bibinfo {author} {\bibfnamefont {W.~J.}\ \bibnamefont
-  {Marciano}},\ }\bibfield  {title} {\bibinfo {title} {{Long-Range Lepton
-  Flavor Interactions and Neutrino Oscillations}},\ }\href
+  {Marciano}},\ }\bibfield  {title} {\bibinfo {title} {{Long-range lepton
+  flavor interactions and neutrino oscillations}},\ }\href
   {https://doi.org/10.1103/PhysRevD.84.013009} {\bibfield  {journal} {\bibinfo
   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {84}},\ \bibinfo
   {pages} {013009} (\bibinfo {year} {2011})},\ \Eprint
@@ -639,8 +626,8 @@
   {Chatterjee}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
   {Dasgupta}},\ and\ \bibinfo {author} {\bibfnamefont {S.~K.}\ \bibnamefont
   {Agarwalla}},\ }\bibfield  {title} {\bibinfo {title} {{Exploring
-  Flavor-Dependent Long-Range Forces in Long-Baseline Neutrino Oscillation
-  Experiments}},\ }\href {https://doi.org/10.1007/JHEP12(2015)167} {\bibfield
+  flavor-dependent long-range forces in long-baseline neutrino oscillation
+  experiments}},\ }\href {https://doi.org/10.1007/JHEP12(2015)167} {\bibfield
   {journal} {\bibinfo  {journal} {JHEP}\ }\textbf {\bibinfo {volume}
   {12}}\bibfield  {number} {\bibinfo  {number} { (2015)},\ \bibinfo {pages}
   {167}},\ }\Eprint {https://arxiv.org/abs/1509.03517} {arXiv:1509.03517
@@ -679,10 +666,10 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
   {Giarnetti}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
   {Marciano}},\ and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
-  {Meloni}},\ }\bibfield  {title} {\bibinfo {title} {{Exploring New Physics
-  with Deep Underground Neutrino Experiment High-Energy Flux: The Case of
-  Lorentz Invariance Violation, Large Extra Dimensions and Long-Range
-  Forces}},\ }\href {https://doi.org/10.3390/universe10090357} {\bibfield
+  {Meloni}},\ }\bibfield  {title} {\bibinfo {title} {{Exploring new physics
+  with Deep Underground Neutrino Experiment high-energy flux: the case of
+  Lorentz invariance violation, large extra dimensions and long-range
+  forces}},\ }\href {https://doi.org/10.3390/universe10090357} {\bibfield
   {journal} {\bibinfo  {journal} {Universe}\ }\textbf {\bibinfo {volume}
   {10}},\ \bibinfo {pages} {357} (\bibinfo {year} {2024})},\ \Eprint
   {https://arxiv.org/abs/2407.17247} {arXiv:2407.17247 [hep-ph]} \BibitemShut
@@ -767,8 +754,8 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
   {Chikashige}}, \bibinfo {author} {\bibfnamefont {R.~N.}\ \bibnamefont
   {Mohapatra}},\ and\ \bibinfo {author} {\bibfnamefont {R.~D.}\ \bibnamefont
-  {Peccei}},\ }\bibfield  {title} {\bibinfo {title} {{Are There Real Goldstone
-  Bosons Associated with Broken Lepton Number?}},\ }\href
+  {Peccei}},\ }\bibfield  {title} {\bibinfo {title} {{Are there real Goldstone
+  bosons associated with broken lepton number?}},\ }\href
   {https://doi.org/10.1016/0370-2693(81)90011-3} {\bibfield  {journal}
   {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume} {98}},\
   \bibinfo {pages} {265} (\bibinfo {year} {1981})}\BibitemShut {NoStop}%
@@ -777,8 +764,8 @@
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.~B.}\ \bibnamefont
   {Gelmini}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Roncadelli}},\ }\bibfield  {title} {\bibinfo {title} {{Left-Handed Neutrino
-  Mass Scale and Spontaneously Broken Lepton Number}},\ }\href
+  {Roncadelli}},\ }\bibfield  {title} {\bibinfo {title} {{Left-handed neutrino
+  mass scale and spontaneously broken lepton number}},\ }\href
   {https://doi.org/10.1016/0370-2693(81)90559-1} {\bibfield  {journal}
   {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume} {99}},\
   \bibinfo {pages} {411} (\bibinfo {year} {1981})}\BibitemShut {NoStop}%
@@ -790,7 +777,7 @@
   {Kreisch}}, \bibinfo {author} {\bibfnamefont {F.-Y.}\ \bibnamefont
   {Cyr-Racine}},\ and\ \bibinfo {author} {\bibfnamefont {O.}~\bibnamefont
   {Dor{\'e}}},\ }\bibfield  {title} {\bibinfo {title} {{Neutrino puzzle:
-  Anomalies, interactions, and cosmological tensions}},\ }\href
+  anomalies, interactions, and cosmological tensions}},\ }\href
   {https://doi.org/10.1103/PhysRevD.101.123505} {\bibfield  {journal} {\bibinfo
    {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {101}},\ \bibinfo
   {pages} {123505} (\bibinfo {year} {2020})},\ \Eprint
@@ -810,6 +797,16 @@
   {volume} {101}},\ \bibinfo {pages} {115001} (\bibinfo {year} {2020})},\
   \Eprint {https://arxiv.org/abs/2003.05339} {arXiv:2003.05339 [hep-ph]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kolb}\ and\ \citenamefont
+  {Turner}(1987)}]{Kolb:1987qy}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~W.}\ \bibnamefont
+  {Kolb}}\ and\ \bibinfo {author} {\bibfnamefont {M.~S.}\ \bibnamefont
+  {Turner}},\ }\bibfield  {title} {\bibinfo {title} {{Supernova 1987A and the
+  secret interactions of neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.36.2895} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {36}},\ \bibinfo
+  {pages} {2895} (\bibinfo {year} {1987})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Shalgar}\ \emph {et~al.}(2021)\citenamefont
   {Shalgar}, \citenamefont {Tamborra},\ and\ \citenamefont
   {Bustamante}}]{Shalgar:2019rqe}%
@@ -823,6 +820,19 @@
    {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {103}},\ \bibinfo
   {pages} {123008} (\bibinfo {year} {2021})},\ \Eprint
   {https://arxiv.org/abs/1912.09115} {arXiv:1912.09115 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2025)\citenamefont {Wang},
+  \citenamefont {Xu},\ and\ \citenamefont {Zhou}}]{Wang:2025qap}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.~R.}\ \bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {X.-J.}\ \bibnamefont {Xu}},\ and\
+  \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Zhou}},\ }\bibfield
+  {title} {\bibinfo {title} {{Probing a new regime of neutrino
+  self-interactions with astrophysical neutrinos and the relativistic cosmic
+  neutrino background}},\ }\href {https://doi.org/10.1103/9ddp-j1z9} {\bibfield
+   {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {135}},\ \bibinfo {pages} {181002} (\bibinfo {year} {2025})},\
+  \Eprint {https://arxiv.org/abs/2501.07624} {arXiv:2501.07624 [hep-ph]}
   \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Ibe}\ and\ \citenamefont
   {Kaneta}(2014)}]{Ibe:2014pja}%
@@ -851,8 +861,8 @@
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
   {DiFranzo}}\ and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
-  {Hooper}},\ }\bibfield  {title} {\bibinfo {title} {{Searching for MeV-Scale
-  Gauge Bosons with IceCube}},\ }\href
+  {Hooper}},\ }\bibfield  {title} {\bibinfo {title} {{Searching for MeV-scale
+  gauge bosons with IceCube}},\ }\href
   {https://doi.org/10.1103/PhysRevD.92.095007} {\bibfield  {journal} {\bibinfo
   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {92}},\ \bibinfo
   {pages} {095007} (\bibinfo {year} {2015})},\ \Eprint
@@ -875,8 +885,8 @@
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
   {Murase}}\ and\ \bibinfo {author} {\bibfnamefont {I.~M.}\ \bibnamefont
-  {Shoemaker}},\ }\bibfield  {title} {\bibinfo {title} {{Neutrino Echoes from
-  Multimessenger Transient Sources}},\ }\href
+  {Shoemaker}},\ }\bibfield  {title} {\bibinfo {title} {{Neutrino echoes from
+  multimessenger transient sources}},\ }\href
   {https://doi.org/10.1103/PhysRevLett.123.241102} {\bibfield  {journal}
   {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {123}},\
   \bibinfo {pages} {241102} (\bibinfo {year} {2019})},\ \Eprint
@@ -903,7 +913,7 @@
   {Mazumdar}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Mohanty}},\
   and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Parashari}},\
   }\bibfield  {title} {\bibinfo {title} {{Flavour specific neutrino
-  self-interaction: H $_{0}$ tension and IceCube}},\ }\href
+  self-interaction: $H_0$ tension and IceCube}},\ }\href
   {https://doi.org/10.1088/1475-7516/2022/10/011} {\bibfield  {journal}
   {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {10}}\bibfield
   {number} {\bibinfo  {number} { (2022)},\ \bibinfo {pages} {011}},\ }\Eprint
@@ -927,10 +937,22 @@
 \bibitem [{\citenamefont {Hyde}(2023)}]{Hyde:2023eph}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
-  {Hyde}},\ }\bibfield  {title} {\bibinfo {title} {{Constraints on Neutrino
-  Self-Interactions from IceCube Observation of NGC 1068}},\ }\href@noop {} {\
+  {Hyde}},\ }\bibfield  {title} {\bibinfo {title} {{Constraints on neutrino
+  self-interactions from IceCube observation of NGC 1068}},\ }\href@noop {} {\
   (\bibinfo {year} {2023})},\ \Eprint {https://arxiv.org/abs/2307.02361}
   {arXiv:2307.02361 [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {D{\"o}ring}\ and\ \citenamefont
+  {Vogl}(2024)}]{Doring:2023vmk}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {D{\"o}ring}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Vogl}},\ }\bibfield  {title} {\bibinfo {title} {{Testing secret interaction
+  with astrophysical neutrino point sources}},\ }\href
+  {https://doi.org/10.1088/1475-7516/2024/07/015} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {07}}\bibfield
+  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages} {015}},\ }\Eprint
+  {https://arxiv.org/abs/2304.08533} {arXiv:2304.08533 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Franklin}\ \emph {et~al.}(2025)\citenamefont
   {Franklin}, \citenamefont {Martinez-Soler}, \citenamefont {Perez-Gonzalez},\
   and\ \citenamefont {Turner}}]{Franklin:2024amy}%
@@ -961,6 +983,43 @@
   {07}}\bibfield  {number} {\bibinfo  {number} { (2026)},\ \bibinfo {pages}
   {064}},\ }\Eprint {https://arxiv.org/abs/2512.00165} {arXiv:2512.00165
   [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Esteban}\ \emph {et~al.}(2024)\citenamefont
+  {Esteban}, \citenamefont {Gonz{\'a}lez-Garc{\'\i}a}, \citenamefont {Maltoni},
+  \citenamefont {Mart{\'\i}nez-Soler}, \citenamefont {Pinheiro},\ and\
+  \citenamefont {Schwetz}}]{Esteban:2024eli}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Esteban}}, \bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
+  {Gonz{\'a}lez-Garc{\'\i}a}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Maltoni}}, \bibinfo {author} {\bibfnamefont
+  {I.}~\bibnamefont {Mart{\'\i}nez-Soler}}, \bibinfo {author} {\bibfnamefont
+  {J.~P.}\ \bibnamefont {Pinheiro}},\ and\ \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Schwetz}},\ }\bibfield  {title} {\bibinfo {title}
+  {{NuFit-6.0: updated global analysis of three-flavor neutrino
+  oscillations}},\ }\href {https://doi.org/10.1007/JHEP12(2024)216} {\bibfield
+  {journal} {\bibinfo  {journal} {JHEP}\ }\textbf {\bibinfo {volume}
+  {12}}\bibfield  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages}
+  {216}},\ }\Eprint {https://arxiv.org/abs/2410.05380} {arXiv:2410.05380
+  [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{NuF(2025)}]{NuFIT61}%
+  \BibitemOpen
+  \href@noop {} {\bibinfo {title} {{NuFIT 6.1}}},\ \bibinfo {howpublished}
+  {\url{http://www.nu-fit.org}} (\bibinfo {year} {2025})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chen}\ \emph {et~al.}(2022)\citenamefont {Chen},
+  \citenamefont {Oldengott}, \citenamefont {Pierobon},\ and\ \citenamefont
+  {Wong}}]{Chen:2022idm}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~Z.}\ \bibnamefont
+  {Chen}}, \bibinfo {author} {\bibfnamefont {I.~M.}\ \bibnamefont {Oldengott}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Pierobon}},\ and\
+  \bibinfo {author} {\bibfnamefont {Y.~Y.~Y.}\ \bibnamefont {Wong}},\
+  }\bibfield  {title} {\bibinfo {title} {{Weaker yet again: mass
+  spectrum-consistent cosmological constraints on the neutrino lifetime}},\
+  }\href {https://doi.org/10.1140/epjc/s10052-022-10518-3} {\bibfield
+  {journal} {\bibinfo  {journal} {Eur. Phys. J. C}\ }\textbf {\bibinfo {volume}
+  {82}},\ \bibinfo {pages} {640} (\bibinfo {year} {2022})},\ \Eprint
+  {https://arxiv.org/abs/2203.09075} {arXiv:2203.09075 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Allwicher}\ \emph {et~al.}(2021)\citenamefont
   {Allwicher}, \citenamefont {Arnan}, \citenamefont {Barducci},\ and\
   \citenamefont {Nardecchia}}]{Allwicher:2021rtd}%
@@ -1004,12 +1063,12 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont
   {Kelner}}\ and\ \bibinfo {author} {\bibfnamefont {F.~A.}\ \bibnamefont
   {Aharonian}},\ }\bibfield  {title} {\bibinfo {title} {{Energy spectra of
-  gamma-rays, electrons and neutrinos produced at interactions of relativistic
+  gamma rays, electrons, and neutrinos produced at interactions of relativistic
   protons with low energy radiation}},\ }\href
-  {https://doi.org/10.1103/PhysRevD.82.099901} {\bibfield  {journal} {\bibinfo
+  {https://doi.org/10.1103/PhysRevD.78.034013} {\bibfield  {journal} {\bibinfo
   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {78}},\ \bibinfo
   {pages} {034013} (\bibinfo {year} {2008})},\ \bibinfo {note} {[Erratum:
-  Phys.Rev.D 82, 099901 (2010)]},\ \Eprint {https://arxiv.org/abs/0803.0688}
+  Phys.~Rev.~D 82, 099901 (2010)]},\ \Eprint {https://arxiv.org/abs/0803.0688}
   {arXiv:0803.0688 [astro-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {H{\"u}mmer}\ \emph {et~al.}(2010)\citenamefont
   {H{\"u}mmer}, \citenamefont {R{\"u}ger}, \citenamefont {Spanier},\ and\
@@ -1065,6 +1124,48 @@
   {Astrophys. J. Lett.}\ }\textbf {\bibinfo {volume} {683}},\ \bibinfo {pages}
   {L5} (\bibinfo {year} {2008})},\ \Eprint {https://arxiv.org/abs/0804.4008}
   {arXiv:0804.4008 [astro-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abdul~Karim}\ \emph {et~al.}(2025)\citenamefont
+  {Abdul~Karim} \emph {et~al.}}]{DESI:2025zgx}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Abdul~Karim}} \emph {et~al.} (\bibinfo {collaboration} {DESI}),\ }\bibfield
+  {title} {\bibinfo {title} {{DESI DR2 results. II. Measurements of baryon
+  acoustic oscillations and cosmological constraints}},\ }\href
+  {https://doi.org/10.1103/tr6y-kpc6} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {112}},\ \bibinfo
+  {pages} {083515} (\bibinfo {year} {2025})},\ \Eprint
+  {https://arxiv.org/abs/2503.14738} {arXiv:2503.14738 [astro-ph.CO]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}\ \emph {et~al.}(2015)\citenamefont
+  {Bustamante}, \citenamefont {Beacom},\ and\ \citenamefont
+  {Winter}}]{Bustamante:2015waa}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}}, \bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
+  {Beacom}},\ and\ \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Winter}},\ }\bibfield  {title} {\bibinfo {title} {{Theoretically palatable
+  flavor combinations of astrophysical neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.115.161302} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {115}},\
+  \bibinfo {pages} {161302} (\bibinfo {year} {2015})},\ \Eprint
+  {https://arxiv.org/abs/1506.02645} {arXiv:1506.02645 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Song}\ \emph {et~al.}(2021)\citenamefont {Song},
+  \citenamefont {Li}, \citenamefont {Arg{\"u}elles}, \citenamefont
+  {Bustamante},\ and\ \citenamefont {Vincent}}]{Song:2020nfh}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Song}}, \bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont {Li}},
+  \bibinfo {author} {\bibfnamefont {C.~A.}\ \bibnamefont {Arg{\"u}elles}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bustamante}},\ and\
+  \bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont {Vincent}},\
+  }\bibfield  {title} {\bibinfo {title} {{The future of high-energy
+  astrophysical neutrino flavor measurements}},\ }\href
+  {https://doi.org/10.1088/1475-7516/2021/04/054} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {04}}\bibfield
+  {number} {\bibinfo  {number} { (2021)},\ \bibinfo {pages} {054}},\ }\Eprint
+  {https://arxiv.org/abs/2012.12893} {arXiv:2012.12893 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Aghanim}\ \emph {et~al.}(2020)\citenamefont {Aghanim}
   \emph {et~al.}}]{Planck:2018vyg}%
   \BibitemOpen
@@ -1074,7 +1175,7 @@
   parameters}},\ }\href {https://doi.org/10.1051/0004-6361/201833910}
   {\bibfield  {journal} {\bibinfo  {journal} {Astron. Astrophys.}\ }\textbf
   {\bibinfo {volume} {641}},\ \bibinfo {pages} {A6} (\bibinfo {year} {2020})},\
-  \bibinfo {note} {[Erratum: Astron.Astrophys. 652, C4 (2021)]},\ \Eprint
+  \bibinfo {note} {[Erratum: Astron.~Astrophys. 652, C4 (2021)]},\ \Eprint
   {https://arxiv.org/abs/1807.06209} {arXiv:1807.06209 [astro-ph.CO]}
   \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {McMillan}(2016)}]{McMillan:2016jtx}%
@@ -1101,6 +1202,16 @@
   {pages} {16} (\bibinfo {year} {2023})},\ \Eprint
   {https://arxiv.org/abs/2211.15607} {arXiv:2211.15607 [astro-ph.HE]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}(2024)}]{Bustamante:2023iyn}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{The Milky Way shines
+  in high-energy neutrinos}},\ }\href
+  {https://doi.org/10.1038/s42254-023-00679-9} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Rev. Phys.}\ }\textbf {\bibinfo {volume} {6}},\ \bibinfo
+  {pages} {8} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2312.08102} {arXiv:2312.08102 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Abbasi}\ \emph {et~al.}(2023)\citenamefont {Abbasi}
   \emph {et~al.}}]{IceCube:2023ame}%
   \BibitemOpen
@@ -1111,6 +1222,35 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo
   {volume} {380}},\ \bibinfo {pages} {1338} (\bibinfo {year} {2023})},\ \Eprint
   {https://arxiv.org/abs/2307.04427} {arXiv:2307.04427 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abbasi}\ \emph
+  {et~al.}(2026{\natexlab{d}})\citenamefont {Abbasi} \emph
+  {et~al.}}]{IceCube:2026plr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Abbasi}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
+  {title} {\bibinfo {title} {{High-energy neutrino emission from the Milky
+  Way}},\ }\href@noop {} {\  (\bibinfo {year} {2026}{\natexlab{d}})},\ \Eprint
+  {https://arxiv.org/abs/2607.25966} {arXiv:2607.25966 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abbasi}\ \emph
+  {et~al.}(2026{\natexlab{e}})\citenamefont {Abbasi} \emph
+  {et~al.}}]{IceCube:2026hqk}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Abbasi}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
+  {title} {\bibinfo {title} {{Measurement of the neutrino spectrum along the
+  Galactic Plane with IceCube}},\ }\href@noop {} {\  (\bibinfo {year}
+  {2026}{\natexlab{e}})},\ \Eprint {https://arxiv.org/abs/2611.12220}
+  {arXiv:2611.12220 [astro-ph.HE]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Bustamante}(2026{\natexlab{b}})}]{Bustamante:2026kbl}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Measuring the flavor
+  composition of high-energy astrophysical neutrino sources}},\ }\href@noop {}
+  {\  (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
+  {https://arxiv.org/abs/2612.02406} {arXiv:2612.02406 [astro-ph.HE]}
   \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Dziewo{\'n}ski}\ and\ \citenamefont
   {Anderson}(1981)}]{Dziewonski:1981xy}%
@@ -1215,13 +1355,22 @@
   {journal} {\bibinfo  {journal} {PoS}\ }\textbf {\bibinfo {volume}
   {ICRC2023}},\ \bibinfo {pages} {1080} (\bibinfo {year} {2023})}\BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont
-  {Bustamante}(2026{\natexlab{a}})}]{Bustamante:2026inprep}%
+\bibitem [{\citenamefont {Beacom}\ \emph
+  {et~al.}(2003{\natexlab{b}})\citenamefont {Beacom}, \citenamefont {Bell},
+  \citenamefont {Hooper}, \citenamefont {Pakvasa},\ and\ \citenamefont
+  {Weiler}}]{Beacom:2003nh}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Measuring the flavor
-  composition of high-energy astrophysical neutrino sources}}} (\bibinfo {year}
-  {2026}{\natexlab{a}}),\ \bibinfo {note} {in preparation}\BibitemShut
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
+  {Beacom}}, \bibinfo {author} {\bibfnamefont {N.~F.}\ \bibnamefont {Bell}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Hooper}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Pakvasa}},\ and\ \bibinfo {author}
+  {\bibfnamefont {T.~J.}\ \bibnamefont {Weiler}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Measuring flavor ratios of high-energy astrophysical
+  neutrinos}},\ }\href {https://doi.org/10.1103/PhysRevD.68.093005} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {68}},\ \bibinfo {pages} {093005} (\bibinfo {year} {2003}{\natexlab{b}})},\
+  \bibinfo {note} {[Erratum: Phys.~Rev.~D 72, 019901 (2005)]},\ \Eprint
+  {https://arxiv.org/abs/hep-ph/0307025} {arXiv:hep-ph/0307025} \BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {{IceCube
   Collaboration}}(2026)}]{IceCube:IceTracksDR2}%
@@ -1231,47 +1380,27 @@
   {title} {{IceCube second track data release IceTracks-DR2: data from
   2008--2022 for neutrino source searches}}},\ \bibinfo {howpublished} {Harvard
   Dataverse, version 3.1} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Abbasi}\ \emph
-  {et~al.}(2026{\natexlab{d}})\citenamefont {Abbasi} \emph
-  {et~al.}}]{IceCube:2026plr}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
-  {Abbasi}} \emph {et~al.} (\bibinfo {collaboration} {IceCube}),\ }\bibfield
-  {title} {\bibinfo {title} {{High-energy neutrino emission from the Milky
-  Way}},\ }\href@noop {} {\  (\bibinfo {year} {2026}{\natexlab{d}})},\ \Eprint
-  {https://arxiv.org/abs/2607.25966} {arXiv:2607.25966 [astro-ph.HE]}
-  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont
-  {Bustamante}(2026{\natexlab{b}})}]{Bustamante:2026knw}%
+  {Bustamante}(2026{\natexlab{c}})}]{Bustamante:2026knw}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
   {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Measuring the flavor
   composition of high-energy neutrinos from the Milky Way}},\ }\href@noop {} {\
-   (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
+   (\bibinfo {year} {2026}{\natexlab{c}})},\ \Eprint
   {https://arxiv.org/abs/2611.34797} {arXiv:2611.34797 [astro-ph.HE]}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Esteban}\ \emph {et~al.}(2024)\citenamefont
-  {Esteban}, \citenamefont {Gonz{\'a}lez-Garc{\'\i}a}, \citenamefont {Maltoni},
-  \citenamefont {Mart{\'\i}nez-Soler}, \citenamefont {Pinheiro},\ and\
-  \citenamefont {Schwetz}}]{Esteban:2024eli}%
+\bibitem [{\citenamefont {Bustamante}\ and\ \citenamefont
+  {Ahlers}(2019)}]{Bustamante:2019sdb}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
-  {Esteban}}, \bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
-  {Gonz{\'a}lez-Garc{\'\i}a}}, \bibinfo {author} {\bibfnamefont
-  {M.}~\bibnamefont {Maltoni}}, \bibinfo {author} {\bibfnamefont
-  {I.}~\bibnamefont {Mart{\'\i}nez-Soler}}, \bibinfo {author} {\bibfnamefont
-  {J.~P.}\ \bibnamefont {Pinheiro}},\ and\ \bibinfo {author} {\bibfnamefont
-  {T.}~\bibnamefont {Schwetz}},\ }\bibfield  {title} {\bibinfo {title}
-  {{NuFit-6.0: updated global analysis of three-flavor neutrino
-  oscillations}},\ }\href {https://doi.org/10.1007/JHEP12(2024)216} {\bibfield
-  {journal} {\bibinfo  {journal} {JHEP}\ }\textbf {\bibinfo {volume}
-  {12}}\bibfield  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages}
-  {216}},\ }\Eprint {https://arxiv.org/abs/2410.05380} {arXiv:2410.05380
-  [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{NuF()}]{NuFIT61}%
-  \BibitemOpen
-  \href@noop {} {\bibinfo {title} {{NuFIT 6.1}}},\ \bibinfo {howpublished}
-  {\url{http://www.nu-fit.org}}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Ahlers}},\ }\bibfield  {title} {\bibinfo {title} {{Inferring the flavor of
+  high-energy astrophysical neutrinos at their sources}},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.122.241101} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {122}},\
+  \bibinfo {pages} {241101} (\bibinfo {year} {2019})},\ \Eprint
+  {https://arxiv.org/abs/1901.10087} {arXiv:1901.10087 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bustamante}\ \emph
   {et~al.}(2026{\natexlab{a}})\citenamefont {Bustamante}, \citenamefont {Liu},\
   and\ \citenamefont {Barenboim}}]{Bustamante:2026aur}%
@@ -1299,36 +1428,6 @@
   {pages} {055057} (\bibinfo {year} {2026}{\natexlab{b}})},\ \Eprint
   {https://arxiv.org/abs/2604.14409} {arXiv:2604.14409 [hep-ph]} \BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Song}\ \emph {et~al.}(2021)\citenamefont {Song},
-  \citenamefont {Li}, \citenamefont {Arg{\"u}elles}, \citenamefont
-  {Bustamante},\ and\ \citenamefont {Vincent}}]{Song:2020nfh}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
-  {Song}}, \bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont {Li}},
-  \bibinfo {author} {\bibfnamefont {C.~A.}\ \bibnamefont {Arg{\"u}elles}},
-  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Bustamante}},\ and\
-  \bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont {Vincent}},\
-  }\bibfield  {title} {\bibinfo {title} {{The future of high-energy
-  astrophysical neutrino flavor measurements}},\ }\href
-  {https://doi.org/10.1088/1475-7516/2021/04/054} {\bibfield  {journal}
-  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {04}}\bibfield
-  {number} {\bibinfo  {number} { (2021)},\ \bibinfo {pages} {054}},\ }\Eprint
-  {https://arxiv.org/abs/2012.12893} {arXiv:2012.12893 [hep-ph]} \BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Barr}\ \emph {et~al.}(2006)\citenamefont {Barr},
-  \citenamefont {Gaisser}, \citenamefont {Robbins},\ and\ \citenamefont
-  {Stanev}}]{Barr:2006it}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.~D.}\ \bibnamefont
-  {Barr}}, \bibinfo {author} {\bibfnamefont {T.~K.}\ \bibnamefont {Gaisser}},
-  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Robbins}},\ and\ \bibinfo
-  {author} {\bibfnamefont {T.}~\bibnamefont {Stanev}},\ }\bibfield  {title}
-  {\bibinfo {title} {{Uncertainties in atmospheric neutrino fluxes}},\ }\href
-  {https://doi.org/10.1103/PhysRevD.74.094009} {\bibfield  {journal} {\bibinfo
-  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {74}},\ \bibinfo
-  {pages} {094009} (\bibinfo {year} {2006})},\ \Eprint
-  {https://arxiv.org/abs/astro-ph/0611266} {arXiv:astro-ph/0611266}
-  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Fedynitch}\ \emph {et~al.}(2015)\citenamefont
   {Fedynitch}, \citenamefont {Engel}, \citenamefont {Gaisser}, \citenamefont
   {Riehn},\ and\ \citenamefont {Stanev}}]{Fedynitch:2015zma}%
@@ -1381,18 +1480,17 @@
   physics}},\ }\href {https://doi.org/10.1140/epjc/s10052-011-1554-0}
   {\bibfield  {journal} {\bibinfo  {journal} {Eur. Phys. J. C}\ }\textbf
   {\bibinfo {volume} {71}},\ \bibinfo {pages} {1554} (\bibinfo {year}
-  {2011})},\ \bibinfo {note} {[Erratum: Eur.Phys.J.C 73, 2501 (2013)]},\
+  {2011})},\ \bibinfo {note} {[Erratum: Eur.~Phys.~J.~C 73, 2501 (2013)]},\
   \Eprint {https://arxiv.org/abs/1007.1727} {arXiv:1007.1727 [physics.data-an]}
   \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Bustamante}\ and\ \citenamefont
-  {Liu}(2026)}]{Bustamante:2026fxa}%
+\bibitem [{\citenamefont {Wilks}(1938)}]{Wilks:1938dza}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Bustamante}}\ and\ \bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
-  {Liu}},\ }\bibfield  {title} {\bibinfo {title} {{Constraining tau-sterile
-  neutrino mixing with high-energy astrophysical neutrinos}},\ }\href@noop {}
-  {\  (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2611.05170}
-  {arXiv:2611.05170 [hep-ph]} \BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~S.}\ \bibnamefont
+  {Wilks}},\ }\bibfield  {title} {\bibinfo {title} {{The large-sample
+  distribution of the likelihood ratio for testing composite hypotheses}},\
+  }\href {https://doi.org/10.1214/aoms/1177732360} {\bibfield  {journal}
+  {\bibinfo  {journal} {Annals Math. Statist.}\ }\textbf {\bibinfo {volume}
+  {9}},\ \bibinfo {pages} {60} (\bibinfo {year} {1938})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Baryakhtar}\ \emph {et~al.}(2017)\citenamefont
   {Baryakhtar}, \citenamefont {Lasenby},\ and\ \citenamefont
   {Teo}}]{Baryakhtar:2017ngi}%
@@ -1406,6 +1504,61 @@
   {volume} {96}},\ \bibinfo {pages} {035019} (\bibinfo {year} {2017})},\
   \Eprint {https://arxiv.org/abs/1704.05081} {arXiv:1704.05081 [hep-ph]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {He}\ \emph {et~al.}(2026)\citenamefont {He},
+  \citenamefont {Liu}, \citenamefont {Wang},\ and\ \citenamefont
+  {Zhong}}]{He:2025bex}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {He}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Liu}}, \bibinfo
+  {author} {\bibfnamefont {X.-P.}\ \bibnamefont {Wang}},\ and\ \bibinfo
+  {author} {\bibfnamefont {Y.-M.}\ \bibnamefont {Zhong}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Implications of the KM3NeT ultrahigh-energy event on
+  neutrino self-interactions}},\ }\href {https://doi.org/10.1103/bb85-7kyf}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo
+  {volume} {113}},\ \bibinfo {pages} {043022} (\bibinfo {year} {2026})},\
+  \Eprint {https://arxiv.org/abs/2504.20163} {arXiv:2504.20163 [hep-ph]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Testagrossa}\ \emph {et~al.}(2024)\citenamefont
+  {Testagrossa}, \citenamefont {Fiorillo},\ and\ \citenamefont
+  {Bustamante}}]{Testagrossa:2023ukh}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Testagrossa}}, \bibinfo {author} {\bibfnamefont {D.~F.~G.}\ \bibnamefont
+  {Fiorillo}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}},\ }\bibfield  {title} {\bibinfo {title} {{Two-detector flavor
+  sensitivity to ultrahigh-energy cosmic neutrinos}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.110.083026} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {110}},\ \bibinfo
+  {pages} {083026} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2310.12215} {arXiv:2310.12215 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Coleman}\ \emph {et~al.}(2024)\citenamefont
+  {Coleman}, \citenamefont {Ericsson}, \citenamefont {Glaser},\ and\
+  \citenamefont {Bustamante}}]{Coleman:2024scd}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Coleman}}, \bibinfo {author} {\bibfnamefont {O.}~\bibnamefont {Ericsson}},
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Glaser}},\ and\ \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Bustamante}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Flavor composition of ultrahigh-energy cosmic neutrinos:
+  measurement forecasts for in-ice radio-based EeV neutrino telescopes}},\
+  }\href {https://doi.org/10.1103/PhysRevD.110.023044} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {110}},\
+  \bibinfo {pages} {023044} (\bibinfo {year} {2024})},\ \Eprint
+  {https://arxiv.org/abs/2402.02432} {arXiv:2402.02432 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Burgos-Mond{\'e}jar}\ \emph
+  {et~al.}(2026)\citenamefont {Burgos-Mond{\'e}jar}, \citenamefont {Thompson},\
+  and\ \citenamefont {Arg{\"u}elles}}]{Burgos-Mondejar:2026ikk}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Burgos-Mond{\'e}jar}}, \bibinfo {author} {\bibfnamefont {W.~G.}\
+  \bibnamefont {Thompson}},\ and\ \bibinfo {author} {\bibfnamefont {C.~A.}\
+  \bibnamefont {Arg{\"u}elles}},\ }\bibfield  {title} {\bibinfo {title}
+  {{Three-technology ultra-high-energy neutrino flavor measurement}},\
+  }\href@noop {} {\  (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2608.22556} {arXiv:2608.22556 [hep-ph]} \BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Li}\ \emph {et~al.}(2019)\citenamefont {Li},
   \citenamefont {Bustamante},\ and\ \citenamefont {Beacom}}]{Li:2016kra}%
   \BibitemOpen
@@ -1536,6 +1689,39 @@
   {Astrophys. J.}\ }\textbf {\bibinfo {volume} {622}},\ \bibinfo {pages} {759}
   (\bibinfo {year} {2005})},\ \Eprint {https://arxiv.org/abs/astro-ph/0409513}
   {arXiv:astro-ph/0409513} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Petropavlova}(2026)}]{Petropavlova:2025baq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Petropavlova}},\ }\bibfield  {title} {\bibinfo {title} {{Left-chiral
+  neutrino secret interactions probed by high-energy neutrinos surviving the
+  cosmic neutrino background}},\ }\href
+  {https://doi.org/10.3390/universe12110320} {\bibfield  {journal} {\bibinfo
+  {journal} {Universe}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo {pages}
+  {320} (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2505.14332}
+  {arXiv:2505.14332 [hep-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Barr}\ \emph {et~al.}(2006)\citenamefont {Barr},
+  \citenamefont {Gaisser}, \citenamefont {Robbins},\ and\ \citenamefont
+  {Stanev}}]{Barr:2006it}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.~D.}\ \bibnamefont
+  {Barr}}, \bibinfo {author} {\bibfnamefont {T.~K.}\ \bibnamefont {Gaisser}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Robbins}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Stanev}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Uncertainties in atmospheric neutrino fluxes}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.74.094009} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {74}},\ \bibinfo
+  {pages} {094009} (\bibinfo {year} {2006})},\ \Eprint
+  {https://arxiv.org/abs/astro-ph/0611266} {arXiv:astro-ph/0611266}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bustamante}\ and\ \citenamefont
+  {Liu}(2026)}]{Bustamante:2026fxa}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bustamante}}\ and\ \bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
+  {Liu}},\ }\bibfield  {title} {\bibinfo {title} {{Constraining tau-sterile
+  neutrino mixing with high-energy astrophysical neutrinos}},\ }\href@noop {}
+  {\  (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2611.05170}
+  {arXiv:2611.05170 [hep-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kumar~Poddar}\ \emph {et~al.}(2021)\citenamefont
   {Kumar~Poddar}, \citenamefont {Mohanty},\ and\ \citenamefont
   {Jana}}]{KumarPoddar:2020kdz}%
@@ -1550,6 +1736,34 @@
   {\bibinfo {volume} {81}},\ \bibinfo {pages} {286} (\bibinfo {year} {2021})},\
   \Eprint {https://arxiv.org/abs/2002.02935} {arXiv:2002.02935 [hep-ph]}
   \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Li}\ and\ \citenamefont
+  {Xu}(2023{\natexlab{a}})}]{Li:2023vpv}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.-P.}\ \bibnamefont
+  {Li}}\ and\ \bibinfo {author} {\bibfnamefont {X.-J.}\ \bibnamefont {Xu}},\
+  }\bibfield  {title} {\bibinfo {title} {{Production rates of dark photons and
+  $Z'$ in the Sun and stellar cooling bounds}},\ }\href
+  {https://doi.org/10.1088/1475-7516/2023/09/009} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {09}}\bibfield
+  {number} {\bibinfo  {number} { (2023)},\ \bibinfo {pages} {009}},\ }\Eprint
+  {https://arxiv.org/abs/2304.12907} {arXiv:2304.12907 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Coloma}\ \emph {et~al.}(2022)\citenamefont {Coloma},
+  \citenamefont {Gonz{\'a}lez-Garc{\'\i}a}, \citenamefont {Maltoni},
+  \citenamefont {Pinheiro},\ and\ \citenamefont {Urrea}}]{Coloma:2022umy}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Coloma}}, \bibinfo {author} {\bibfnamefont {M.~C.}\ \bibnamefont
+  {Gonz{\'a}lez-Garc{\'\i}a}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Maltoni}}, \bibinfo {author} {\bibfnamefont {J.~P.}\
+  \bibnamefont {Pinheiro}},\ and\ \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Urrea}},\ }\bibfield  {title} {\bibinfo {title}
+  {{Constraining new physics with Borexino Phase-II spectral data}},\ }\href
+  {https://doi.org/10.1007/JHEP07(2022)138} {\bibfield  {journal} {\bibinfo
+  {journal} {JHEP}\ }\textbf {\bibinfo {volume} {07}}\bibfield  {number}
+  {\bibinfo  {number} { (2022)},\ \bibinfo {pages} {138}},\ }\bibinfo {note}
+  {[Erratum: JHEP 11, 138 (2022)]},\ \Eprint {https://arxiv.org/abs/2204.03011}
+  {arXiv:2204.03011 [hep-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Ilten}\ \emph {et~al.}(2018)\citenamefont {Ilten},
   \citenamefont {Soreq}, \citenamefont {Williams},\ and\ \citenamefont
   {Xue}}]{Ilten:2018crw}%
@@ -1578,6 +1792,21 @@
   {\bibinfo  {number} { (2022)},\ \bibinfo {pages} {124}},\ }\Eprint
   {https://arxiv.org/abs/2206.08563} {arXiv:2206.08563 [hep-ph]} \BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Sabti}\ \emph {et~al.}(2020)\citenamefont {Sabti},
+  \citenamefont {Alvey}, \citenamefont {Escudero}, \citenamefont {Fairbairn},\
+  and\ \citenamefont {Blas}}]{Sabti:2019mhn}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Sabti}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Alvey}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Escudero}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Fairbairn}},\ and\ \bibinfo
+  {author} {\bibfnamefont {D.}~\bibnamefont {Blas}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Refined bounds on MeV-scale thermal dark sectors from BBN
+  and the CMB}},\ }\href {https://doi.org/10.1088/1475-7516/2020/01/004}
+  {\bibfield  {journal} {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo
+  {volume} {01}}\bibfield  {number} {\bibinfo  {number} { (2020)},\ \bibinfo
+  {pages} {004}},\ }\Eprint {https://arxiv.org/abs/1910.01649}
+  {arXiv:1910.01649 [hep-ph]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Brune}\ and\ \citenamefont
   {P{\"a}s}(2019)}]{Brune:2018sab}%
   \BibitemOpen
@@ -1590,6 +1819,103 @@
   {pages} {096005} (\bibinfo {year} {2019})},\ \Eprint
   {https://arxiv.org/abs/1808.08158} {arXiv:1808.08158 [hep-ph]} \BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Laha}\ \emph {et~al.}(2014)\citenamefont {Laha},
+  \citenamefont {Dasgupta},\ and\ \citenamefont {Beacom}}]{Laha:2013xua}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Laha}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Dasgupta}},\
+  and\ \bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont {Beacom}},\
+  }\bibfield  {title} {\bibinfo {title} {{Constraints on new neutrino
+  interactions via light Abelian vector bosons}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.89.093025} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {89}},\ \bibinfo
+  {pages} {093025} (\bibinfo {year} {2014})},\ \Eprint
+  {https://arxiv.org/abs/1304.3460} {arXiv:1304.3460 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Fiorillo}\ \emph {et~al.}(2023)\citenamefont
+  {Fiorillo}, \citenamefont {Raffelt},\ and\ \citenamefont
+  {Vitagliano}}]{Fiorillo:2022cdq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~F.~G.}\
+  \bibnamefont {Fiorillo}}, \bibinfo {author} {\bibfnamefont {G.~G.}\
+  \bibnamefont {Raffelt}},\ and\ \bibinfo {author} {\bibfnamefont
+  {E.}~\bibnamefont {Vitagliano}},\ }\bibfield  {title} {\bibinfo {title}
+  {{Strong Supernova 1987A constraints on bosons decaying to neutrinos}},\
+  }\href {https://doi.org/10.1103/PhysRevLett.131.021001} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {131}},\
+  \bibinfo {pages} {021001} (\bibinfo {year} {2023})},\ \Eprint
+  {https://arxiv.org/abs/2209.11773} {arXiv:2209.11773 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Akita}\ \emph {et~al.}(2024)\citenamefont {Akita},
+  \citenamefont {Im}, \citenamefont {Masud},\ and\ \citenamefont
+  {Yun}}]{Akita:2023iwq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Akita}}, \bibinfo {author} {\bibfnamefont {S.~H.}\ \bibnamefont {Im}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Masud}},\ and\ \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Yun}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Limits on heavy neutral leptons, $Z'$ bosons and majorons
+  from high-energy supernova neutrinos}},\ }\href
+  {https://doi.org/10.1007/JHEP07(2024)057} {\bibfield  {journal} {\bibinfo
+  {journal} {JHEP}\ }\textbf {\bibinfo {volume} {07}}\bibfield  {number}
+  {\bibinfo  {number} { (2024)},\ \bibinfo {pages} {057}},\ }\Eprint
+  {https://arxiv.org/abs/2312.13627} {arXiv:2312.13627 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Li}\ and\ \citenamefont
+  {Xu}(2023{\natexlab{b}})}]{Li:2023puz}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.-P.}\ \bibnamefont
+  {Li}}\ and\ \bibinfo {author} {\bibfnamefont {X.-J.}\ \bibnamefont {Xu}},\
+  }\bibfield  {title} {\bibinfo {title} {{$N_{\rm eff}$ constraints on light
+  mediators coupled to neutrinos: the dilution-resistant effect}},\ }\href
+  {https://doi.org/10.1007/JHEP10(2023)012} {\bibfield  {journal} {\bibinfo
+  {journal} {JHEP}\ }\textbf {\bibinfo {volume} {10}}\bibfield  {number}
+  {\bibinfo  {number} { (2023)},\ \bibinfo {pages} {012}},\ }\Eprint
+  {https://arxiv.org/abs/2307.13967} {arXiv:2307.13967 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Sandner}\ \emph {et~al.}(2023)\citenamefont
+  {Sandner}, \citenamefont {Escudero},\ and\ \citenamefont
+  {Witte}}]{Sandner:2023ptm}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Sandner}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Escudero}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.~J.}\ \bibnamefont {Witte}},\
+  }\bibfield  {title} {\bibinfo {title} {{Precision CMB constraints on eV-scale
+  bosons coupled to neutrinos}},\ }\href
+  {https://doi.org/10.1140/epjc/s10052-023-11864-6} {\bibfield  {journal}
+  {\bibinfo  {journal} {Eur. Phys. J. C}\ }\textbf {\bibinfo {volume} {83}},\
+  \bibinfo {pages} {709} (\bibinfo {year} {2023})},\ \Eprint
+  {https://arxiv.org/abs/2305.01692} {arXiv:2305.01692 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Venzor}\ \emph {et~al.}(2022)\citenamefont {Venzor},
+  \citenamefont {Garc{\'\i}a-Arroyo}, \citenamefont {P{\'e}rez-Lorenzana},\
+  and\ \citenamefont {De-Santiago}}]{Venzor:2022hql}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Venzor}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Garc{\'\i}a-Arroyo}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {P{\'e}rez-Lorenzana}},\ and\ \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {De-Santiago}},\ }\bibfield  {title} {\bibinfo {title}
+  {{Massive neutrino self-interactions with a light mediator in cosmology}},\
+  }\href {https://doi.org/10.1103/PhysRevD.105.123539} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {105}},\
+  \bibinfo {pages} {123539} (\bibinfo {year} {2022})},\ \Eprint
+  {https://arxiv.org/abs/2202.09310} {arXiv:2202.09310 [astro-ph.CO]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Forastieri}\ \emph {et~al.}(2019)\citenamefont
+  {Forastieri}, \citenamefont {Lattanzi},\ and\ \citenamefont
+  {Natoli}}]{Forastieri:2019cuf}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Forastieri}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Lattanzi}},\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Natoli}},\ }\bibfield  {title} {\bibinfo {title} {{Cosmological constraints
+  on neutrino self-interactions with a light mediator}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.100.103526} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {100}},\ \bibinfo
+  {pages} {103526} (\bibinfo {year} {2019})},\ \Eprint
+  {https://arxiv.org/abs/1904.07810} {arXiv:1904.07810 [astro-ph.CO]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Archidiacono}\ and\ \citenamefont
   {Hannestad}(2014)}]{Archidiacono:2013dua}%
   \BibitemOpen
@@ -1601,5 +1927,167 @@
   {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {07}}\bibfield
   {number} {\bibinfo  {number} { (2014)},\ \bibinfo {pages} {046}},\ }\Eprint
   {https://arxiv.org/abs/1311.3873} {arXiv:1311.3873 [astro-ph.CO]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Luo}\ \emph {et~al.}(2021)\citenamefont {Luo},
+  \citenamefont {Rodejohann},\ and\ \citenamefont {Xu}}]{Luo:2020fdt}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Luo}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Rodejohann}},\
+  and\ \bibinfo {author} {\bibfnamefont {X.-J.}\ \bibnamefont {Xu}},\
+  }\bibfield  {title} {\bibinfo {title} {{Dirac neutrinos and $N_{\rm eff}$.
+  Part II. The freeze-in case}},\ }\href
+  {https://doi.org/10.1088/1475-7516/2021/03/082} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {03}}\bibfield
+  {number} {\bibinfo  {number} { (2021)},\ \bibinfo {pages} {082}},\ }\Eprint
+  {https://arxiv.org/abs/2011.13059} {arXiv:2011.13059 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Kaplan}\ \emph {et~al.}(2025)\citenamefont {Kaplan},
+  \citenamefont {Luo},\ and\ \citenamefont {Rajendran}}]{Kaplan:2024ydw}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~E.}\ \bibnamefont
+  {Kaplan}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Luo}},\ and\
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Rajendran}},\ }\bibfield
+  {title} {\bibinfo {title} {{Probing long-range forces between neutrinos with
+  cosmic structures}},\ }\href {https://doi.org/10.1103/PhysRevD.111.055019}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo
+  {volume} {111}},\ \bibinfo {pages} {055019} (\bibinfo {year} {2025})},\
+  \Eprint {https://arxiv.org/abs/2412.20766} {arXiv:2412.20766 [hep-ph]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Barenboim}\ \emph {et~al.}(2021)\citenamefont
+  {Barenboim}, \citenamefont {Chen}, \citenamefont {Hannestad}, \citenamefont
+  {Oldengott}, \citenamefont {Tram},\ and\ \citenamefont
+  {Wong}}]{Barenboim:2020vrr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Barenboim}}, \bibinfo {author} {\bibfnamefont {J.~Z.}\ \bibnamefont {Chen}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Hannestad}}, \bibinfo
+  {author} {\bibfnamefont {I.~M.}\ \bibnamefont {Oldengott}}, \bibinfo {author}
+  {\bibfnamefont {T.}~\bibnamefont {Tram}},\ and\ \bibinfo {author}
+  {\bibfnamefont {Y.~Y.~Y.}\ \bibnamefont {Wong}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Invisible neutrino decay in precision cosmology}},\
+  }\href {https://doi.org/10.1088/1475-7516/2021/03/087} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {03}}\bibfield
+  {number} {\bibinfo  {number} { (2021)},\ \bibinfo {pages} {087}},\ }\Eprint
+  {https://arxiv.org/abs/2011.01502} {arXiv:2011.01502 [astro-ph.CO]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Huang}\ \emph {et~al.}(2018)\citenamefont {Huang},
+  \citenamefont {Ohlsson},\ and\ \citenamefont {Zhou}}]{Huang:2017egl}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.-y.}\ \bibnamefont
+  {Huang}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Ohlsson}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Zhou}},\ }\bibfield
+  {title} {\bibinfo {title} {{Observational constraints on secret neutrino
+  interactions from big bang nucleosynthesis}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.97.075009} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {97}},\ \bibinfo
+  {pages} {075009} (\bibinfo {year} {2018})},\ \Eprint
+  {https://arxiv.org/abs/1712.04792} {arXiv:1712.04792 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Kelly}\ \emph {et~al.}(2020)\citenamefont {Kelly},
+  \citenamefont {Sen}, \citenamefont {Tangarife},\ and\ \citenamefont
+  {Zhang}}]{Kelly:2020pcy}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~J.}\ \bibnamefont
+  {Kelly}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Sen}}, \bibinfo
+  {author} {\bibfnamefont {W.}~\bibnamefont {Tangarife}},\ and\ \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Zhang}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Origin of sterile neutrino dark matter via secret
+  neutrino interactions with vector bosons}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.101.115031} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {101}},\ \bibinfo
+  {pages} {115031} (\bibinfo {year} {2020})},\ \Eprint
+  {https://arxiv.org/abs/2005.03681} {arXiv:2005.03681 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Bakhti}\ and\ \citenamefont
+  {Farzan}(2017)}]{Bakhti:2017jhm}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Bakhti}}\ and\ \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Farzan}},\ }\bibfield  {title} {\bibinfo {title} {{Constraining secret gauge
+  interactions of neutrinos by meson decays}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.95.095008} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {95}},\ \bibinfo
+  {pages} {095008} (\bibinfo {year} {2017})},\ \Eprint
+  {https://arxiv.org/abs/1702.04187} {arXiv:1702.04187 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Mass{\'o}}\ and\ \citenamefont
+  {Toldr{\`a}}(1994)}]{Masso:1994ww}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Mass{\'o}}}\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Toldr{\`a}}},\ }\bibfield  {title} {\bibinfo {title} {{Large constraints on
+  neutrino-neutrino interactions from primordial nucleosynthesis}},\ }\href
+  {https://doi.org/10.1016/0370-2693(94)91018-9} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume} {333}},\
+  \bibinfo {pages} {132} (\bibinfo {year} {1994})},\ \Eprint
+  {https://arxiv.org/abs/hep-ph/9404339} {arXiv:hep-ph/9404339} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Babu}\ \emph {et~al.}(2020)\citenamefont {Babu},
+  \citenamefont {Chauhan},\ and\ \citenamefont {Bhupal~Dev}}]{Babu:2019iml}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~S.}\ \bibnamefont
+  {Babu}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Chauhan}},\ and\
+  \bibinfo {author} {\bibfnamefont {P.~S.}\ \bibnamefont {Bhupal~Dev}},\
+  }\bibfield  {title} {\bibinfo {title} {{Neutrino nonstandard interactions via
+  light scalars in the Earth, Sun, supernovae, and the early Universe}},\
+  }\href {https://doi.org/10.1103/PhysRevD.101.095029} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {101}},\
+  \bibinfo {pages} {095029} (\bibinfo {year} {2020})},\ \Eprint
+  {https://arxiv.org/abs/1912.13488} {arXiv:1912.13488 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Dror}\ \emph {et~al.}(2017)\citenamefont {Dror},
+  \citenamefont {Lasenby},\ and\ \citenamefont {Pospelov}}]{Dror:2017nsg}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~A.}\ \bibnamefont
+  {Dror}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Lasenby}},\ and\
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Pospelov}},\ }\bibfield
+  {title} {\bibinfo {title} {{Dark forces coupled to nonconserved currents}},\
+  }\href {https://doi.org/10.1103/PhysRevD.96.075036} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {96}},\
+  \bibinfo {pages} {075036} (\bibinfo {year} {2017})},\ \Eprint
+  {https://arxiv.org/abs/1707.01503} {arXiv:1707.01503 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Foroughi-Abari}\ \emph {et~al.}(2026)\citenamefont
+  {Foroughi-Abari}, \citenamefont {Kelly},\ and\ \citenamefont
+  {Zhang}}]{Foroughi-Abari:2025mhj}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Foroughi-Abari}}, \bibinfo {author} {\bibfnamefont {K.~J.}\ \bibnamefont
+  {Kelly}},\ and\ \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Zhang}},\
+  }\bibfield  {title} {\bibinfo {title} {{Radiative correction from secret
+  neutrino interactions and implications for neutrino-scattering
+  experiments}},\ }\href {https://doi.org/10.1103/9lrf-pw2b} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {113}},\ \bibinfo {pages} {075030} (\bibinfo {year} {2026})},\ \Eprint
+  {https://arxiv.org/abs/2510.15023} {arXiv:2510.15023 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Luo}\ \emph {et~al.}(2020)\citenamefont {Luo},
+  \citenamefont {Rodejohann},\ and\ \citenamefont {Xu}}]{Luo:2020sho}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Luo}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Rodejohann}},\
+  and\ \bibinfo {author} {\bibfnamefont {X.-J.}\ \bibnamefont {Xu}},\
+  }\bibfield  {title} {\bibinfo {title} {{Dirac neutrinos and $N_{\rm eff}$}},\
+  }\href {https://doi.org/10.1088/1475-7516/2020/06/058} {\bibfield  {journal}
+  {\bibinfo  {journal} {JCAP}\ }\textbf {\bibinfo {volume} {06}}\bibfield
+  {number} {\bibinfo  {number} { (2020)},\ \bibinfo {pages} {058}},\ }\Eprint
+  {https://arxiv.org/abs/2005.01629} {arXiv:2005.01629 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Noriega}\ \emph {et~al.}(2025)\citenamefont
+  {Noriega}, \citenamefont {De-Santiago}, \citenamefont {Garc{\'\i}a-Arroyo},
+  \citenamefont {Venzor},\ and\ \citenamefont
+  {P{\'e}rez-Lorenzana}}]{Noriega:2025ulc}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~E.}\ \bibnamefont
+  {Noriega}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {De-Santiago}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Garc{\'\i}a-Arroyo}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Venzor}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {P{\'e}rez-Lorenzana}},\ }\bibfield  {title} {\bibinfo {title} {{Resonant
+  neutrino self-interactions: insights from the full shape galaxy power
+  spectrum}},\ }\href {https://doi.org/10.1103/b9x4-hnqn} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {112}},\
+  \bibinfo {pages} {063509} (\bibinfo {year} {2025})},\ \Eprint
+  {https://arxiv.org/abs/2506.07994} {arXiv:2506.07994 [astro-ph.CO]}
   \BibitemShut {NoStop}%
 \end{thebibliography}%

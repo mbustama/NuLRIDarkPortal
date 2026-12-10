@@ -128,7 +128,7 @@ def common_xlabel(fig, axes, text, size=22):
     ren, inv = fig.canvas.get_renderer(), fig.transFigure.inverted()
     y = min(inv.transform(ax.get_tightbbox(ren).p0)[1] for ax in axes)
     x = 0.5 * (axes[0].get_position().x0 + axes[-1].get_position().x1)
-    fig.text(x, y - 0.01, text, ha="center", va="top", fontsize=size)
+    return fig.text(x, y - 0.01, text, ha="center", va="top", fontsize=size)
 
 
 def _along(ax, x0, y0, x1, y1):
@@ -217,8 +217,21 @@ def figure(path=CACHE):
         ax.yaxis.set_minor_locator(FixedLocator(10.0 ** np.arange(-8, 16)))
         ax.yaxis.set_minor_formatter(NullFormatter())
         ax.tick_params(labelsize=18)
-    axes[0].set_ylabel(r"Mean free path at $z = 0$, $c/\Gamma$ [Mpc]", fontsize=22)
-    common_xlabel(fig, axes, r"Neutrino energy, $E$ [GeV]")
+    ylab = axes[0].set_ylabel("Mean free path or decay length\n" r"at $z = 0$, $c/\Gamma$ [Mpc]", fontsize=22)   # decays named by their term (2026-12-09)
+    xlab = common_xlabel(fig, axes, r"Neutrino energy, $E$ [GeV]")
+    # the y label starts level with the baseline of the x label, so that it does not reach below it (his request,
+    # 2026-12-05); it keeps its distance from the tick labels
+    fig.canvas.draw()
+    ren, inv = fig.canvas.get_renderer(), fig.transFigure.inverted()
+    x_right = inv.transform(ylab.get_window_extent(ren).p1)[0]
+    # the x label's descent from the renderer's public method (Text._get_layout, private, changed in matplotlib 3.11);
+    # ismath as matplotlib decides it (Text._preprocess_math)
+    box, text = xlab.get_window_extent(ren), xlab.get_text()
+    ismath = "TeX" if xlab.get_usetex() else ("$" in text)
+    descent = ren.get_text_width_height_descent(text, xlab.get_fontproperties(), ismath=ismath)[2]
+    y_bottom = float(inv.transform(np.array([[float(box.x0), float(box.y0) + float(descent)]]))[0, 1])
+    ylab.set(ha="left", va="bottom", rotation_mode="anchor")
+    axes[0].yaxis.set_label_coords(x_right, y_bottom, transform=fig.transFigure)
     L = lambda color, lw, label: plt.Line2D([], [], color=color, lw=lw, label=label)
     handles = [L(COLORS["nu2"], 2.0, r"Decay of $\nu_2$"), L(COLORS["nu3"], 2.0, r"Decay of $\nu_3$"),
                L(COLORS["scat"], 2.0, r"Scatterings of $\nu_3$ on the relics"),

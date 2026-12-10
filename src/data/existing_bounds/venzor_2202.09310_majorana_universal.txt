@@ -1,0 +1,8 @@
+# Venzor, Garcia-Arroyo, Perez-Lorenzana & De-Santiago, arXiv:2202.09310: Planck 2018, 95%, g_eff < 1.94e-7, light scalar (m_phi < ~1e-3 eV)
+# coupling: g_eff = xi^(1/4) g, xi = pi^3/(2592 zeta(3)^2), so g_eff = 0.30 g, for Majorana neutrinos with L = (1/2) g phi nubar i gamma5 nu, the
+# same coupling to every mass state (Forastieri:2019cuf, Eqs. 19-20) = our Majorana G: G < 6.43e-07. Region: M < 1e-3 eV, above (to the top)
+# columns: log10(M/eV)  log10(G), our coupling (scalar -kappa phi G nubar nu, kappa = 1/2 Majorana, 1 Dirac; vector -V G nubar gamma P_L nu)
+-31.00000 -6.19169
+-3.00000 -6.19169
+-3.00000 2.00000
+-31.00000 2.00000

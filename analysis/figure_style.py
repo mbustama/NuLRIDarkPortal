@@ -55,7 +55,7 @@ DATASETS_CAMPAIGN_ML = [("now_ic26", "Today: IC MESE 11.4 yr flavor + spectrum",
                         ("proj_future", "Projected: combined detectors", "#0a9396")]
 DATASETS = [("now_icecube", "Today: IceCube MESE flavor + spectrum", "#9b2226"),
             ("now_mese_dr2", "Today: IceCube MESE events + DR2 tracks", "#ee9b00"),
-            ("proj_future_planA", "Projected: eight telescopes, 10 yr each", "#0a9396")]
+            ("proj_future_planA", "Forecast: eight telescopes, 10 yr each", "#0a9396")]
 
 
 def tint(color, amount=0.55):

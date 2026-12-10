@@ -370,7 +370,7 @@ def figure():
 
     # panel frames and titles
     titles = {"universe": ("The Universe", "Gigaparsecs"), "galaxy": ("The Milky Way", "Kiloparsecs"),
-              "sun": ("Near the Sun", "1 AU"), "earth": ("Inside the Earth", "6371 km")}
+              "sun": ("Near the Sun", "1 AU"), "earth": ("Inside the Earth", "Up to Earth's diameter")}
     for k, (x0, x1) in PANELS.items():
         ax.add_patch(Rectangle((x0, Y0), x1 - x0, Y1 - Y0, fill=False, ec="0.25", lw=0.6, zorder=50))
         ax.text((x0 + x1) / 2, Y1 + 0.2, titles[k][0], ha="center", va="bottom", fontsize=9.5)
