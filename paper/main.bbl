@@ -1001,10 +1001,10 @@
   {12}}\bibfield  {number} {\bibinfo  {number} { (2024)},\ \bibinfo {pages}
   {216}},\ }\Eprint {https://arxiv.org/abs/2410.05380} {arXiv:2410.05380
   [hep-ph]} \BibitemShut {NoStop}%
-\bibitem [{NuF()}]{NuFIT61}%
+\bibitem [{NuF(2025)}]{NuFIT61}%
   \BibitemOpen
   \href@noop {} {\bibinfo {title} {{NuFIT 6.1}}},\ \bibinfo {howpublished}
-  {\url{http://www.nu-fit.org}}\BibitemShut {NoStop}%
+  {\url{http://www.nu-fit.org}} (\bibinfo {year} {2025})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Chen}\ \emph {et~al.}(2022)\citenamefont {Chen},
   \citenamefont {Oldengott}, \citenamefont {Pierobon},\ and\ \citenamefont
   {Wong}}]{Chen:2022idm}%
