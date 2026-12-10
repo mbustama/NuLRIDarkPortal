@@ -367,7 +367,7 @@ def scene_end(fig, top, t):
     for i, line in enumerate(("Mauricio Bustamante, Maria Petropavlova,", "Sudipta Das, Sanjib Kumar Agarwalla")):
         text(top, RW / 2, 8.1 - 0.5 * i, line, a, size=22, color=mv.GRAY)
     if mv.ARXIV:
-        text(top, RW / 2, 6.9, rf"arXiv:{mv.ARXIV}", a, size=24)
+        text(top, RW / 2, 6.85, rf"arXiv:{mv.ARXIV}", a, size=26, color=mv.BEAM)
     text(top, RW / 2, 5.9, YOUTUBE_LINE, mv.ramp(t, 1.6, 2.4), size=24, color=mv.GRAY, style="italic")
 
 
@@ -387,9 +387,11 @@ def draw(T):
         if t0 <= T < t1 or (key == SCENES[-1][0] and T >= t0):
             t = T - t0
             DRAW[key](fig, top, t)
-            # a short fade through the background between scenes
-            fade = min(mv.ramp(t, 0.0, 0.25), 1.0 - mv.ramp(t, t1 - t0 - 0.25, t1 - t0)) if key != "hook" else \
-                1.0 - mv.ramp(t, t1 - t0 - 0.25, t1 - t0)
+            # a short fade through the background between scenes; the end card holds to the last frame (his: the
+            # last scene carries the title, the authors and the arXiv number)
+            fade_in = mv.ramp(t, 0.0, 0.25) if key != "hook" else 1.0
+            fade_out = 1.0 - mv.ramp(t, t1 - t0 - 0.25, t1 - t0) if key != "end" else 1.0
+            fade = min(fade_in, fade_out)
             if fade < 1.0:                     # over everything, the panel and the plots included
                 fig.patches.append(plt.Rectangle((0, 0), 1, 1, transform=fig.transFigure, fc=mv.BG, ec="none",
                                                  alpha=1.0 - fade, zorder=300))
@@ -468,6 +470,8 @@ def main():
         render_frames(a.out, k0, k1)
         return
     if not (a.stills or a.at):
+        if not mv.ARXIV:                       # his: the last scene carries the title, the authors and the arXiv number
+            raise SystemExit("the reel's end card needs the arXiv number: --arxiv <number>, checked on its abstract page")
         render_reel(a.jobs)
         return
     out = os.path.join(mv.BUILD, "reel_stills")

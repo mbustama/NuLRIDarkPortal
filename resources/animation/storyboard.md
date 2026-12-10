@@ -261,7 +261,7 @@ frame cut it) and "Relic neutrinos" (it fell behind the panel); labels' halos fa
 | 5 | 0:35-0:42.5 | At Earth | 76-88.4 s: the triangle (IceCube's legend below), then the spectrum | "The flavor composition disfavors / $L_e - L_\mu$ and the dark portal." / "The spectrum disfavors / secret interactions." |
 | 6 | 0:42.5-0:51 | Limits | 89-108 s: the three panels one after another ($L_e - L_\mu$ with the earlier estimate, then its forecast; the dark portal; secret interactions), the legend below; stacked they would be too small on a phone | "With the full transport, the limits are / up to 10 orders of magnitude weaker / than earlier ones." / "Future telescopes could strengthen / the limits by factors of 2 to 70." |
 | 7 | 0:51-0:56 | Stops | 109-115 s: the four stops, 2 x 2 | "Each mediator acts at different / stops of the trip." / "Modeling the full transport / in detail is essential." |
-| 8 | 0:56-1:01 | End | The title card: title, authors, arXiv number, "Full animation on YouTube" | - |
+| 8 | 0:56-1:01 | End | The title card: title, authors, arXiv number (in the beam's blue), "Full animation on YouTube"; held to the last frame, no fade to black (his: the last scene carries title, authors, arXiv) | - |
 
 Then, as NuFlavorGalacticPlane's `resources/paper/webpage_blurb/instagram.md`: a post caption without links (they are
 not clickable on Instagram), ending "Full animation and paper: link in bio."
@@ -284,6 +284,9 @@ the video on the left with no label (he rejected a lone label on NuFlavorGalacti
 right in large type (55-61 pt on a 16 x 9 inch frame), the arXiv number under it at 0.58 of that size; a dark band
 behind the text; no authors; every arXiv number checked on its abstract page (title and authors) before it goes on
 an image (one project got another paper's number). Ours (`make_video.py --thumbnail`, `THUMB` and `THUMB_LINES`):
-the neutrino crossing the Earth, cut open on PREM's layers, in the tint of the $L_e - L_\mu$ potential (the video at
-65.6 s); the title in four lines at 59.7 pt; the arXiv line to add once the number exists. `build/youtube_thumbnail.png`.
+neutrinos propagating in deep space (his, over a first draft with the Earth cut open), and not a single one (his: "a
+bit boring"): five neutrinos fanning out from the source through the relic neutrinos (shown bright), one absorbed on a
+relic, with the flash, the mediator and its two neutrinos of lower energy, drawn with the video's own pieces
+(`thumb_picture`); the title in four lines at 59.7 pt; readable at YouTube's 320 x 180; the arXiv
+line to add once the number exists, checked on its abstract page first. `build/youtube_thumbnail.png`, not tracked.
 
