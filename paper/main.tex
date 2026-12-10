@@ -743,11 +743,13 @@ Since IceCube-Gen2 contains IceCube, our combination counts IceCube twice, as if
 Each telescope detects three kinds of events, which come from different flavors~\cite{Beacom:2003nh}: tracks, mostly from $\nu_\mu$; showers, from $\nu_e$ and $\nu_\tau$ and from the neutral-current interactions of every flavor; and double cascades, from $\nu_\tau$ only~\cite{Learned:1994wg}.
 We take the response of each telescope to each kind of event from \Ref~\cite{Bustamante:2026kbl}.
 For IceCube, these are its public responses, for the through-going tracks of its release IceTracks-DR2~\cite{IceCube:IceTracksDR2} and for the MESE showers and double cascades~\cite{IceCube:2025ole}.
-For the other telescopes, they are IceCube's responses moved to the site of each telescope and scaled to its size.
+
+The responses of the other telescopes are IceCube's, moved to the site of each telescope and scaled to its size.
 At the South Pole, neutrinos from a given declination always arrive at the same zenith angle, which sets how much of the Earth they cross.
 At any other site, that zenith angle changes over the day as the Earth turns, so the telescope's response to neutrinos from a given declination is IceCube's, averaged over the day.
 Scaling multiplies the shower rates by the ratio of instrumented volumes and the track rates by the ratio of effective areas.
 Wherever a collaboration has published part of a response, such as an effective area, a resolution, a selection, or a background, that part replaces IceCube's.
+In our forecasts, KM3NeT/ARCA, P-ONE, and TRIDENT measure the energies of showers about three times more precisely than IceCube does today.
 P-ONE, NEON, and HUNT, with no published shower selection, use that of KM3NeT/ARCA.
 Reference~\cite{Bustamante:2026kbl} checks each response against the event rates and discovery potentials published by its collaboration.
 
@@ -1042,32 +1044,31 @@ We include the thermal motion of all three relics, and the helicity of Dirac rel
 \label{sec:conclusions}
 
 Because high-energy astrophysical neutrinos reach the Earth with TeV--PeV energies after crossing distances of up to gigaparsecs, they can test new neutrino interactions that require high energies to manifest and whose effects build up over long distances.
-Along the trip, three processes involving a new light mediator can change their flux and flavor composition: the long-range potential sourced by matter, the decays of heavier neutrinos into lighter ones, and collisions with the relic neutrinos from the early Universe.
-At these energies, the collisions can produce mediators with masses of keV to tens of MeV resonantly.
-We have computed the full transport of the neutrinos through extragalactic space, the Milky Way, the neighborhood of the Sun, and the Earth, with the three processes acting together.
+Along the trip, a new mediator can change their flux and flavor composition through three processes: a long-range potential sourced by matter, the decays of heavier neutrinos into lighter ones, and collisions with the relic neutrinos from the early Universe.
+In these collisions, the neutrinos can produce mediators with masses from keV to tens of MeV resonantly.
+How a mediator changes the flux at Earth depends on where along the trip, and through which of these processes, it acts.
+Earlier works on these neutrinos treated the three processes one at a time.
 
-We consider three families of new mediators: the gauge bosons of lepton-number symmetries $L_e - L_\alpha$, with $\alpha = \mu$ or $\tau$; a dark gauge boson coupled to a dark neutrino that mixes with the known ones, the dark portal; and a scalar or vector that couples to neutrinos alone, the mediator of secret interactions.
+We have computed, for the first time, the full transport of the neutrinos through extragalactic space, the Milky Way, the neighborhood of the Sun, and the Earth, with the three processes acting together.
+Our calculation covers three families of new mediators, with masses from $10^{-30}$~eV to 1~GeV: the gauge bosons of lepton-number symmetries $L_e - L_\alpha$, with $\alpha = \mu$ or $\tau$; a dark gauge boson coupled to a dark neutrino that mixes with the known ones, the dark portal; and a scalar or vector that couples to neutrinos alone, the mediator of secret interactions.
 We have fit the fluxes at Earth to IceCube's measurements of the high-energy neutrino flavor composition and energy spectrum, and to detailed forecasts of ongoing and planned neutrino telescopes.
-\textbf{This full transport is necessary: a simplified treatment can misplace the limits by a factor of up to $10^{10}$ in the coupling strength of the new mediators.}
 
+\textbf{This full transport is necessary: a simplified treatment can misplace the limits by a factor of up to $10^{10}$ in the coupling strength of the new mediators.}
 For $L_e - L_\alpha$, earlier work took the potential everywhere to be the one at the detector~\cite{Bustamante:2018mzu, Agarwalla:2023sng}.
-Since the oscillations average out long before the actual potential matters, this overstates the change of flavor and makes its limits too strong at most masses.
-At the lightest masses, its limits are too weak, because it leaves out decays and scatterings on the relic neutrinos.
-Together, they deplete the flux more than decays alone, because scatterings return neutrinos to the heavier states, which decay again.
+Followed along the trip, the potential becomes strong enough to change the flavor only after the oscillations have averaged out.
+Since the three mass states are then nearly equally populated, the potential alone barely changes the flavor composition.
+Hence, the earlier limits are too strong at most masses.
+Our limits come instead from the decays, for mediators light enough to be emitted in them, and from the collisions with the relic neutrinos, for heavier ones.
+At the lightest masses, the earlier limits are too weak, since that work omitted both.
 
 Present IceCube data do not significantly favor any of the new interactions.
 \textbf{Existing bounds---from astrophysics, laboratory tests, and cosmology---are stronger than ours from high-energy astrophysical neutrinos for the three families of models, at nearly every mediator mass.}
+For $L_e - L_\mu$ and $L_e - L_\tau$, they are stronger at every mediator mass, contrary to earlier claims~\cite{Bustamante:2018mzu, Agarwalla:2023sng}.
+\textbf{Limits from high-energy astrophysical neutrinos improve over existing ones only at a few MeV, for a scalar mediator of secret interactions with Majorana neutrinos.}
 
-For $L_e - L_\mu$ and $L_e - L_\tau$, they are stronger at every mass, contrary to earlier claims~\cite{Bustamante:2018mzu, Agarwalla:2023sng}.
-At the lightest masses, ours are surpassed only by the CMB bound on the neutrino lifetime, which assumes the relic neutrinos are present at recombination.
-The same bound is stronger for the dark portal wherever decays occur.
-For secret interactions, the exception is a scalar with Majorana neutrinos coupled to $\nu_\tau$ or equally to all flavors, where ours surpass laboratory and astrophysical bounds from 1~keV to about 1~MeV.
-\textbf{Since Big-Bang nucleosynthesis excludes these masses in a standard cosmology, limits from high-energy astrophysical neutrinos are stronger than every existing bound only in a resonant dip at a few MeV.}
-
-Together with IceCube, seven planned neutrino telescopes (IceCube-Gen2~\cite{IceCube-Gen2:2020qha}, KM3NeT/ARCA~\cite{KM3Net:2016zxf}, Baikal-GVD~\cite{Baikal-GVD:2020irv}, P-ONE~\cite{P-ONE:2020ljt}, TRIDENT~\cite{TRIDENT:2022hql}, NEON~\cite{Zhang:2024slv}, and HUNT~\cite{Huang:2023mzt}), each taking data for ten years, would detect about 30 times as many astrophysical neutrinos as IceCube alone.
-With these larger samples, which we have modeled in detail, they could improve the limits by factors of 2--70, depending on the model.
-Some telescopes in water would also measure the energies of showers about three times more precisely than IceCube, which our forecasts include.
-Even so, the existing bounds would remain stronger than ours at most masses, except for the scalar with Majorana neutrinos from about 2.4 to 10--40~MeV and, if the sources were known to make neutrinos by pion decay, $L_e - L_\alpha$ from $10^{-20}$ to $10^{-18}$~eV.
+Together with IceCube, seven other neutrino telescopes (IceCube-Gen2~\cite{IceCube-Gen2:2020qha}, KM3NeT/ARCA~\cite{KM3Net:2016zxf}, Baikal-GVD~\cite{Baikal-GVD:2020irv}, P-ONE~\cite{P-ONE:2020ljt}, TRIDENT~\cite{TRIDENT:2022hql}, NEON~\cite{Zhang:2024slv}, and HUNT~\cite{Huang:2023mzt}), each taking data for ten years, would detect about 30 times as many astrophysical neutrinos as IceCube alone.
+These larger samples could improve the limits by factors of 2--70, depending on the model.
+Even so, the existing bounds would remain stronger than ours at most masses, except for the scalar with Majorana neutrinos from about 2.4 to 10--40~MeV and, if the sources were known to make neutrinos by pion decay, for $L_e - L_\alpha$ from $10^{-20}$ to $10^{-18}$~eV.
 
 For mediators heavier than about 10~MeV, the new resonances lie at PeV energies and above, where IceCube detects few neutrinos.
 Thus, measuring the flavor composition at even higher energies~\cite{Testagrossa:2023ukh, Coleman:2024scd, Burgos-Mondejar:2026ikk} would test these mediators better, but the flux there is unknown~\cite{Ackermann:2022rqc}.
