@@ -32,7 +32,7 @@ OUT = os.path.join(HERE, "data", "inputs.npz")
 
 #: The limits folder that notebooks/paper_figures.ipynb reads (its LIMITS), and its (checkout, campaign) per family.
 LIMITS_DATE = "limits_20261127"
-WHERE = {"le_ul": ("nulri_set1_sm", "campaign_final_sm"), "dp_ul": ("nulri_set1_final", "campaign_final"),
+WHERE = {"le_ul": ("nulri_set1_sm", "campaign_final_sm"), "dp_ul": ("nulri_set1_final", "campaign_final_ext"),
          "mev": ("nulri_set1_ml", "campaign_ml"), "si_now": ("nulri_refit_set", "campaign_si"),
          "si_proj": ("nulri_forecast", "campaign_si")}
 DATASETS = ("now_icecube", "proj_future_planA")
@@ -41,6 +41,11 @@ LIMIT_PANELS = [("le", "le_lmu", "le_ul", "mev", "le_lmu_mev"),
                 ("dp", "dp_tau", "dp_ul", "mev", "dp_tau_mev"),
                 ("si", "si_scalar_majorana_tau", "si_now", "si_now", "si_scalar_majorana_tau")]
 FLAVOR_BAND_EV = (5e12, 1e16)
+#: The panels' coupling ranges, as the paper's figures (notebooks/paper_figures.ipynb: L_e - L_alpha, DP_Y, SI_Y).
+PANEL_Y = {"le": (-32.0, -2.0), "dp": (-16.0, -2.0), "si": (-8.0, 0.0)}
+#: Where the CMB bound on the neutrino lifetime of each panel is (the notebook's cmb_line paths).
+CMB = {"le": ("nulri_set1_sm", "campaign_final_sm"), "dp": ("nulri_set1_final", "campaign_final"),
+       "si": ("nulri_refit_set", "campaign_si")}
 
 
 def main_checkout():
@@ -102,25 +107,79 @@ def limits(repo, out):
             else:
                 raise FileNotFoundError(f"no planes for {model}, {ds}")
             out[f"limits/{key}/{ds}/lx"], out[f"limits/{key}/{ds}/G"], out[f"limits/{key}/{ds}/F"] = lx, G, F
-        # existing bounds: the lowest drawn curve at each mass; the dashed earlier estimate apart (as the notebook)
-        xs = np.linspace(-31, 10, 1200)
-        low = np.full(len(xs), np.inf)
-        for b_key in eb.for_model(model):
-            b = eb.BOUNDS[b_key]
-            if not b.get("draw") or b["kind"] != "curve" or b.get("region") == "inside":
-                continue
-            try:
+        # existing bounds, as the paper's figures draw them (the notebook's bounds(), si_bounds() and the dark portal's
+        # BBN + Planck block), as a mask on a grid of log10 M and log10 coupling
+        xs = np.linspace(-31, 10, 1600)
+        y0, y1 = PANEL_Y[key]
+        ys = np.linspace(y0 - 1, y1 + 1, 800)
+        X, Y = np.meshgrid(xs, ys)
+        excl = np.zeros(X.shape, dtype=bool)
+        if key == "le":
+            low = np.full(len(xs), np.inf)
+            for b_key in eb.for_model(model):
+                b = eb.BOUNDS[b_key]
+                if not b.get("draw") or b["kind"] != "curve":
+                    continue
+                try:
+                    M, g = eb.load(b_key, model)
+                except (OSError, KeyError, ValueError):
+                    continue
+                lx, lg = np.log10(M), np.log10(g)
+                o = np.argsort(lx)
+                if b.get("line") == "dashed":
+                    out[f"limits/{key}/earlier"] = np.c_[lx[o], lg[o]]
+                    continue
+                inside = (xs >= lx[o][0]) & (xs <= lx[o][-1])
+                low[inside] = np.minimum(low[inside], np.interp(xs[inside], lx[o], lg[o]))
+            n_dc = 0
+            for _name, M, lo, up in eb.darkcast(model):         # DarkCast's laboratory bounds (Table H.1)
+                n_dc += 1
+                lx, llo = np.log10(M), np.log10(np.clip(lo, 1e-300, None))
+                o = np.argsort(lx)
+                if up is None:
+                    inside = (xs >= lx[o][0]) & (xs <= lx[o][-1])
+                    low[inside] = np.minimum(low[inside], np.interp(xs[inside], lx[o], llo[o]))
+                else:
+                    lup = np.log10(np.clip(up, 1e-300, None))
+                    ilo = np.interp(xs, lx[o], llo[o], left=np.nan, right=np.nan)
+                    iup = np.interp(xs, lx[o], lup[o], left=np.nan, right=np.nan)
+                    excl |= (Y >= ilo[None, :]) & (Y <= iup[None, :])
+            if n_dc == 0:
+                raise FileNotFoundError("DarkCast's recast limits are missing (analysis/existing_bounds.DARKCAST)")
+            excl |= Y >= np.where(np.isfinite(low), low, np.inf)[None, :]
+        elif key == "dp":
+            xb = np.log10(eb.SABTI_VECTOR_MEV * 1e6)
+            lo = np.log10(eb.zd_equilibrium_coupling(10.0 ** np.minimum(xs, xb)))
+            excl |= (X <= xb) & (Y >= lo[None, :])
+        else:
+            for b_key in eb.for_model(model):
+                b = eb.BOUNDS[b_key]
+                if not b.get("draw"):
+                    continue
+                if b["kind"] == "value_band":
+                    lo, hi = np.log10(b["band"])
+                    excl |= (X >= lo) & (X <= hi) & (Y >= np.log10(b["value"]))
+                    continue
+                if b["kind"] in ("vertical", "equilibrium_block"):
+                    m_max = b["m_max_eV"] if b["kind"] == "equilibrium_block" else eb.load(b_key, model)[0].max()
+                    edge = eb.equilibrium_block(m_max, xs)
+                    excl |= Y >= np.where(np.isfinite(edge), edge, np.inf)[None, :]
+                    continue
                 M, g = eb.load(b_key, model)
-            except (OSError, KeyError, ValueError):
-                continue
-            lx, lg = np.log10(M), np.log10(g)
-            o = np.argsort(lx)
-            if b.get("line") == "dashed":
-                out[f"limits/{key}/earlier"] = np.c_[lx[o], lg[o]]
-                continue
-            inside = (xs >= lx[o][0]) & (xs <= lx[o][-1])
-            low[inside] = np.minimum(low[inside], np.interp(xs[inside], lx[o], lg[o]))
-        out[f"limits/{key}/bounds"] = np.c_[xs, np.where(np.isfinite(low), low, np.nan)]
+                lx, lg = np.log10(M), np.log10(g)
+                if b.get("region") == "inside":
+                    from matplotlib.path import Path
+                    excl |= Path(np.c_[lx, lg]).contains_points(np.c_[X.ravel(), Y.ravel()]).reshape(X.shape)
+                else:
+                    o = np.argsort(lx)
+                    excl |= Y >= np.interp(xs, lx[o], lg[o], left=np.inf, right=np.inf)[None, :]
+        out[f"limits/{key}/bounds_x"], out[f"limits/{key}/bounds_y"] = xs, ys
+        out[f"limits/{key}/bounds_mask"] = excl.astype(np.uint8)
+        # the CMB bound on the neutrino lifetime (dotted in the paper's figures), where a decay is open
+        with open(os.path.join(root, *CMB[key], "cmb_lifetime.json")) as fh:
+            cmb = json.load(fh)
+        pts = [(x, y) for x, y in zip(cmb["log10_m"], cmb[model]) if y is not None]
+        out[f"limits/{key}/cmb"] = np.array(pts) if pts else np.zeros((0, 2))
         # where the paper makes no claim, hatched as in its figures: above the line of perturbative unitarity or of
         # the longitudinal mode's left-out scatterings (L_e - L_mu, dark portal: exclusion.hatched_line), above the
         # boundary of the field that the relics source (the scalar: scalar_field_boundaries.json)
@@ -139,8 +198,8 @@ LE_M_EV, LE_G = 1e-20, 1e-21
 
 
 def potential(repo, out):
-    """The L_e - L_mu potential of the example on the trip, |V| = g'^2 Phi_e (Eq. 2), relative to the larger
-    oscillation term, Delta m^2_31 / (2 E (1+z)), at the observed energy of Fig. 4 (495 TeV). The range of the force,
+    """The L_e - L_mu potential of the example on the trip, |V| = g'^2 Phi_e (Eq. 2), relative to the oscillation term
+    Delta m^2_21 / (2 E (1+z)) (as the paper's figure of it, analysis/potential_figure.py), at Fig. 4's 500 TeV. The range of the force,
     1/M, is about 130 AU here: far below the Galaxy's scales, so there Phi_e = n_e / M^2 (the local density); far above
     the Earth's, so near it Phi_e is the 1/r potential of the Sun's and the Earth's electrons. Densities from the
     paper's code: the Milky Way's model (dp_spatial.calc_MW_electron_density, axisymmetric: one radial profile in the
@@ -152,11 +211,11 @@ def potential(repo, out):
     import dp_config
     E = float(out["trip/E_obs_eV"])
     with open(os.path.join(repo, "analysis", "configs", "campaign_ml", "now_ic26", "le_lmu_mev.json")) as fh:
-        dm31 = float(json.load(fh)["solver"]["standard_mixing"]["dm31_sq"])
+        dm21 = float(json.load(fh)["solver"]["standard_mixing"]["dm21_sq"])
     n_e0 = float(dp_config._build_default_config()["cosmology"]["n_e0_cm3"])
     cm3 = dp_core.cm_inv3_to_eV3
     M, g2 = LE_M_EV, LE_G ** 2
-    osc0 = dm31 / (2.0 * E)                                    # eV, at z = 0
+    osc0 = dm21 / (2.0 * E)                                    # eV, at z = 0: Delta m^2_21 / 2E, as the paper's figure
     km = 1e3 * dp_core.m_to_eV_inv                             # eV^-1 per km
     au = dp_core.d_sun_eV_inv                                  # eV^-1 per AU (the code's 1 AU)
     # the Universe: the cosmic mean density, (1+z)^3, against the oscillation term at the energy then, E (1+z)
@@ -194,6 +253,13 @@ def potential(repo, out):
     out["pot/earth_r_km"] = np.concatenate([rk, r_out])
     out["pot/earth"] = g2 * (np.concatenate([phi_in, phi_out]) + background) / osc0 + mw_local
     out["pot/earth_Q_check"] = np.array([Q[-1], dp_core.N_e_earth])     # PREM's electrons against dp_core's
+    # the paper's own profiles along the paths of Fig. 4 (analysis/potential_figure.py: the solver's numbers), for the
+    # value at the neutrino: the same line of sight as the bars
+    P = dict(np.load(os.path.join(repo, "output", "analysis", "potential_figure.npz")))
+    e = P["le_20/galaxy_edges_kpc"]
+    for k in ("z", "universe", "galaxy", "sun_x_au", "sun", "earth_l_km", "earth"):
+        out[f"pot/path/{k}"] = P[f"le_20/{k}"]
+    out["pot/path/galaxy_x"] = 0.5 * (e[1:] + e[:-1])
 
 
 def main():

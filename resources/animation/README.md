@@ -6,12 +6,12 @@ each stop, what IceCube would see, and the limits. 16:9, 1920 × 1080, 30 fps, f
 sharing online. Modeled on NuLRIEarth's `resources/animation/` and on the videos of GeoneutrinoDecay and
 NuFlavorGalacticPlane.
 
-**Status (2026-11-27, 23:58):** Concept A chosen; storyboard (`storyboard.md`) written; dark background and three
-limit panels decided; stills reviewed by him (he added Mariia Petropavlova to the end card). Full video rendered
-on Tycho on his "Render the full-resolution video already" (2026-11-28), job 909792 (16 CPUs, 48 GB requested, 2 min
-47 s, peak 26.1 GB): `build/video.mp4`, 1:55, 1920 × 1080, 30 fps, H.264, 17.1 MB (md5 c9b9b3f8...), copied to the
-laptop; inputs refreshed the same night (main checkout 6034c6d, limits_20261127). The limit panels carry the
-PRELIMINARY stamp until he confirms the final limits files; the card has no arXiv number yet. Nothing committed.
+**Status (2026-12-10, 22:40):** his changes of the evening (decision log, storyboard Sec. 10), rendered on Tycho,
+job 1275137 (node801, 16 CPUs, 48 GB requested, 8 min 20 s, peak 31.1 GB): `build/video.mp4`, 2:02, 1920 x 1080,
+30 fps, H.264, 17.0 MB (md5 086a571d...), copied to the laptop and checked on frames. The arXiv number is still to
+add (`sbatch --mem=48G tycho_render.sh video <number>`). Silent, no narration (his choices). Committed and merged into
+dev and main on his word ("Bring the animations to dev, then merge to main"). The vertical reel for Instagram
+(`make_reel.py`, storyboard Sec. 11) is in progress: stills drawn on the laptop, not yet shown to him or rendered.
 
 The animation reads the main checkout's `paper/main.tex` and `output/analysis/` (read-only); it runs neither the
 solver nor the fits.
@@ -50,6 +50,25 @@ python make_video.py --storyboard
 
 ## Decision log
 
+- 2026-12-10 night (Mauricio): a vertical reel for Instagram, "See how session NuFlavorGalacticPlane did it": as its
+  `make_reel.py` (crops of the full video's frames, 1080 x 1920, silent, captions at the top, the bottom left to the
+  app); hook "Do neutrinos have interactions beyond the weak one?" (his choice of three); stills before any render
+  (his "Draw stills"). The three limit panels come one after another, not stacked as drafted: stacked in one
+  column they would be about 3 cm wide on a phone. Then: "Bring the animations to dev, then merge to main".
+- 2026-12-10 evening (Mauricio, eight changes): (1) the source "around redshift $z = 2$ (gigaparsecs away)" (5.3 Gpc
+  comoving, 3.2 Gpc light-travel, with the paper's $H_0 = 67.4$, $\Omega_m = 0.315$); (2) captions higher, clear of a
+  player's controls (centered at 10% of the height; the spectrum, triangle and limit panels moved up to make room);
+  (3) no edge around the Milky Way in the zoom: its sprite and its potential's tint fade out before their edges;
+  (4) the Earth whole when it first appears, its cut through PREM's layers opening during the zoom into it
+  (63.6-64.6 s); (5) the "Track" label moved left and down, so its leader crosses the track; (6) "Dips from
+  absorption on relic $\nu$"; (7) the CMB labels under their lines and along them, near the lower end for
+  $L_e - L_\mu$; (8) the four stops' panels 15% of the height higher (he asked for about 30%, then chose 15% on
+  the stills). Then: the globe's caption ("A forecast: ...") lower, at 7% of the height, clear of the
+  IceCube labels (his "too close to the globe"). Storyboard Sec. 10.
+- 2026-12-10 (Mauricio, through the paper session): updated to the paper as submitted (arXiv v1): final limits
+  and bounds, no PRELIMINARY, captions re-sourced to arXiv v1, the ending carrying the paper's message ("Modeling
+  the full transport in detail is essential", his words), the authors on both cards ("Maria", as in the paper),
+  an `--arxiv` option for the number; silent, no narration (his choices). Rendered on Tycho. Storyboard Sec. 9.
 - 2026-11-27 (Mauricio): Concept A, "One trip, four stops", from three concepts (A: one trip, about 90 s; B: three
   trips, one per family, about 2:30; C: the flux changing, without a trip, about 60 s).
 - 2026-11-27 (Mauricio): dark background (as Fig. 2 and the last two videos); the last scene shows three limit

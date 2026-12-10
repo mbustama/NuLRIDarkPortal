@@ -72,55 +72,68 @@ HALO = [patheffects.withStroke(linewidth=4, foreground=BG, alpha=0.85)]
 
 SPEC = [("title", 0.0, 5.0), ("question", 5.0, 12.0), ("source", 12.0, 19.0), ("universe", 19.0, 45.0),
         ("galaxy", 45.0, 59.0), ("sun", 59.0, 67.0), ("icecube", 67.0, 75.0), ("earth", 75.0, 89.0),
-        ("limits", 89.0, 95.0), ("telescopes", 95.0, 103.0), ("future", 103.0, 109.0), ("card", 109.0, 115.0)]
-CARD_T0 = 109.0
+        ("limits", 89.0, 95.0), ("telescopes", 95.0, 103.0), ("future", 103.0, 109.0), ("stops", 109.0, 116.0),
+        ("card", 116.0, 122.0)]
+CARD_T0 = 116.0
 DURATION = SPEC[-1][2]
 
 CAPTIONS = [
-    (5.3, 8.6, "Do neutrinos feel new interactions, carried by light particles?"),
-    (8.6, 12.4, "We test three kinds of mediator, one at a time."),
-    (12.6, 18.8, "High-energy neutrinos leave a distant source, around redshift 2."),
+    (5.3, 8.6, "Do neutrinos have interactions beyond the weak one?"),
+    (8.6, 12.4, "We test three classes of models, one at a time."),
+    (12.6, 18.8, "High-energy neutrinos leave a distant source, around redshift $z = 2$ (gigaparsecs away)."),
     (19.0, 24.0, "On the way, they cross the relic neutrinos left over from the early Universe."),
     (24.0, 28.5, "With secret interactions, a relic neutrino can absorb a high-energy one."),
     (28.5, 33.0, "The mediator then decays into two neutrinos of lower energy."),
     (33.0, 40.0, "With the other two, heavier neutrinos decay into lighter ones."),
     (46.3, 51.5, r"Of the three, only $L_e - L_\mu$ feels the Milky Way's stars and gas."),
-    (51.5, 58.2, "Their potential changes the flavor of the neutrinos."),
-    (59.3, 66.8, "The Sun, the Moon and the Earth add their own potentials."),
+    (51.5, 58.2, "Their potential sets the flavor of the neutrinos."),
+    (59.3, 66.8, "Near the Sun, the flavor evolves in the potentials of the Sun, the Moon, and the Earth."),
     (67.5, 74.7, "IceCube, at the South Pole, measures their flavors and energies."),
     (75.6, 81.8, r"The flavor composition disfavors $L_e - L_\mu$ and the dark portal."),
     (82.2, 88.7, "The spectrum disfavors secret interactions."),
-    (89.5, 94.8, "Following the whole trip moves the limits by many orders of magnitude."),
-    (95.4, 102.7, "A forecast for eight neutrino telescopes, each taking data for ten years."),
-    (103.4, 108.8, "Together, they could tighten the limits by factors of about 2 to 60."),
+    (89.5, 94.8, "With the full transport, the limits are up to 10 orders of magnitude weaker than earlier ones."),
+    (95.4, 102.7, "A forecast: IceCube and seven other neutrino telescopes, ten years each.", 0.07),
+    (103.4, 108.8, "Future telescopes could strengthen the limits by factors of 2 to 70."),
+    (109.5, 112.7, "Each mediator acts at different stops of the trip."),
+    (112.9, 115.8, "Modeling the full transport in detail is essential."),
 ]
-TITLE = ("New interactions of high-energy cosmic neutrinos,", "from the Hubble scale to Earth")
-#: Mariia Petropavlova second (Mauricio, 2026-11-27); not yet in main.tex's author block, so verify() does not check
-#: her name -- add it to CHECKS once the paper lists her.
-AUTHORS = "Mauricio Bustamante, Mariia Petropavlova, Sudipta Das, Sanjib Kumar Agarwalla"
-#: What verify() requires in main.tex, with the line it was read from on 2026-11-27 (main checkout, branch dev).
-CHECKS = [("New interactions of high-energy cosmic neutrinos, from the Hubble scale to Earth", "l. 67, title"),
-          ("Mauricio Bustamante", "l. 69"), ("Sudipta Das", "l. 73"), ("Sanjib Kumar Agarwalla", "l. 77"),
-          ("Do neutrinos feel new interactions, carried by light particles that couple to them?", "l. 103"),
-          ("shell at $z = 1.8$--$2.2$", "l. 454, the sources' shell"), ("observed energy of 495~TeV", "l. 454"),
-          ("$\\nu_e : \\nu_\\mu : \\nu_\\tau = 1 : 2 : 0$", "l. 650, pion decay"),
-          ("left over from the early Universe", "l. 126"),
-          ("for $M = 10$~MeV, it falls at 1.0 and 5.8~PeV on the two heavier relics", "l. 237"),
-          ("the first through absorption, the second through decays and scatterings", "l. 456"),
-          ("Near the Sun, the potentials of the Sun, the Moon, and the Earth switch on", "l. 140"),
-          ("IceCube now measures both their energy spectrum and their flavor composition", "l. 125"),
-          ("the flavor composition for $L_e - L_\\mu$ and the dark portal, the spectrum for secret interactions",
-           "l. 643"),
-          ("The full transport moves the limits by many orders of magnitude", "l. 89, abstract"),
-          ("Eight future neutrino telescopes could tighten the limits by factors of about 2 to 60", "l. 98 (re-verify)"),
-          ("the events that eight neutrino telescopes would detect in ten years each", "l. 491"),
-          ("Eight neutrino telescopes, each taking data for ten years", "l. 799"),
-          ("at its own site and size", "l. 519")]
+TITLE = ("New interactions of high-energy cosmic neutrinos:", "From the Hubble scale to Earth")
+AUTHORS = "Mauricio Bustamante, Maria Petropavlova, Sudipta Das, Sanjib Kumar Agarwalla"
+#: The arXiv number, once the paper is out (--arxiv on the command line); None leaves its line off the cards.
+ARXIV = None
+#: What verify() requires in the paper as submitted to the arXiv (paper/arXiv_v1/main.tex, tag arXiv-v1, 2026-12-10),
+#: one entry per line on screen that rests on it.
+CHECKS = [("New interactions of high-energy cosmic neutrinos: From the Hubble scale to Earth", "title"),
+          ("Mauricio Bustamante", "author 1"), ("Maria Petropavlova", "author 2"), ("Sudipta Das", "author 3"),
+          ("Sanjib Kumar Agarwalla", "author 4"),
+          ("Do neutrinos have interactions beyond the weak one?", "Introduction, first line"),
+          ("in three classes of models", "abstract"),
+          ("from sources in a shell at $z = 1.8$--$2.2$", "Fig. 4's caption: the sources' shell"),
+          ("at an observed energy of 500~TeV", "Fig. 4's caption: the panel's energy"),
+          ("$(f_{e,{\\rm S}}, f_{\\mu,{\\rm S}}, f_{\\tau,{\\rm S}}) = (1/3, 2/3, 0)$", "pion decay, the source's label"),
+          ("relic neutrinos left over from the early Universe", "Introduction"),
+          ("resonant absorption on a relic neutrino", "Fig. 3's processes"),
+          ("returns two neutrinos as the mediator decays", "Sec. III, absorption"),
+          ("the heavier one can decay by emitting the mediator", "Introduction"),
+          ("decays in the Universe leave the flux mostly in $\\nu_1$ and $\\bar\\nu_1$", "Sec. III, Fig. 4's text"),
+          ("only the $L_e - L_\\alpha$ gauge boson couples to ordinary matter", "Introduction"),
+          ("the potential that sets the flavor is that of the Milky Way", "Fig. 4's caption"),
+          ("Near the Sun, the flavor evolves in the potentials of the Sun, the Moon, and the Earth", "Introduction"),
+          ("IceCube now measures their arrival distribution, energy spectrum, and flavor composition", "Introduction"),
+          ("the flavor composition disfavors $L_e - L_\\mu$ and the dark portal. The spectrum disfavors secret interactions",
+           "Fig. 7's caption"),
+          ("up to 10 orders of magnitude weaker than previous ones, which did not compute the full transport", "abstract"),
+          ("Together with IceCube, seven other neutrino telescopes", "Introduction"),
+          ("Each telescope takes data for ten years at full size", "Sec. IV"),
+          ("Future telescopes could strengthen them by factors of 2--70", "abstract"),
+          ("Where along the trip each family of mediators acts", "Fig. 4's title"),
+          ("demonstrating the importance of modeling the full transport", "Sec. V")]
 
 
 def verify():
-    tex = open(os.path.join(REPO, "paper", "main.tex")).read()
-    missing = [f"{s!r} ({where})" for s, where in CHECKS if s not in tex]
+    p = os.path.join(REPO, "paper", "arXiv_v1", "main.tex")
+    tex = " ".join(open(p if os.path.exists(p) else os.path.join(REPO, "paper", "main.tex")).read().split())
+    missing = [f"{s!r} ({where})" for s, where in CHECKS if " ".join(s.split()) not in tex]
     if missing:
         raise SystemExit("main.tex no longer says:\n  " + "\n  ".join(missing))
 
@@ -198,7 +211,7 @@ _M = np.array([[np.cos(MW_ROT), -MW_INCL * np.sin(MW_ROT)], [np.sin(MW_ROT), MW_
 _dir_plane = np.linalg.solve(_M, D)
 _dir_plane /= np.linalg.norm(_dir_plane)
 _alpha = np.arctan2(_dir_plane[1], _dir_plane[0])
-_phi = _alpha - np.arcsin(2.0 / SUN_R)         # the line of sight passes 2 kpc from the Galactic Centre (schematic)
+_phi = _alpha + np.pi - 0.45                  # the line of sight reaches the Sun from the outer disk (schematic)
 SUN_PLANE = SUN_R * np.array([np.cos(_phi), np.sin(_phi)])
 
 
@@ -276,9 +289,9 @@ X_EDGE = _last_inside(mw_head, 0.0, L_MW, _in_view(MW_VIEW[:2], MW_VIEW[2] / 2))
 X_BOX = _last_inside(mw_head, 0.0, L_MW, _in_view(MW_SUNBOX_C, SUN_BOX))            # enters the Sun's box
 SUN_START = END_SUN - _last_inside(lambda l: END_SUN - l * D, 0.0, 20.0,
                                    _in_view(SUN_VIEW[:2], SUN_VIEW[2] / 2)) * D       # enters the Sun's view
-assert X_EDGE > 15.0 and X_BOX < 2.0, (X_EDGE, X_BOX)
-#: Distance to the Sun (kpc) of the head in the Milky Way, versus time: the flavor changes between 15 and 2 kpc.
-X_KEYS = PchipInterpolator([46.0, 48.5, 55.0, 58.5], [X_EDGE, 15.0, 2.0, X_BOX])
+assert X_EDGE > 3.0 and X_BOX < 2.0, (X_EDGE, X_BOX)
+#: Distance to the Sun (kpc) of the head in the Milky Way, versus time: the flavor changes between about 20 and 2 kpc.
+X_KEYS = PchipInterpolator([46.0, 48.5, 55.0, 58.5], [X_EDGE, min(15.0, 0.7 * X_EDGE), 2.0, X_BOX])
 H_END_U = mw_to_u(mw_head(X_EDGE))             # where the beam enters the Milky Way's view
 S_U = H_END_U - 27.0 * D                       # the source, upstream on the same line
 S0 = 0.03                                      # the fraction of the path the beam has covered when the bars appear
@@ -316,7 +329,7 @@ def u_head(t):
 #: potential does not set the flavor there) and reaches its full opacity at 10^5.
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 POT_CMAP = LinearSegmentedColormap.from_list("potential", ["#2d1b78", "#7b2fa8", "#d1478f", "#ff9ec8", "#ffe6f2"])
-POT_LO, POT_HI, POT_ALPHA = -6.0, 16.0, 0.42
+POT_LO, POT_HI, POT_ALPHA = -4.0, 16.0, 0.42
 
 
 def pot_rgba(logr):
@@ -333,16 +346,23 @@ def pot_mw(plane_xy):
     return np.log10(np.interp(R, DATA["pot/mw_R"], DATA["pot/mw"]))
 
 
+def _path(name, x):
+    xs, vs = DATA[f"pot/path/{name}_x" if name == "galaxy" else {"universe": "pot/path/z", "sun": "pot/path/sun_x_au",
+                                                                  "earth": "pot/path/earth_l_km"}[name]], DATA[f"pot/path/{name}"]
+    o = np.argsort(xs)
+    return float(np.log10(np.interp(x, xs[o], vs[o])))
+
+
 def pot_at_head(t):
-    """log10 of the ratio where the neutrino is."""
+    """log10 of the ratio where the neutrino is: the paper's own profiles along the paths of Fig. 4
+    (analysis/potential_figure.py), the same line of sight as the bars."""
     if t < 45.7:
-        return float(np.log10(np.interp(max(z_of(t), 0.0), DATA["pot/z"], DATA["pot/universe"])))
+        return _path("universe", max(z_of(t), 0.0))
     if t < 58.75:
-        return float(pot_mw(SUN_PLANE - x_of(t) * _dir_plane))
+        return _path("galaxy", x_of(t))
     if t < 64.25:
-        r = float(np.hypot(*sun_head(t)))
-        return float(np.log10(np.interp(r, DATA["pot/sun_r_au"], DATA["pot/sun"])))
-    return float(np.log10(np.interp(float(np.hypot(*earth_head(t))), DATA["pot/earth_r_km"], DATA["pot/earth"])))
+        return _path("sun", max(float(np.hypot(*(END_SUN - sun_head(t)))), 1e-4))
+    return _path("earth", float(np.hypot(*(earth_head(t) - ENTRY))))
 
 
 class Cam:
@@ -541,7 +561,9 @@ def art_galaxy():
     n = int(2 * half * ppu)
     acc = np.zeros((n, n, 3), dtype=np.float32)
     _galaxy(acc, n / 2, n / 2, MW_R * ppu, n=400000, amp=0.30, seed=3)
-    return _rgba(acc), (-half, half, -half, half)
+    ext = (-half, half, -half, half)
+    # faded out between 15.5 and 17 kpc from the center (the disk's radius is 15), so that the square's edge never shows
+    return _taper(_rgba(acc), ext, lambda X, Y: 1.0 - _smooth((np.hypot(X, Y) - 15.5) / 1.5)), ext
 
 
 def art_sun_bg():
@@ -572,9 +594,10 @@ def land_rings():
     return ti.globe_rings(LON0)
 
 
-def art_earth():
-    """The Earth as Fig. 2 (ti.panel_earth), without a background: the left half cut open on PREM's layers, the right
-    half the surface with Natural Earth's 1:50m land, lit from the upper left; the atmosphere's rim."""
+def art_earth(cut=True):
+    """The Earth as Fig. 2 (ti.panel_earth), without a background: the left half cut open on PREM's layers (cut=False:
+    the surface there too), the right half the surface with Natural Earth's 1:50m land, lit from the upper left; the
+    atmosphere's rim."""
     from PIL import Image, ImageDraw
     from scipy.ndimage import gaussian_filter
     ppu = 0.15                                 # pixels per km
@@ -609,7 +632,7 @@ def art_earth():
         land_c = np.where(lat < -60.0, ice, (1 - desert) * green + desert * tan)
         out[..., ch] = np.where(land, land_c, ocean) * light
     del desert, light, land, lat
-    cut = inside & (u < 0)                     # the left half shows PREM's layers (ti.LAYERS)
+    cut = inside & (u < 0) & cut               # the left half shows PREM's layers (ti.LAYERS)
     shade = (0.82 + 0.18 * (1 - rho)).astype(f32)
     for r_km, color in ti.LAYERS:
         m = cut & (rho <= r_km / R_E)
@@ -623,6 +646,32 @@ def art_earth():
     return (np.clip(out, 0, 1) * 255).astype(np.uint8), (-e, e, -e, e)
 
 
+def art_earth_cut():
+    """Only the cut half of the Earth (art_earth's left half, inside the surface): laid over the whole Earth, it opens
+    the cut without drawing the rest twice."""
+    img, (x0, x1, y0, y1) = art("earth")
+    ny, nx = img.shape[:2]
+    X, Y = np.meshgrid(x0 + (np.arange(nx) + 0.5) * (x1 - x0) / nx, y1 - (np.arange(ny) + 0.5) * (y1 - y0) / ny)
+    out = img.copy()
+    out[..., 3] = np.where((X < 0) & (np.hypot(X, Y) <= R_E), img[..., 3], 0)
+    return out, (x0, x1, y0, y1)
+
+
+def _smooth(x):
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def _taper(img, ext, f):
+    """img's alpha times f(X, Y) (world coordinates of its pixels)."""
+    x0, x1, y0, y1 = ext
+    ny, nx = img.shape[:2]
+    X, Y = np.meshgrid(x0 + (np.arange(nx) + 0.5) * (x1 - x0) / nx, y1 - (np.arange(ny) + 0.5) * (y1 - y0) / ny)
+    out = img.copy()
+    out[..., 3] = np.round(img[..., 3] * np.clip(f(X, Y), 0.0, 1.0)).astype(img.dtype)
+    return out
+
+
 def _tint(ext, nx, f):
     """A tint layer: pot_rgba of f(x, y) (log10 of the ratio, world coordinates) on an nx-wide grid over ext."""
     x0, x1, y0, y1 = ext
@@ -634,8 +683,11 @@ def _tint(ext, nx, f):
 def art_galaxy_tint():
     """The Milky Way's potential: each point of the screen taken back to the disk's plane (the drawing's tilt)."""
     Minv = np.linalg.inv(_M)
-    return _tint((-64.0, 64.0, -36.0, 36.0), 2048,
-                 lambda X, Y: pot_mw((Minv[0, 0] * X + Minv[0, 1] * Y, Minv[1, 0] * X + Minv[1, 1] * Y)))
+    img, ext = _tint((-64.0, 64.0, -36.0, 36.0), 2048,
+                     lambda X, Y: pot_mw((Minv[0, 0] * X + Minv[0, 1] * Y, Minv[1, 0] * X + Minv[1, 1] * Y)))
+    # faded out toward the canvas' edge (an ellipse through its edges' midpoints), beyond any view of the Milky Way's
+    # world (whose corners reach 0.53 of the way, 0.62 at the zoom's start): the zoom from the Universe shows no edge
+    return _taper(img, ext, lambda X, Y: 1.0 - _smooth((np.hypot(X / 64.0, Y / 36.0) - 0.55) / 0.40)), ext
 
 
 def art_sun_tint():
@@ -654,18 +706,30 @@ def art_earth_tint():
 
 ART = {"galaxy_tint": art_galaxy_tint, "sun_tint": art_sun_tint, "earth_tint": art_earth_tint,
        "universe": art_universe, "galaxy_bg": art_galaxy_bg, "galaxy": art_galaxy, "sun_bg": art_sun_bg,
-       "sun": art_sun, "earth_bg": art_earth_bg, "earth": art_earth}
+       "sun": art_sun, "earth_bg": art_earth_bg, "earth": art_earth, "earth_whole": lambda: art_earth(cut=False),
+       "earth_cut": lambda: art_earth_cut()}
 _ART_CACHE = {}
+
+
+#: Revisions of the art whose recipe changed since its first cache (2026-12-10: the Milky Way's sprite and tint fade
+#: out before their edges): a cached file of another revision is drawn again.
+ART_REV = {"galaxy": 2, "galaxy_tint": 2}
 
 
 def art(name):
     if name not in _ART_CACHE:
         path = os.path.join(CACHE, f"{name}.npz")
+        rev = ART_REV.get(name, 1)
+        if os.path.exists(path):
+            with np.load(path) as d:
+                stale = int(d["rev"]) != rev if "rev" in d.files else rev != 1
+            if stale:
+                os.remove(path)
         if not os.path.exists(path):
             os.makedirs(CACHE, exist_ok=True)
             t0 = time.time()
             img, ext = ART[name]()
-            np.savez(path, img=img, ext=np.asarray(ext))
+            np.savez(path, img=img, ext=np.asarray(ext), rev=rev)
             print(f"  art {name}: {img.shape[1]}x{img.shape[0]}, {time.time() - t0:.0f} s", flush=True)
         d = np.load(path)
         _ART_CACHE[name] = (d["img"], tuple(d["ext"]))
@@ -832,11 +896,18 @@ def draw_galaxy_world(fig, t, cam, alpha):
         glow(ax, T, [start[0], h[0]], [start[1], h[1]], alpha, lw=2.2)
         if t < 58.9:
             head_dot(ax, T, h, alpha, t=t)
-    label(ax, T, "Sun", SUN_MW, SUN_MW + np.array([2.4, -3.6]), alpha * window(t, 46.5, 58.5), fs=22)
-    disk = mw_project(SUN_PLANE - 12.0 * _dir_plane + 2.2 * np.array([-_dir_plane[1], _dir_plane[0]]))
+    label(ax, T, "Sun", SUN_MW, SUN_MW + np.array([4.5, 2.5]), alpha * window(t, 46.5, 56.6), fs=22)
+    disk = mw_project(0.55 * SUN_PLANE)                           # on the disk, between the center and the Sun
     label(ax, T, "Potential of its stars and gas", disk, disk + np.array([-9.0, -6.0]),
-          alpha * window(t, 47.0, 57.5), fs=22, italic=True)
+          alpha * window(t, 47.0, 56.6), fs=22, italic=True)
     return ax
+
+
+def earth_sprites(ax, T, t, cam, alpha, to_world=None, z=1):
+    """The Earth whole, and its cut through PREM's layers opening over it as the zoom from the Sun reaches it (the
+    beam enters at 64.5 s); the same in the Sun's and the Earth's worlds, so that their cross-fade does not show."""
+    raster(ax, T, "earth_whole", cam, alpha, to_world=to_world, z=z)
+    raster(ax, T, "earth_cut", cam, alpha * ramp(t, 63.6, 64.6), to_world=to_world, z=z + 0.01)
 
 
 def draw_sun_world(fig, t, cam, alpha):
@@ -846,7 +917,7 @@ def draw_sun_world(fig, t, cam, alpha):
     # which keep their colors; the neutrino's glow shows it where the neutrino is
     raster(ax, T, "sun_tint", cam, 0.7 * alpha, z=0.5)
     raster(ax, T, "sun", cam, alpha, z=1)
-    raster(ax, T, "earth", cam, alpha, to_world=earth_to_sun, z=2)  # the Earth, as its own world sees it
+    earth_sprites(ax, T, t, cam, alpha, to_world=earth_to_sun, z=2)  # the Earth, as its own world sees it
     ax.add_patch(Circle(MOON_AU, 1737.0 * K_E, fc="#b9bcc4", ec="none", alpha=alpha, zorder=2, transform=T))
     start = END_SUN - 12.0 * D
     h = sun_head(t)
@@ -877,7 +948,7 @@ def draw_earth_world(fig, t, cam, alpha):
     fade = 1 - ramp(cam.w, 400.0, 60.0) if cam.w < 400.0 else 1.0     # the raster gives way to the ice and rock
     raster(ax, T, "earth_bg", cam, alpha)
     raster(ax, T, "earth_tint", cam, 0.7 * alpha * (1 - ramp(t, 67.0, 68.5)), z=0.5)   # the Sun's and the Earth's
-    raster(ax, T, "earth", cam, alpha * fade, z=1)
+    earth_sprites(ax, T, t, cam, alpha * fade, z=1)
     if cam.w > 300.0:
         if _COAST is None:
             _COAST = _coast_lines()
@@ -890,7 +961,7 @@ def draw_earth_world(fig, t, cam, alpha):
     glow(ax, T, [far[0], h[0]], [far[1], h[1]], alpha * (1 - 0.6 * ramp(t, 71.3, 72.2)), lw=2.4)
     if t < 71.3:
         head_dot(ax, T, h, alpha, t=t)
-    label(ax, T, "IceCube", SP, SP + np.array([3600.0, -900.0]), alpha * window(t, 65.0, 67.6), fs=22)
+    label(ax, T, "IceCube", SP, SP + np.array([3600.0, -300.0]), alpha * window(t, 65.0, 67.6), fs=22)
     if cam.w < 400.0:
         icecube(ax, T, t, alpha * (1 - fade))
     return ax
@@ -936,20 +1007,23 @@ def icecube(ax, T, t, alpha):
     label(ax, T, "Ice", None, (1.6, -R_E + 0.35), a, fs=22, color="#16324a", halo=False)
     label(ax, T, "South Pole", None, (1.6, -R_E - 0.17), a, fs=22)
     p = v0 + 1.6 * D
-    label(ax, T, "Track", p, p + np.array([0.35, -0.25]), alpha * window(t, 72.0, 75.0), fs=22,
+    label(ax, T, "Track", p, p + np.array([0.60, 0.30]), alpha * window(t, 72.0, 75.0), fs=22,
           color="#16324a", halo=False)
 
 
 # ------------------------------------------------------------------------------------------------ overlays
 
+CAP_Y = 0.10                                   # the captions' height: clear of a video player's controls
+
+
 def caption(fig, t):
-    for t0, t1, text in CAPTIONS:
+    for t0, t1, text, *y in CAPTIONS:          # a fourth entry: that caption's own height (the globe's, lower)
         a = window(t, t0, t1, 0.3)
         if a > 0:
-            fig.text(0.5, 0.05, text, ha="center", va="center", fontsize=29, color=WHITE, alpha=a, zorder=100,
+            fig.text(0.5, y[0] if y else CAP_Y, text, ha="center", va="center", fontsize=29, color=WHITE, alpha=a, zorder=100,
                      path_effects=HALO)
-    if any(window(t, t0, t1, 0.3) > 0 for t0, t1, _ in CAPTIONS):
-        fig.patches.append(Rectangle((0, 0), 1, 0.1, transform=fig.transFigure, fc=BG, ec="none", alpha=0.6,
+    if any(window(t, c[0], c[1], 0.3) > 0 for c in CAPTIONS):
+        fig.patches.append(Rectangle((0, 0), 1, CAP_Y + 0.035, transform=fig.transFigure, fc=BG, ec="none", alpha=0.6,
                                      zorder=99))
 
 
@@ -997,8 +1071,7 @@ def panel(fig, t, alpha):
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
-    # Fig. 4's energy, 495 TeV (l. 454): the solver's grid point nearest 500 TeV (trajectory_figure.E_OBS = 5e14)
-    ax.text(0.5, 0.94, r"Neutrinos detected at about 500 TeV", ha="center", va="center", fontsize=26, color=WHITE,
+    ax.text(0.5, 0.94, r"Neutrinos detected at 500 TeV", ha="center", va="center", fontsize=26, color=WHITE,
             alpha=alpha, zorder=81)
     ax.text(0.5, 0.88, "One mediator at a time", ha="center", va="center", fontsize=21, color=GRAY, alpha=alpha,
             style="italic", zorder=81)
@@ -1026,7 +1099,7 @@ def panel(fig, t, alpha):
                 ax.text(bx0 + bw, yb + 0.08, "Decayed near the source", ha="right", va="center", fontsize=19,
                         color=GRAY, alpha=a_note, style="italic", zorder=84)
             potential_scale(ax, t, alpha * ramp(t, 40.0, 41.0) * (1 - ramp(t, 68.0, 68.8)) * (a_row / alpha),
-                            bx0, bw, yb - 0.115)
+                            bx0, bw, yb - 0.128)
     ax.text(0.5, 0.165, where_now(t), ha="center", va="center", fontsize=22, color=WHITE, alpha=alpha, zorder=82)
     # legend: the flavors, and what the bar's length means
     for f in range(3):
@@ -1049,7 +1122,7 @@ def potential_scale(ax, t, a, x0, w, y):
     strip[..., 3] = np.maximum(strip[..., 3], 0.12) * a          # below 1, a faint trace so the scale reads whole
     ax.imshow(strip, extent=(x0, x0 + w, y, y + 0.03), aspect="auto", zorder=83, interpolation="bilinear")
     ax.add_patch(Rectangle((x0, y), w, 0.03, fc="none", ec="#59627a", lw=1.0, alpha=a, zorder=84))
-    ax.text(x0, y + 0.075, r"Its potential at the neutrino, over $\Delta m^2_{31}/2E$", ha="left", va="center",
+    ax.text(x0, y + 0.068, r"Its potential at the neutrino, over $\Delta m^2_{21}/2E$", ha="left", va="center",
             fontsize=18, color=GRAY, alpha=a, zorder=84)
     for k in range(-4, 17, 4):
         xk = x0 + w * (k - lo) / (hi - lo)
@@ -1068,6 +1141,9 @@ def title_card(fig, alpha, y=0.56, authors=False):
     fig.text(0.5, y - 0.04, TITLE[1], ha="center", va="center", fontsize=50, color=WHITE, alpha=alpha, zorder=96)
     if authors:
         fig.text(0.5, y - 0.17, AUTHORS, ha="center", va="center", fontsize=28, color=GRAY, alpha=alpha, zorder=96)
+        if ARXIV:
+            fig.text(0.5, y - 0.24, f"arXiv:{ARXIV}", ha="center", va="center", fontsize=26, color=GRAY,
+                     alpha=alpha, zorder=96)
 
 
 def families(fig, t):
@@ -1115,7 +1191,7 @@ def triangle(fig, t, a0):
     """The flavor triangle in his ternary style (grid every 0.1, here faint; f_e along the bottom, f_mu up the right
     side), IceCube's MESE measurement at 68% and 95% C.L., one point per example and one without a new interaction."""
     fig.text(0.5, 0.935, "Flavor composition at Earth", ha="center", va="center", fontsize=32, color=WHITE, alpha=a0)
-    ax = fig.add_axes([0.2, 0.12, 0.6, 0.77])
+    ax = fig.add_axes([0.2, 0.15, 0.6, 0.75])
     ax.set_xlim(-0.2, 1.2)
     ax.set_ylim(-0.17, 0.95)
     ax.set_aspect("equal")
@@ -1173,7 +1249,7 @@ def triangle(fig, t, a0):
 def spectrum(fig, t, a0):
     """The flux at Earth versus energy, relative to no new interaction (Fig. 7, bottom), for the full calculation."""
     fig.text(0.5, 0.935, "Energy spectrum at Earth", ha="center", va="center", fontsize=32, color=WHITE, alpha=a0)
-    bx = fig.add_axes([0.17, 0.2, 0.66, 0.67])
+    bx = fig.add_axes([0.17, 0.235, 0.66, 0.635])
     _style_axes(bx, a0)
     E = DATA["earth/E"] / 1e12
     bx.set_xscale("log")
@@ -1198,7 +1274,7 @@ def spectrum(fig, t, a0):
     if a_dip > 0:
         r = DATA["earth/si_ratio"]
         dips = [E[(E > lo) & (E < hi)][np.argmin(r[(E > lo) & (E < hi)])] for lo, hi in ((500, 2000), (3000, 9000))]
-        bx.text(2600.0, 0.27, "Dips from\nabsorption", fontsize=21, color=FAM["si"][1], alpha=a_dip, ha="center",
+        bx.text(2600.0, 0.27, r"Dips from absorption" "\n" r"on relic $\nu$", fontsize=21, color=FAM["si"][1], alpha=a_dip, ha="center",
                 va="center", zorder=6, path_effects=HALO)
         for e in dips:
             bx.annotate("", xy=(e, 0.01), xytext=(2600.0, 0.19), zorder=6,
@@ -1211,12 +1287,29 @@ def _region(ax, lx, G, F, edge, fill, a, fill_alpha):
     ax.contour(lx, G, F, levels=[0], colors=[edge], linewidths=2.2, alpha=a, zorder=4)
 
 
-LIMIT_AXES = {"le": ((-30, 9), (-32, -2), r"Coupling, $\log_{10} g'$", r"$L_e - L_\mu$"),
-              "dp": ((-9, 9), (-8.6, -2), r"Coupling, $\log_{10} (g_D |U_{\tau 4}|^2)$", r"Dark portal, $\nu_\tau$"),
-              "si": ((-9, 9), (-8, 0), r"Coupling, $\log_{10} g$", r"Secret interactions, scalar, $\nu_\tau$")}
+#: The panels as the paper's figures: x range (log10 M/eV), coupling range (video_inputs.PANEL_Y), coupling label, title;
+#: where the earlier estimate's label sits, and its leader's end (log10 M on the dashed line).
+LIMIT_AXES = {"le": ((-30, 9), (-32, -2), r"Coupling, $g'$", r"$L_e - L_\mu$"),
+              "dp": ((-9, 9), (-16, -2), r"Coupling, $g_D |U_{\tau 4}|^2$", r"Dark portal, $\nu_\tau$"),
+              "si": ((-9, 9), (-8, 0), r"Coupling, $g$", r"Secret interactions, scalar, $\nu_\tau$")}
+#: Where the CMB label sits along the visible CMB line, from its lower end (0) to its upper end (1).
+CMB_AT = {"le": 0.085, "dp": 0.5, "si": 0.5}
+EXISTING = "#4a5164"
 
 
-def limits(fig, t, preliminary=True):
+def _decades(ax, axis, step):
+    """Tick labels as powers of ten on an axis in log10 (the paper's figures: "Mediator mass, M [eV]")."""
+    from matplotlib.ticker import FuncFormatter, MultipleLocator
+    a = ax.xaxis if axis == "x" else ax.yaxis
+    a.set_major_locator(MultipleLocator(step))
+    a.set_minor_locator(MultipleLocator(1))
+    a.set_major_formatter(FuncFormatter(lambda v, _: "$1$" if abs(v) < 1e-9 else rf"$10^{{{int(round(v))}}}$"))
+
+
+def limits(fig, t, preliminary=False):
+    """Scenes 9a and 9c: the limits of the paper's figures (final, 2026-12-10), for the three examples' families, with
+    the flavor composition at the sources fitted; the existing bounds and the CMB bound on the neutrino lifetime as the
+    paper draws them; where it makes no claim, hatched."""
     a0 = max(ramp(t, 89.0, 89.8) * (1 - ramp(t, 94.8, 95.4)), ramp(t, 102.8, 103.4) * (1 - ramp(t, 108.8, 109.4)))
     if a0 <= 0:
         return
@@ -1225,11 +1318,12 @@ def limits(fig, t, preliminary=True):
     a_old = a0 * ramp(t, 91.5, 92.3)
     for k, key in enumerate(("le", "dp", "si")):
         (x0, x1), (y0, y1), ylab, name = LIMIT_AXES[key]
-        ax = fig.add_axes([0.06 + 0.322 * k, 0.21, 0.26, 0.62])
+        ax = fig.add_axes([0.07 + 0.322 * k, 0.245, 0.25, 0.59])
         _style_axes(ax, a0)
-        b = DATA[f"limits/{key}/bounds"]
-        ok = np.isfinite(b[:, 1])
-        ax.fill_between(b[ok, 0], b[ok, 1], 5.0, color="#4a5164", alpha=0.6 * a0, lw=0, zorder=0)
+        bx, by, bm = DATA[f"limits/{key}/bounds_x"], DATA[f"limits/{key}/bounds_y"], DATA[f"limits/{key}/bounds_mask"]
+        if bm.any():
+            ax.contourf(bx, by, bm.astype(float), levels=[0.5, 1.5], colors=[EXISTING], alpha=0.75 * a0, zorder=0)
+            ax.contour(bx, by, bm.astype(float), levels=[0.5], colors=["#8a92a6"], linewidths=1.0, alpha=a0, zorder=0.5)
         if a_fut > 0:
             d = "proj_future_planA"
             _region(ax, DATA[f"limits/{key}/{d}/lx"], DATA[f"limits/{key}/{d}/G"], DATA[f"limits/{key}/{d}/F"],
@@ -1238,42 +1332,130 @@ def limits(fig, t, preliminary=True):
             d = "now_icecube"
             _region(ax, DATA[f"limits/{key}/{d}/lx"], DATA[f"limits/{key}/{d}/G"], DATA[f"limits/{key}/{d}/F"],
                     TODAY[1], TODAY[0], a_today, 0.9)
+        c = DATA[f"limits/{key}/cmb"]
+        if len(c):
+            ax.plot(c[:, 0], c[:, 1], color=WHITE, lw=1.8, ls=(0, (1, 1.6)), alpha=a0, zorder=6)
+            # its label under the line, along it: near the line's lower end for L_e - L_mu, midway for the dark portal
+            inside = np.flatnonzero((c[:, 1] > y0) & (c[:, 1] < y1) & (c[:, 0] > x0) & (c[:, 0] < x1))
+            if len(inside) > 1:
+                ya, yb = c[inside[0], 1], c[inside[-1], 1]
+                yc = ya + CMB_AT[key] * (yb - ya)
+                o = np.argsort(c[inside, 1])
+                xc = float(np.interp(yc, c[inside, 1][o], c[inside, 0][o]))
+                k0 = inside[np.argmin(np.abs(c[inside, 1] - yc))]
+                k1 = min(k0 + 1, inside[-1]) if k0 < inside[-1] else k0 - 1
+                pos = ax.get_position()                                  # the line's angle on screen
+                dx = (c[k1, 0] - c[k0, 0]) / (x1 - x0) * pos.width * W_IN
+                dy = (c[k1, 1] - c[k0, 1]) / (y1 - y0) * pos.height * H_IN
+                ang = float(np.degrees(np.arctan2(dy, dx)))
+                ang = ang - 180.0 if ang > 90.0 else (ang + 180.0 if ang < -90.0 else ang)
+                r = np.radians(ang)
+                ax.annotate("CMB", xy=(xc, yc), xytext=(4.0 * np.sin(r), -4.0 * np.cos(r)), textcoords="offset points",
+                            rotation=ang, rotation_mode="anchor", fontsize=17, color=WHITE, ha="center", va="top",
+                            alpha=a0, zorder=6, path_effects=HALO)
         if key == "le" and a_old > 0:
             e = DATA["limits/le/earlier"]
-            ax.plot(e[:, 0], e[:, 1], color=WHITE, lw=2.0, ls=(0, (5, 3)), alpha=a_old, zorder=6)
-            ax.text(-1.0, -29.6, "Earlier estimate:\npotential at the\ndetector only", fontsize=17, color=WHITE,
-                    ha="center", va="center", alpha=a_old, zorder=6, path_effects=HALO)
+            ax.plot(e[:, 0], e[:, 1], color=WHITE, lw=2.2, ls=(0, (5, 3)), alpha=a_old, zorder=6)
+            xe = -12.0
+            ye = float(np.interp(xe, e[:, 0], e[:, 1]))
+            ax.annotate("Earlier estimate", xy=(xe, ye), xytext=(-2.0, -29.5), fontsize=19, color=WHITE, ha="center",
+                        va="center", alpha=a_old, zorder=7, path_effects=HALO,
+                        arrowprops=dict(arrowstyle="-", color=WHITE, lw=1.1, alpha=a_old, shrinkA=4, shrinkB=0))
         # where the paper makes no claim, hatched as in its figures
         if f"limits/{key}/hatch_line" in DATA:
-            slope, c = DATA[f"limits/{key}/hatch_line"]
+            slope, cc = DATA[f"limits/{key}/hatch_line"]
             xs = np.linspace(x0, x1, 200)
-            hx, hy = xs, slope * xs + c
+            hx, hy = xs, slope * xs + cc
         else:
             hx, hy = DATA[f"limits/{key}/hatch_curve"].T
         ax.fill_between(hx, np.maximum(hy, y0), y1 + 50.0, facecolor="none", edgecolor="#8a92a6", hatch="\\\\\\",
                         lw=0.0, alpha=a0, zorder=5.5)
         ax.plot(hx, hy, color="#8a92a6", lw=1.0, alpha=a0, zorder=5.5)
-        if key == "dp":
-            ax.fill_between([x0, x1], y0, -8.0, color=BG, zorder=5, alpha=a0)
-            ax.axhline(-8.0, color=GRAY, lw=1.2, ls="--", alpha=a0, zorder=6)
-            ax.text(x0 + 0.3, -8.12, "Smallest coupling computed", fontsize=15, color=GRAY, va="top", alpha=a0,
-                    zorder=7)
         ax.set_xlim(x0, x1)
         ax.set_ylim(y0, y1)
-        ax.set_ylabel(ylab, fontsize=21, color=WHITE, alpha=a0)
-        ax.set_xlabel(r"Mediator mass, $\log_{10}(M/{\rm eV})$", fontsize=21, color=WHITE, alpha=a0)
+        _decades(ax, "x", 10 if key == "le" else 5)
+        _decades(ax, "y", {"le": 10, "dp": 4, "si": 2}[key])
+        ax.set_ylabel(ylab, fontsize=22, color=WHITE, alpha=a0)
+        ax.set_xlabel(r"Mediator mass, $M$ [eV]", fontsize=22, color=WHITE, alpha=a0)
         ax.set_title(name, fontsize=25, color=WHITE, alpha=a0, pad=12)
-    # one legend for the three panels, above them
-    items = [("#4a5164", None, "Existing bounds", a0), (TODAY[0], TODAY[1], "Disfavored today, IceCube", a_today),
-             (FUTURE[0], FUTURE[1], "Eight future telescopes", a_fut), ("none", "#8a92a6", "No claim made", a0)]
+    # one legend for the three panels, above them (the paper's wording)
+    items = [(EXISTING, "#8a92a6", "Existing bounds", a0), (TODAY[0], TODAY[1], "Today: IceCube", a_today),
+             (FUTURE[0], FUTURE[1], "Forecast: eight telescopes, 10 yr each", a_fut),
+             ("none", "#8a92a6", "No claim made", a0)]
     for k, (fc, ec, text, a) in enumerate(items):
-        x = 0.07 + 0.235 * k
+        x = 0.05 + (0.0, 0.2, 0.38, 0.75)[k]
         fig.patches.append(Rectangle((x, 0.925), 0.022, 0.03, transform=fig.transFigure, fc=fc, ec=ec or fc, lw=2,
                                      alpha=a, zorder=90, hatch="\\\\\\" if fc == "none" else None))
         fig.text(x + 0.03, 0.94, text, fontsize=21, color=WHITE, va="center", alpha=a, zorder=90)
     if preliminary:
         fig.text(0.5, 0.52, "PRELIMINARY", fontsize=110, color=WHITE, alpha=0.07 * a0, ha="center", va="center",
                  rotation=12, zorder=91)
+
+
+# ------------------------------------------------------------------------------------------------ the stops
+
+#: Scene 9d: the four stops side by side (as the panels of the paper's Fig. 2) and the families that act at each
+#: (Fig. 4's text: secret interactions and the dark portal deplete the flux in the Universe; for L_e - L_mu, decays in
+#: the Universe leave the flux mostly in nu_1, the Milky Way's potential sets the flavor, and with g' = 1e-24 the Sun's;
+#: inside the Earth nothing changes at this energy).
+STOPS = [("The Universe", "universe", [("si", "Secret interactions"), ("dp", "Dark portal"),
+                                       ("le", r"$L_e - L_\mu$: decays")]),
+         ("The Milky Way", "galaxy", [("le", r"$L_e - L_\mu$: potential")]),
+         ("Near the Sun", "sun", [("le", r"$L_e - L_\mu$: potential,"), ("le", "with a weaker coupling")]),
+         ("Inside the Earth", "earth", [])]
+
+
+def stops(fig, t):
+    a0 = ramp(t, 109.0, 109.8) * (1 - ramp(t, 115.6, 116.2))
+    if a0 <= 0:
+        return
+    w = 0.205
+    for k, (title, world, fams) in enumerate(STOPS):
+        x = 0.045 + k * (w + 0.026)
+        y, h = 0.51, w * (W_IN / H_IN) * (9 / 16)                         # 16:9 panels
+        ax = fig.add_axes([x, y, w, h])
+        ax.axis("off")
+        ax.patch.set_alpha(0.0)
+        a = a0 * ramp(t, 109.3 + 0.5 * k, 109.9 + 0.5 * k)
+        if world == "universe":
+            cam = Cam(S_U[0] + 3.0, S_U[1] - 2.0, 9.0)
+            ax.set_xlim(cam.cx - cam.w / 2, cam.cx + cam.w / 2)
+            ax.set_ylim(cam.cy - cam.h / 2, cam.cy + cam.h / 2)
+            raster(ax, ax.transData, "universe", cam, a)
+            rel = _RELICS[(abs(_RELICS[:, 0] - cam.cx) < cam.w / 2) & (abs(_RELICS[:, 1] - cam.cy) < cam.h / 2)]
+            ax.scatter(*rel.T, s=5, color=RELIC, alpha=0.6 * a, lw=0, zorder=5)
+        elif world == "galaxy":
+            cam = Cam(0.0, 0.0, 44.0)
+            ax.set_xlim(-22.0, 22.0)
+            ax.set_ylim(-22.0 * ASPECT, 22.0 * ASPECT)
+            for nm in ("galaxy_bg", "galaxy", "galaxy_tint"):
+                raster(ax, ax.transData, nm, cam, a)
+        elif world == "sun":
+            cam = SUN_FULL
+            ax.set_xlim(cam.cx - cam.w / 2, cam.cx + cam.w / 2)
+            ax.set_ylim(cam.cy - cam.h / 2, cam.cy + cam.h / 2)
+            raster(ax, ax.transData, "sun_bg", cam, a)
+            raster(ax, ax.transData, "sun_tint", cam, 0.7 * a, z=0.5)
+            raster(ax, ax.transData, "sun", cam, a, z=1)
+            raster(ax, ax.transData, "earth_whole", cam, a, to_world=earth_to_sun, z=2)
+        else:
+            cam = Cam(0.0, 0.0, 22000.0)
+            ax.set_xlim(-11000.0, 11000.0)
+            ax.set_ylim(-11000.0 * ASPECT, 11000.0 * ASPECT)
+            raster(ax, ax.transData, "earth_bg", cam, a)
+            raster(ax, ax.transData, "earth_tint", cam, 0.7 * a, z=0.5)
+            raster(ax, ax.transData, "earth", cam, a, z=1)
+        fig.patches.append(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.006",
+                                          transform=fig.transFigure, fc="none", ec="#59627a", lw=1.2, alpha=a,
+                                          zorder=90))
+        fig.text(x + w / 2, y + h + 0.045, title, ha="center", va="center", fontsize=28, color=WHITE, alpha=a,
+                 zorder=90)
+        for i, (key, text) in enumerate(fams):
+            fig.text(x + w / 2, y - 0.05 - 0.05 * i, text, ha="center", va="center", fontsize=23, color=FAM[key][1],
+                     alpha=a0 * ramp(t, 110.4 + 0.4 * k, 111.0 + 0.4 * k), zorder=90)
+        if not fams:
+            fig.text(x + w / 2, y - 0.05, "No change at this energy", ha="center", va="center", fontsize=21,
+                     color=GRAY, alpha=a0 * ramp(t, 111.6, 112.2), zorder=90, style="italic")
 
 
 # ------------------------------------------------------------------------------------------------ the telescopes
@@ -1421,11 +1603,12 @@ def frame(t, dpi=100):
     scale_title(fig, t)
     panel(fig, t, ramp(t, 17.0, 18.0) * (1 - ramp(t, 74.5, 75.2)))
     if t < 5.6:
-        title_card(fig, 1.0 - ramp(t, 4.4, 5.4))
+        title_card(fig, 1.0 - ramp(t, 4.4, 5.4), authors=True)
     families(fig, t)
     at_earth(fig, t)
     limits(fig, t)
     telescopes(fig, t)
+    stops(fig, t)
     if t >= CARD_T0:
         if t > CARD_T0 + 0.4:
             draw_universe(fig, 5.0, Cam(UW / 2, UH / 2, 0.92 * UW), 1.0)
@@ -1474,6 +1657,9 @@ def render_video(path, dpi, fps, t0=0.0, t1=None, jobs=1):
         render_frames(path, dpi, fps, n0, n1)
         return
     start = time.time()
+    for name in ART:                           # every layer drawn (or checked) here once: the chunks only read the cache
+        art(name)
+    _ART_CACHE.clear()
     parts_dir = os.path.join(BUILD, "parts")
     os.makedirs(parts_dir, exist_ok=True)
     base = os.path.splitext(os.path.basename(path))[0]
@@ -1483,7 +1669,8 @@ def render_video(path, dpi, fps, t0=0.0, t1=None, jobs=1):
         part = os.path.join(parts_dir, f"{base}_{k:02d}.mp4")
         parts.append(part)
         procs.append(subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), "--frames", f"{a}:{b}",
-                                       "--fps", str(fps), "--dpi", str(dpi), "--out", part]))
+                                       "--fps", str(fps), "--dpi", str(dpi), "--out", part]
+                                      + (["--arxiv", ARXIV] if ARXIV else [])))
     if any(p.wait() != 0 for p in procs):
         raise SystemExit("a chunk failed; see the log")
     listing = os.path.join(parts_dir, f"{base}.txt")
@@ -1514,10 +1701,14 @@ def main():
     ap.add_argument("--video", action="store_true", help="1920x1080, 30 fps -> build/video.mp4")
     ap.add_argument("--span", default=None, help="t0:t1 in seconds, for a partial render")
     ap.add_argument("-j", "--jobs", type=int, default=1, help="processes (1 on the laptop)")
+    ap.add_argument("--arxiv", default=None, help="the arXiv number for the cards, e.g. 2612.01234")
     ap.add_argument("--frames", default=None, help=argparse.SUPPRESS)      # a chunk: k0:k1, with --fps, --out
     ap.add_argument("--fps", type=int, default=30, help=argparse.SUPPRESS)
     ap.add_argument("--out", default=None, help=argparse.SUPPRESS)
     a = ap.parse_args()
+    global ARXIV
+    if a.arxiv:
+        ARXIV = a.arxiv
     verify()
     setup()
     if a.frames:
@@ -1555,7 +1746,7 @@ def main():
 
 #: One still per beat, for his review (build/storyboard.png).
 STORYBOARD = [3.0, 10.8, 16.5, 21.5, 26.2, 30.5, 36.5, 47.5, 54.0, 61.0, 66.0, 72.5, 80.5, 87.5, 93.0, 100.5,
-              107.5, 112.0]
+              107.5, 114.0, 119.0]
 
 
 def storyboard_sheet(paths, cols=3):

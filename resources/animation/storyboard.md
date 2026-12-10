@@ -167,3 +167,90 @@ writes `data/inputs.npz`, which the frames read.
    the sources fitted, as the paper's limit figures.
 
 Defaults unless he objects: the paper's three examples; Fig. 4's flavor colors; about 1:55.
+
+## 9. Update to the paper as submitted (arXiv v1, tag arXiv-v1 = 2afdf66; 2026-12-10)
+
+Mauricio, through the paper session: "Is there anything to update in it?"; he chose "Update it", the spelling "Maria (as in
+the paper)", silent, no narration; then "Be sure that the new video reflects the final message of the paper: modeling
+full transport in detail is essential", "Add the author names and arXiv (arxiv comes tomorrow) at the start and end",
+"Remember to render on Tycho, for speed". This section supersedes the line numbers above: every line on screen is now
+checked by phrase against `paper/arXiv_v1/main.tex` (`make_video.CHECKS`, run by `verify()` before every render).
+
+- **Message.** The paper's conclusion: the effect of a mediator depends on where along the trip it acts, so limits need
+  the full transport; with it, the limits are up to 10 orders of magnitude weaker than earlier ones (abstract). The
+  ending now carries it: today's limits ("With the full transport, the limits are up to 10 orders of magnitude weaker
+  than earlier ones."), the forecast ("Future telescopes could strengthen the limits by factors of 2 to 70."), and a new
+  closing beat, 109-116 s: the four stops side by side (as Fig. 2's panels) with the families that act at each (Fig. 4's
+  text: secret interactions and the dark portal deplete the flux in the Universe; $L_e - L_\mu$ decays there, its
+  potential sets the flavor in the Milky Way, near the Sun with a weaker coupling; nothing changes inside the Earth),
+  "Each mediator acts at different stops of the trip." and "Modeling the full transport in detail is essential." (his
+  words; Sec. V: "demonstrating the importance of modeling the full transport"). 2:02 in all; card 116-122 s.
+- **Cards.** Title "New interactions of high-energy cosmic neutrinos: From the Hubble scale to Earth"; the four authors
+  (Maria Petropavlova second) on the opening and the end card; the arXiv number through `--arxiv` once out.
+- **Captions** re-sourced to arXiv v1: the opening question ("Do neutrinos have interactions beyond the weak one?"),
+  "three classes of models", "Their potential sets the flavor", the Sun's beat as the Introduction words it, the
+  telescopes ("IceCube and seven other neutrino telescopes, ten years each").
+- **The trip.** Fig. 4's arrays at 500 TeV (unchanged within 0.003); the panel reads "500 TeV". The potential's scale is
+  now over $\Delta m^2_{21}/2E$, as the paper's figure of it; the marker and the neutrino's glow take the paper's own
+  profiles along Fig. 4's paths (`output/analysis/potential_figure.npz`, the solver's numbers; the same line as the
+  bars); the tint maps, from the density models, agree with them to 0.01 decade in the Universe, near the Sun and in
+  the Earth. The Milky Way's line now reaches the Sun from the outer disk, as Fig. 4's line never crosses the inner one
+  (its potential rises from 0.05 at 30 kpc to $10^{3.5}$ near the Sun, crossing 1 at about 10 kpc).
+- **Limits** as the final figures: `limits_20261127` as merged on 2026-12-09; the dark portal's ultralight planes from
+  `campaign_final_ext`, down to $10^{-16}$; existing bounds as the notebook draws them (DarkCast's laboratory bounds for
+  $L_e - L_\mu$, the BBN + Planck block for the dark portal, the union on a grid for the scalar); the CMB bound on the
+  neutrino lifetime, dotted; "Earlier estimate" (his label); legend "Today: IceCube", "Forecast: eight telescopes, 10 yr
+  each"; axes "Mediator mass, $M$ [eV]" with powers of ten; no PRELIMINARY stamp.
+
+## 10. His changes of 2026-12-10, evening
+
+- **Distance.** "around redshift $z = 2$ (gigaparsecs away)": with the paper's cosmology ($H_0 = 67.4$ km/s/Mpc,
+  $\Omega_m = 0.315$, `src/dp_config.py`), $z = 2$ is 5.3 Gpc away comoving and 3.2 Gpc in light-travel distance
+  (5.0 and 3.1 Gpc at $z = 1.8$, where the drawn beam starts).
+- **Captions** centered at 10% of the height (was 5%), clear of a video player's controls; their backing strip ends
+  at 13.5%. The spectrum's, the triangle's and the limits' axes moved up by 3-3.5% to keep their labels clear.
+- **The Milky Way's edges.** Its sprite (a square, 17 kpc half-side) now fades out between 15.5 and 17 kpc from the
+  center (the disk's radius is 15 kpc). Its potential's tint (a 128 x 72 kpc canvas) fades out along an ellipse
+  through the canvas' edge midpoints, from 0.55 to 0.95 of the way out: beyond every view of the Milky Way's world
+  (its corners reach 0.53; 0.62 as the zoom begins). This also hides the table's end: the in-plane potential
+  (`pot/mw`) is tabulated to 45 kpc and held constant beyond, which only that faded outer band reached. Cosmetic: the
+  tint inside the Milky Way's views is unchanged.
+- **The Earth** is whole (its surface all round) in the Sun's world, and in the "Near the Sun" stop; its cut through
+  PREM's layers opens over it from 63.6 to 64.6 s, during the zoom into it, as the beam reaches it (64.5 s). The
+  "Inside the Earth" stop keeps the cut.
+- **IceCube.** The "Track" label sits left of and below the track (on screen), so its leader crosses it at about 60
+  degrees. The "IceCube" label under the globe moved up, clear of the caption strip.
+- **Spectrum.** The dips' label reads "Dips from absorption on relic $\nu$".
+- **Limits.** Each CMB label sits under its dotted line, along it: near the line's lower end for $L_e - L_\mu$
+  (between the line's start and the earlier estimate), midway for the dark portal.
+- **The globe.** Its caption, "A forecast: ...", sits lower than the others (7% of the height, not 10%), clear of
+  the IceCube and IceCube-Gen2 labels under the globe (his: "too close to the globe").
+- **The four stops.** The panels 15% of the height higher (their bottom edge from 36% to 51%): he asked for about
+  30%, then chose 15% on the stills.
+- **Code.** The art cache now records a revision per layer (`ART_REV`) and redraws a layer whose recipe changed; the
+  parallel render draws every layer once before its chunks start, so the chunks never write the cache at the same time.
+  `tycho_render.sh` takes the arXiv number as its second argument.
+
+
+## 11. Vertical reel for Instagram (2026-12-10; `make_reel.py`, stills drawn, not rendered)
+
+As NuFlavorGalacticPlane's reel (its `resources/video/make_reel.py` and README): 1080 x 1920, 30 fps, under a minute,
+silent (music, if any, added in the app); everything said on screen, since reels play muted; the hook question
+first; captions at the top, 29 pt, at most about 40 characters a line, clear of the app's top bar; the bottom left
+free for the app's caption and buttons. A `make_reel.py` would draw each scene from a sharp frame of the full video
+(200 dpi), crop the parts it needs and stack them in the 9:16 frame with soft edges; the hook and the end card drawn
+for 9:16. The full video and its code stay untouched. Captions: the full video's (checked against arXiv v1),
+shortened.
+
+| # | Time | Scene | From the full video | Captions |
+|---|------|-------|---------------------|----------|
+| 1 | 0:00-0:05 | Hook | The Universe's art around the source, drawn for 9:16 | "Do neutrinos have interactions beyond the weak one?" (his choice) |
+| 2 | 0:05-0:17 | The Universe | 15.5-40 s: the source, the relics, the absorption, a decay; the panel's bars and legend below | "On the way, they cross relic neutrinos / left over from the early Universe." / "With secret interactions, a relic / neutrino can absorb a high-energy one." / "With the other two, heavier / neutrinos decay into lighter ones." |
+| 3 | 0:17-0:28 | Matter | 45.8-66.3 s: the Milky Way's tint, then near the Sun; the $L_e - L_\mu$ bar, its potential's scale and where the neutrino is, below | "Only $L_e - L_\mu$ feels the matter of the / Milky Way, the Sun, and the Earth." / "Its potential sets the flavor / of the neutrinos." |
+| 4 | 0:28-0:37 | At Earth | 76-88.4 s: the triangle (IceCube's legend below), then the spectrum | "The flavor composition disfavors / $L_e - L_\mu$ and the dark portal." / "The spectrum disfavors / secret interactions." |
+| 5 | 0:37-0:47 | Limits | 89-108 s: the three panels one after another ($L_e - L_\mu$ with the earlier estimate, then its forecast; the dark portal; secret interactions), the legend below; stacked they would be too small on a phone | "With the full transport, the limits are / up to 10 orders of magnitude weaker / than earlier ones." / "Future telescopes could strengthen / the limits by factors of 2 to 70." |
+| 6 | 0:47-0:53 | Stops | 109-115 s: the four stops, 2 x 2 | "Each mediator acts at different / stops of the trip." / "Modeling the full transport / in detail is essential." |
+| 7 | 0:53-0:59 | End | The title card: title, authors, arXiv number, "Full animation on YouTube" | - |
+
+Then, as NuFlavorGalacticPlane's `resources/paper/webpage_blurb/instagram.md`: a post caption without links (they are
+not clickable on Instagram), ending "Full animation and paper: link in bio."
