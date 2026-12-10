@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{156}%
+\begin{thebibliography}{157}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -409,6 +409,19 @@
   \bibinfo {pages} {181301} (\bibinfo {year} {2003})},\ \Eprint
   {https://arxiv.org/abs/hep-ph/0211305} {arXiv:hep-ph/0211305} \BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Shoemaker}\ and\ \citenamefont
+  {Murase}(2016)}]{Shoemaker:2015qul}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.~M.}\ \bibnamefont
+  {Shoemaker}}\ and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Murase}},\ }\bibfield  {title} {\bibinfo {title} {{Probing BSM neutrino
+  physics with flavor and spectral distortions: prospects for future
+  high-energy neutrino telescopes}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.93.085004} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {93}},\ \bibinfo
+  {pages} {085004} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1512.07228} {arXiv:1512.07228 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bustamante}\ \emph {et~al.}(2017)\citenamefont
   {Bustamante}, \citenamefont {Beacom},\ and\ \citenamefont
   {Murase}}]{Bustamante:2016ciw}%
