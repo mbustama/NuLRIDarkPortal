@@ -6,15 +6,11 @@ each stop, what IceCube would see, and the limits. 16:9, 1920 × 1080, 30 fps, f
 sharing online. Modeled on NuLRIEarth's `resources/animation/` and on the videos of GeoneutrinoDecay and
 NuFlavorGalacticPlane.
 
-**Status (2026-12-10, 22:40):** his changes of the evening (decision log, storyboard Sec. 10), rendered on Tycho,
-job 1275137 (node801, 16 CPUs, 48 GB requested, 8 min 20 s, peak 31.1 GB): `build/video.mp4`, 2:02, 1920 x 1080,
-30 fps, H.264, 17.0 MB (md5 086a571d...), copied to the laptop and checked on frames. The arXiv number is still to
-add (`sbatch --mem=48G tycho_render.sh video <number>`). Silent, no narration (his choices). Committed and merged into
-dev and main on his word ("Bring the animations to dev, then merge to main"). The vertical reel for Instagram
-(`make_reel.py`, storyboard Sec. 11), drawn for 9:16 itself: `build/reel.mp4`, 1:01, 1080 x 1920, 8.5 MB (md5
-d8e74d57...; Tycho job 1275947, 16 CPUs, 95 s), not tracked; the arXiv number still to add (`tycho_render.sh reel
-<number>`). The YouTube thumbnail, a draft (`make_video.py --thumbnail`, storyboard Sec. 12):
-`build/youtube_thumbnail.png`, not tracked.
+**Status (2026-12-11):** final, with arXiv:2612.17079 (checked on its abstract page) on the video's opening and
+closing cards, the reel's end card and the thumbnail. Rendered on Tycho (16 CPUs each): the video, job 1279776
+(193 s): `build/video.mp4`, 2:02, 1920 x 1080, 30 fps, 17.0 MB (md5 9c6d7e60...); the reel, job 1279777 (93 s):
+`build/reel.mp4`, 1:01, 1080 x 1920, 8.5 MB (md5 42c50714...), not tracked; the thumbnail, `build/youtube_thumbnail.png`,
+1280 x 720, not tracked. Silent, no narration (his choices).
 
 The animation reads the main checkout's `paper/main.tex` and `output/analysis/` (read-only); it runs neither the
 solver nor the fits.
@@ -53,6 +49,9 @@ python make_video.py --storyboard
 
 ## Decision log
 
+- 2026-12-11 (Mauricio): "arXiv:2612.17079". Checked on https://arxiv.org/abs/2612.17079 (the title and the four
+  authors as on the cards, submitted 10 Dec 2026); `ARXIV` in make_video.py set to it: the video's opening and closing
+  cards, the reel's end card, the thumbnail. Rendered on Tycho on his "Render both now".
 - 2026-12-10 night (Mauricio): a vertical reel for Instagram, "See how session NuFlavorGalacticPlane did it": as its
   `make_reel.py` (crops of the full video's frames, 1080 x 1920, silent, captions at the top, the bottom left to the
   app); hook "Do neutrinos have interactions beyond the weak one?" (his choice of three); stills before any render
