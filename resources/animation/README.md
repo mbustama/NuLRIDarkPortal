@@ -9,8 +9,8 @@ NuFlavorGalacticPlane.
 **Status (2026-12-11):** final, with arXiv:2612.17079 (checked on its abstract page) on the video's opening and
 closing cards, the reel's end card and the thumbnail. Rendered on Tycho (16 CPUs each): the video, job 1279776
 (193 s): `build/video.mp4`, 2:02, 1920 x 1080, 30 fps, 17.0 MB (md5 9c6d7e60...); the reel, job 1279777 (93 s):
-`build/reel.mp4`, 1:01, 1080 x 1920, 8.5 MB (md5 42c50714...), not tracked; the thumbnail, `build/youtube_thumbnail.png`,
-1280 x 720, not tracked. Silent, no narration (his choices).
+`build/reel.mp4`, 1:01, 1080 x 1920, 8.5 MB (md5 42c50714...); the thumbnail, `build/youtube_thumbnail.png`,
+1280 x 720 (md5 3c9ef1a4...). All three tracked in git (his "Track both in git", 2026-12-11). Silent, no narration (his choices).
 
 The animation reads the main checkout's `paper/main.tex` and `output/analysis/` (read-only); it runs neither the
 solver nor the fits.
