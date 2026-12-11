@@ -99,8 +99,9 @@ CAPTIONS = [
 ]
 TITLE = ("New interactions of high-energy cosmic neutrinos:", "From the Hubble scale to Earth")
 AUTHORS = "Mauricio Bustamante, Maria Petropavlova, Sudipta Das, Sanjib Kumar Agarwalla"
-#: The arXiv number, once the paper is out (--arxiv on the command line); None leaves its line off the cards.
-ARXIV = None
+#: The arXiv number on the cards, the reel's end card and the thumbnail (--arxiv overrides it). Checked on its abstract
+#: page, https://arxiv.org/abs/2612.17079, on 2026-12-11: the title and the four authors as here, submitted 10 Dec 2026.
+ARXIV = "2612.17079"
 #: What verify() requires in the paper as submitted to the arXiv (paper/arXiv_v1/main.tex, tag arXiv-v1, 2026-12-10),
 #: one entry per line on screen that rests on it.
 CHECKS = [("New interactions of high-energy cosmic neutrinos: From the Hubble scale to Earth", "title"),
