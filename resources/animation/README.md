@@ -6,13 +6,11 @@ each stop, what IceCube would see, and the limits. 16:9, 1920 × 1080, 30 fps, f
 sharing online. Modeled on NuLRIEarth's `resources/animation/` and on the videos of GeoneutrinoDecay and
 NuFlavorGalacticPlane.
 
-**Status (2026-12-10, 22:40):** his changes of the evening (decision log, storyboard Sec. 10), rendered on Tycho,
-job 1275137 (node801, 16 CPUs, 48 GB requested, 8 min 20 s, peak 31.1 GB): `build/video.mp4`, 2:02, 1920 x 1080,
-30 fps, H.264, 17.0 MB (md5 086a571d...), copied to the laptop and checked on frames. The arXiv number is still to
-add (`sbatch --mem=48G tycho_render.sh video <number>`). Silent, no narration (his choices). Committed and merged into
-dev and main on his word ("Bring the animations to dev, then merge to main"). The vertical reel for Instagram
-(`make_reel.py`, storyboard Sec. 11): `build/reel.mp4`, 1:01, 1080 x 1920, 6.6 MB (Tycho job 1275505, 8 min 49 s),
-not tracked; the arXiv number still to add (`tycho_render.sh reel <number>`).
+**Status (2026-12-11):** final, with arXiv:2612.17079 (checked on its abstract page) on the video's opening and
+closing cards, the reel's end card and the thumbnail. Rendered on Tycho (16 CPUs each): the video, job 1279776
+(193 s): `build/video.mp4`, 2:02, 1920 x 1080, 30 fps, 17.0 MB (md5 9c6d7e60...); the reel, job 1279777 (93 s):
+`build/reel.mp4`, 1:01, 1080 x 1920, 8.5 MB (md5 42c50714...); the thumbnail, `build/youtube_thumbnail.png`,
+1280 x 720 (md5 3c9ef1a4...). All three tracked in git (his "Track both in git", 2026-12-11). Silent, no narration (his choices).
 
 The animation reads the main checkout's `paper/main.tex` and `output/analysis/` (read-only); it runs neither the
 solver nor the fits.
@@ -51,6 +49,9 @@ python make_video.py --storyboard
 
 ## Decision log
 
+- 2026-12-11 (Mauricio): "arXiv:2612.17079". Checked on https://arxiv.org/abs/2612.17079 (the title and the four
+  authors as on the cards, submitted 10 Dec 2026); `ARXIV` in make_video.py set to it: the video's opening and closing
+  cards, the reel's end card, the thumbnail. Rendered on Tycho on his "Render both now".
 - 2026-12-10 night (Mauricio): a vertical reel for Instagram, "See how session NuFlavorGalacticPlane did it": as its
   `make_reel.py` (crops of the full video's frames, 1080 x 1920, silent, captions at the top, the bottom left to the
   app); hook "Do neutrinos have interactions beyond the weak one?" (his choice of three); stills before any render
@@ -59,6 +60,19 @@ python make_video.py --storyboard
   Then (his): "The cool part of this is the transport, and you are cutting that short a bit short by not showing the
   Earth or IceCube": the Earth and IceCube added as a scene of their own; the trip now 30 of the reel's 61 s. Then
   "Render the reel".
+- 2026-12-10 night (Mauricio, shown the reel): "This is a bad reel. It looks like pieces have been cut and placed
+  awkwardly in a different format than the YouTube video, not made with care". Redrawn for 9:16 itself: each world
+  full-screen through a vertical camera that follows the video's, the panel laid out for the phone, the plots drawn in
+  the tall frame with the video's own code (storyboard Sec. 11). Then "Render the reel".
+- 2026-12-10 night (Mauricio): "I will also need a YouTube thumbnail, ask the sibling sessions about it". Asked
+  NuFlavorGalacticPlane's and NuFlavorSingleSource's sessions; their recipe followed (storyboard Sec. 12). Draft only.
+- 2026-12-10 night (Mauricio, shown the draft with the Earth cut open): "The thumbnail should show neutrinos
+  propagating in deep space": the neutrino leaving the source through the relic neutrinos (storyboard Sec. 12).
+- 2026-12-10 night (Mauricio): "That thumbnail is a bit boring": five neutrinos fanning out from the source through
+  bright relic neutrinos, one absorbed (flash, mediator, two lower-energy neutrinos), as the video draws them.
+- 2026-12-10 night (Mauricio): the reel's last scene carries the title, the authors and the arXiv number (asked
+  "The last scene" over the first or both): the end card is held to the last frame; `make_reel.py` refuses to render
+  the reel without `--arxiv`, so it is rendered once the number exists.
 - 2026-12-10 evening (Mauricio, eight changes): (1) the source "around redshift $z = 2$ (gigaparsecs away)" (5.3 Gpc
   comoving, 3.2 Gpc light-travel, with the paper's $H_0 = 67.4$, $\Omega_m = 0.315$); (2) captions higher, clear of a
   player's controls (centered at 10% of the height; the spectrum, triangle and limit panels moved up to make room);

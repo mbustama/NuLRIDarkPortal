@@ -232,15 +232,25 @@ checked by phrase against `paper/arXiv_v1/main.tex` (`make_video.CHECKS`, run by
   `tycho_render.sh` takes the arXiv number as its second argument.
 
 
-## 11. Vertical reel for Instagram (2026-12-10; `make_reel.py`; rendered, `build/reel.mp4`, 1:01)
+## 11. Vertical reel for Instagram (2026-12-10; `make_reel.py`, `build/reel.mp4`, 1:01)
 
-As NuFlavorGalacticPlane's reel (its `resources/video/make_reel.py` and README): 1080 x 1920, 30 fps, under a minute,
-silent (music, if any, added in the app); everything said on screen, since reels play muted; the hook question
-first; captions at the top, 29 pt, at most about 40 characters a line, clear of the app's top bar; the bottom left
-free for the app's caption and buttons. A `make_reel.py` would draw each scene from a sharp frame of the full video
-(200 dpi), crop the parts it needs and stack them in the 9:16 frame with soft edges; the hook and the end card drawn
-for 9:16. The full video and its code stay untouched. Captions: the full video's (checked against arXiv v1),
-shortened.
+As NuFlavorGalacticPlane's reel in its frame and captions: 1080 x 1920, 30 fps, about a minute, silent (music, if
+any, added in the app); everything said on screen, since reels play muted; the hook question first; captions at the
+top, 29 pt, at most about 40 characters a line, clear of the app's top bar; the bottom 3 inches free for the app's
+caption and buttons. Captions: the full video's (checked against arXiv v1), shortened.
+
+Drawn for 9:16 itself (2026-12-10 night; a first version cropped the full video's frames and stacked the pieces,
+which he called "a bad reel ... pieces cut and placed awkwardly in a different format than the YouTube video, not made
+with care"). Each world of the trip fills the screen, seen by a vertical camera derived from the full video's at every
+instant (`RULES` in `make_reel.py`: the same zooms and cross-fades, the framing changed only during the zooms: the head
+at 64% of the height in the Universe, the Milky Way's center at 60%, the Sun and the Earth at 58%, the Earth at 60%,
+IceCube at 48%). The panel is laid out for the phone: a compact card at the bottom (19-36% of the height), one row per
+mediator, the potential's scale under $L_e - L_\mu$, the world and the neutrino's place above it; it gives IceCube the
+screen once the zoom into it begins. The triangle, the spectrum, the limit panels and the four stops are the full
+video's own plots, drawn in the tall frame through helpers split out of `make_video.py` (`triangle_in`, `spectrum_in`,
+`limit_panel_in`, `stop_picture`; the video's frames checked identical, pixel for pixel, before and after). Two labels
+are moved in the reel only (`make_video.LABEL_MOVE`): "Potential of its stars and gas" (on two lines, the narrower
+frame cut it) and "Relic neutrinos" (it fell behind the panel); labels' halos fade with them (`HALO_FADES`).
 
 | # | Time | Scene | From the full video | Captions |
 |---|------|-------|---------------------|----------|
@@ -251,14 +261,32 @@ shortened.
 | 5 | 0:35-0:42.5 | At Earth | 76-88.4 s: the triangle (IceCube's legend below), then the spectrum | "The flavor composition disfavors / $L_e - L_\mu$ and the dark portal." / "The spectrum disfavors / secret interactions." |
 | 6 | 0:42.5-0:51 | Limits | 89-108 s: the three panels one after another ($L_e - L_\mu$ with the earlier estimate, then its forecast; the dark portal; secret interactions), the legend below; stacked they would be too small on a phone | "With the full transport, the limits are / up to 10 orders of magnitude weaker / than earlier ones." / "Future telescopes could strengthen / the limits by factors of 2 to 70." |
 | 7 | 0:51-0:56 | Stops | 109-115 s: the four stops, 2 x 2 | "Each mediator acts at different / stops of the trip." / "Modeling the full transport / in detail is essential." |
-| 8 | 0:56-1:01 | End | The title card: title, authors, arXiv number, "Full animation on YouTube" | - |
+| 8 | 0:56-1:01 | End | The title card: title, authors, arXiv number (in the beam's blue), "Full animation on YouTube"; held to the last frame, no fade to black (his: the last scene carries title, authors, arXiv) | - |
 
 Then, as NuFlavorGalacticPlane's `resources/paper/webpage_blurb/instagram.md`: a post caption without links (they are
 not clickable on Instagram), ending "Full animation and paper: link in bio."
 
+Rendered natively on Tycho, job 1275947 (16 CPUs, 95 s): `build/reel.mp4`, 1:01, 1080 x 1920, 8.5 MB (md5
+d8e74d57...). Labels moved in the reel only: "Source" and "Emits ..." under the source (the frame cut them on the
+left), and the decay's label under the decay, faded out by 36.9 s, before the camera's move carries it into the
+caption.
+
 The trip keeps half of the reel (30 of 61 s), with the Earth and IceCube as a scene of their own (his: "The cool part
-of this is the transport, and you are cutting that short a bit short by not showing the Earth or IceCube"). Rendered
-on Tycho, job 1275505 (16 CPUs, 64 GB requested, 8 min 49 s, peak 29.0 GB): `build/reel.mp4`, 1:01, 1080 x 1920, 30 fps,
-H.264, 6.6 MB (md5 0d4d28eb...); not tracked by git, as NuFlavorGalacticPlane's reel. Its end card takes the arXiv
-number with `sbatch --mem=64G --time=01:00:00 tycho_render.sh reel <number>`.
+of this is the transport, and you are cutting that short a bit short by not showing the Earth or IceCube"). The first, cropped
+version rendered on Tycho, job 1275505 (8 min 49 s); superseded. The reel is not tracked by git, as
+NuFlavorGalacticPlane's. Its end card takes the arXiv number with `sbatch --mem=48G tycho_render.sh reel <number>`.
+
+## 12. YouTube thumbnail (draft, 2026-12-10)
+
+His request: "I will also need a YouTube thumbnail, ask the sibling sessions about it". NuFlavorGalacticPlane's and
+NuFlavorSingleSource's sessions described theirs (both laid out as GeoneutrinoDecay's): 1280 x 720 PNG; a moment of
+the video on the left with no label (he rejected a lone label on NuFlavorGalacticPlane's); the paper's title on the
+right in large type (55-61 pt on a 16 x 9 inch frame), the arXiv number under it at 0.58 of that size; a dark band
+behind the text; no authors; every arXiv number checked on its abstract page (title and authors) before it goes on
+an image (one project got another paper's number). Ours (`make_video.py --thumbnail`, `THUMB` and `THUMB_LINES`):
+neutrinos propagating in deep space (his, over a first draft with the Earth cut open), and not a single one (his: "a
+bit boring"): five neutrinos fanning out from the source through the relic neutrinos (shown bright), one absorbed on a
+relic, with the flash, the mediator and its two neutrinos of lower energy, drawn with the video's own pieces
+(`thumb_picture`); the title in four lines at 59.7 pt; readable at YouTube's 320 x 180; the arXiv
+line to add once the number exists, checked on its abstract page first. `build/youtube_thumbnail.png`, not tracked.
 
