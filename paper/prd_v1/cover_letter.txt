@@ -1,0 +1,16 @@
+Dear Editor,
+
+We submit our manuscript "New interactions of high-energy cosmic neutrinos: From the Hubble scale to Earth" (arXiv:2612.17079), by Mauricio Bustamante, Maria Petropavlova, Sudipta Das, and Sanjib Kumar Agarwalla, for publication in Physical Review D.
+
+High-energy astrophysical neutrinos reach the Earth with TeV–PeV energies after trips of up to gigaparsecs, so they can reveal new neutrino interactions whose effects build up over long distances. A new mediator acts on them through three processes: a potential sourced by ordinary matter, the decays of heavier neutrinos into lighter ones, and collisions with the relic neutrinos from the early Universe. How the mediator changes the flux at Earth depends on where along the trip each process acts.
+
+Earlier works, including in this journal [e.g., Phys. Rev. D 101, 123024 (2020); Phys. Rev. D 104, 123014 (2021)], treated these processes one at a time. We transport the neutrinos, for the first time, through extragalactic space, the Milky Way, past the Sun, and through the Earth, with the three processes acting together. We do so for mediator masses of 10^-30 eV–1 GeV, in three classes of models: the lepton-number symmetries L_e − L_μ and L_e − L_τ, a dark portal, and secret neutrino interactions. We fit the fluxes at Earth to IceCube's recent measurements of the flavor composition and energy spectrum, and to forecasts for eight neutrino telescopes.
+
+The full transport is necessary: a simplified treatment can misplace the limits by a factor of up to 10^10 in the coupling. For L_e − L_μ and L_e − L_τ, earlier estimates, by some of us [Phys. Rev. Lett. 122, 061103 (2019); JHEP 08 (2023) 113], took the potential at the detector to act along the whole trip. Followed along the trip, the potential alone barely changes the flavor composition, so those limits are too strong at most masses. With present IceCube data, existing bounds are stronger than our limits at nearly every mass. Ours improve on them only at a few MeV, for a scalar mediator of secret interactions with Majorana neutrinos. Future telescopes could strengthen our limits by factors of 2–70, depending on the model.
+
+The manuscript is not under consideration for publication elsewhere.
+
+Sincerely,
+
+Mauricio Bustamante, on behalf of all authors
+Niels Bohr International Academy, Niels Bohr Institute, University of Copenhagen
